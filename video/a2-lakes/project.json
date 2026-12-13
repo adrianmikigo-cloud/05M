@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "style": "B2",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "voice": {
+    "path": "narration.wav",
+    "lead": 1.0,
+    "tail": 4.6
+  },
+  "captions": [
+    {
+      "start": 1.0,
+      "end": 3.14,
+      "text": "Morning light touches the still lake."
+    },
+    {
+      "start": 3.84,
+      "end": 5.96,
+      "text": "A small boat drifts toward the middle."
+    },
+    {
+      "start": 6.96,
+      "end": 9.95,
+      "text": "The river begins its slow journey through the valley."
+    },
+    {
+      "start": 10.73,
+      "end": 13.81,
+      "text": "Above, the mountains hold their quiet clouds."
+    },
+    {
+      "start": 14.49,
+      "end": 16.89,
+      "text": "Trees lean in to see their reflection."
+    },
+    {
+      "start": 17.83,
+      "end": 19.37,
+      "text": "As the sun sinks low, the sky turns gold,"
+    },
+    {
+      "start": 19.87,
+      "end": 21.34,
+      "text": "and everything slows down,"
+    },
+    {
+      "start": 21.83,
+      "end": 23.36,
+      "text": "just for a moment."
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 5.2,
+      "layers": [
+        {
+          "type": "image",
+          "id": "A-bg",
+          "path": "art/bg_lake.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280
+        },
+        {
+          "type": "image",
+          "id": "A-sun",
+          "path": "art/sun.png",
+          "w": 220,
+          "x": 530,
+          "y": 330,
+          "keys": [
+            {
+              "t": 0,
+              "x": 530,
+              "y": 330
+            },
+            {
+              "t": 5.1,
+              "x": 530,
+              "y": 160
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "The sun rises over the still lake"
+          }
+        },
+        {
+          "type": "image",
+          "id": "A-boat",
+          "path": "art/boat.png",
+          "w": 200,
+          "x": 180,
+          "y": 420,
+          "keys": [
+            {
+              "t": 0,
+              "x": 180,
+              "y": 420
+            },
+            {
+              "t": 5.1,
+              "x": 560,
+              "y": 430
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "A small boat drifts toward the middle"
+          }
+        }
+      ]
+    },
+    {
+      "start": 5.2,
+      "end": 10.4,
+      "layers": [
+        {
+          "type": "image",
+          "id": "B-bg",
+          "path": "art/bg_river.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280
+        },
+        {
+          "type": "image",
+          "id": "B-bird",
+          "path": "art/bird.png",
+          "w": 120,
+          "x": -140,
+          "y": 140,
+          "keys": [
+            {
+              "t": 0,
+              "x": -140,
+              "y": 150
+            },
+            {
+              "t": 2.5,
+              "x": 600,
+              "y": 110
+            },
+            {
+              "t": 5.1,
+              "x": 1300,
+              "y": 150
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "A bird follows the river through the valley"
+          }
+        }
+      ]
+    },
+    {
+      "start": 10.4,
+      "end": 15.5,
+      "layers": [
+        {
+          "type": "image",
+          "id": "C-bg",
+          "path": "art/bg_mountains.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280
+        },
+        {
+          "type": "image",
+          "id": "C-cloud1",
+          "path": "art/cloud.png",
+          "w": 360,
+          "x": -380,
+          "y": 60,
+          "keys": [
+            {
+              "t": 0,
+              "x": -380,
+              "y": 60
+            },
+            {
+              "t": 5.0,
+              "x": 1300,
+              "y": 60
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "Clouds drift over the peaks"
+          }
+        },
+        {
+          "type": "image",
+          "id": "C-cloud2",
+          "path": "art/cloud.png",
+          "w": 300,
+          "x": 1300,
+          "y": 170,
+          "keys": [
+            {
+              "t": 0,
+              "x": 1300,
+              "y": 170
+            },
+            {
+              "t": 5.0,
+              "x": -320,
+              "y": 170
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "A second cloud crosses the other way"
+          }
+        }
+      ]
+    },
+    {
+      "start": 15.5,
+      "end": 21.0,
+      "layers": [
+        {
+          "type": "image",
+          "id": "D-bg",
+          "path": "art/bg_forest.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280
+        },
+        {
+          "type": "image",
+          "id": "D-ripple",
+          "path": "art/ripple.png",
+          "w": 300,
+          "x": 200,
+          "y": 480,
+          "keys": [
+            {
+              "t": 0,
+              "x": 200,
+              "y": 480
+            },
+            {
+              "t": 2.7,
+              "x": 420,
+              "y": 500
+            },
+            {
+              "t": 5.4,
+              "x": 260,
+              "y": 480
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "The lake surface ripples under the trees' reflection"
+          }
+        },
+        {
+          "type": "image",
+          "id": "D-bird",
+          "path": "art/bird.png",
+          "w": 120,
+          "x": 1200,
+          "y": 110,
+          "keys": [
+            {
+              "t": 0,
+              "x": 1200,
+              "y": 110
+            },
+            {
+              "t": 5.4,
+              "x": -150,
+              "y": 130
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "A bird glides past the forest"
+          }
+        }
+      ]
+    },
+    {
+      "start": 21.0,
+      "end": 29.98,
+      "layers": [
+        {
+          "type": "image",
+          "id": "E-bg",
+          "path": "art/bg_sunset.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280
+        },
+        {
+          "type": "image",
+          "id": "E-sun",
+          "path": "art/sun.png",
+          "w": 260,
+          "x": 880,
+          "y": 120,
+          "keys": [
+            {
+              "t": 0,
+              "x": 880,
+              "y": 120
+            },
+            {
+              "t": 8.8,
+              "x": 880,
+              "y": 430
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "The sun sinks low and the sky turns gold"
+          }
+        },
+        {
+          "type": "image",
+          "id": "E-ripple",
+          "path": "art/ripple.png",
+          "w": 320,
+          "x": 300,
+          "y": 560,
+          "keys": [
+            {
+              "t": 0,
+              "x": 300,
+              "y": 560
+            },
+            {
+              "t": 4.4,
+              "x": 360,
+              "y": 580
+            },
+            {
+              "t": 8.8,
+              "x": 300,
+              "y": 560
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "Calm water reflects the last light"
+          }
+        }
+      ]
+    }
+  ],
+  "ambience": [
+    {
+      "path": "ambience.wav",
+      "start": 0,
+      "end": 29.979,
+      "gain": 0.03
+    }
+  ],
+  "music": {
+    "path": "piano.wav",
+    "gain": 0.12
+  },
+  "sfx": [],
+  "reference_review": {
+    "author_id": "",
+    "capability": {
+      "mode": "sample_target",
+      "environment": "",
+      "limitations": []
+    }
+  }
+}
