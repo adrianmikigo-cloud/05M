@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "style": "B1",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "voice": {
+    "path": "narration.wav",
+    "lead": 0.3,
+    "tail": 0.3
+  },
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.5,
+      "text": "Max spots his red ball in the grass."
+    },
+    {
+      "start": 2.8,
+      "end": 4.1,
+      "text": "He wiggles, he runs, he leaps,"
+    },
+    {
+      "start": 4.1,
+      "end": 5.9,
+      "text": "and catches it mid-air!"
+    },
+    {
+      "start": 6.5,
+      "end": 7.6,
+      "text": "Good boy, Max."
+    },
+    {
+      "start": 7.75,
+      "end": 9.7,
+      "text": "Fetch is his favorite game."
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.8,
+      "layers": [
+        {
+          "type": "line",
+          "points": [
+            [
+              0,
+              560
+            ],
+            [
+              1280,
+              560
+            ]
+          ],
+          "lineWidth": 4,
+          "id": "s1-line-1"
+        },
+        {
+          "type": "image",
+          "id": "s1-dog-2",
+          "path": "art/dog.png",
+          "x": 120,
+          "y": 340,
+          "w": 340,
+          "keys": [
+            {
+              "t": 0,
+              "x": 120
+            },
+            {
+              "t": 2.7,
+              "x": 560
+            }
+          ],
+          "motion": {
+            "role": "actor",
+            "reason": "Max runs to the ball, leaps and happily bounces"
+          }
+        },
+        {
+          "type": "image",
+          "id": "s1-ball-3",
+          "path": "art/ball.png",
+          "x": 800,
+          "y": 490,
+          "w": 70,
+          "motion": {
+            "role": "prop",
+            "reason": "The red ball flies through the air and is caught"
+          }
+        }
+      ]
+    },
+    {
+      "start": 2.8,
+      "end": 6.0,
+      "layers": [
+        {
+          "type": "line",
+          "points": [
+            [
+              0,
+              560
+            ],
+            [
+              1280,
+              560
+            ]
+          ],
+          "lineWidth": 4,
+          "id": "s2-line-1"
+        },
+        {
+          "type": "image",
+          "id": "s2-dog-2",
+          "path": "art/dog.png",
+          "w": 340,
+          "keys": [
+            {
+              "t": 0,
+              "x": 560,
+              "y": 340
+            },
+            {
+              "t": 1.0,
+              "x": 680,
+              "y": 180
+            },
+            {
+              "t": 1.7,
+              "x": 700,
+              "y": 340
+            },
+            {
+              "t": 2.3,
+              "x": 725,
+              "y": 325
+            },
+            {
+              "t": 3.1,
+              "x": 700,
+              "y": 340
+            }
+          ],
+          "motion": {
+            "role": "actor",
+            "reason": "Max runs to the ball, leaps and happily bounces"
+          }
+        },
+        {
+          "type": "image",
+          "id": "s2-ball-3",
+          "path": "art/ball.png",
+          "w": 70,
+          "keys": [
+            {
+              "t": 0,
+              "x": 800,
+              "y": 490,
+              "alpha": 1
+            },
+            {
+              "t": 0.9,
+              "x": 860,
+              "y": 150,
+              "alpha": 1
+            },
+            {
+              "t": 1.6,
+              "x": 960,
+              "y": 280,
+              "alpha": 1
+            },
+            {
+              "t": 1.8,
+              "x": 980,
+              "y": 300,
+              "alpha": 0
+            }
+          ],
+          "motion": {
+            "role": "prop",
+            "reason": "The red ball flies through the air and is caught"
+          }
+        }
+      ]
+    },
+    {
+      "start": 6.0,
+      "end": 7.8,
+      "layers": [
+        {
+          "type": "line",
+          "points": [
+            [
+              0,
+              560
+            ],
+            [
+              1280,
+              560
+            ]
+          ],
+          "lineWidth": 4,
+          "id": "s3-line-1"
+        },
+        {
+          "type": "image",
+          "id": "s3-dog-2",
+          "path": "art/dog.png",
+          "w": 340,
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340
+            },
+            {
+              "t": 0.3,
+              "x": 620,
+              "y": 300
+            },
+            {
+              "t": 0.6,
+              "x": 620,
+              "y": 340
+            },
+            {
+              "t": 0.9,
+              "x": 620,
+              "y": 300
+            },
+            {
+              "t": 1.2,
+              "x": 620,
+              "y": 340
+            },
+            {
+              "t": 1.5,
+              "x": 620,
+              "y": 300
+            },
+            {
+              "t": 1.7,
+              "x": 620,
+              "y": 340
+            }
+          ],
+          "motion": {
+            "role": "actor",
+            "reason": "Max runs to the ball, leaps and happily bounces"
+          }
+        }
+      ]
+    },
+    {
+      "start": 7.8,
+      "end": 9.96,
+      "layers": [
+        {
+          "type": "line",
+          "points": [
+            [
+              0,
+              560
+            ],
+            [
+              1280,
+              560
+            ]
+          ],
+          "lineWidth": 4,
+          "id": "s4-line-1"
+        },
+        {
+          "type": "image",
+          "id": "s4-dog-2",
+          "path": "art/dog.png",
+          "w": 340,
+          "x": 470,
+          "y": 340,
+          "keys": [
+            {
+              "t": 0,
+              "x": 440,
+              "y": 340,
+              "angle": 0
+            },
+            {
+              "t": 0.5,
+              "x": 470,
+              "y": 325,
+              "angle": 0.06
+            },
+            {
+              "t": 1.0,
+              "x": 500,
+              "y": 340,
+              "angle": -0.04
+            },
+            {
+              "t": 1.6,
+              "x": 520,
+              "y": 330,
+              "angle": 0.05
+            },
+            {
+              "t": 2.1,
+              "x": 530,
+              "y": 340,
+              "angle": 0
+            }
+          ],
+          "motion": {
+            "role": "actor",
+            "reason": "Max runs to the ball, leaps and happily bounces"
+          }
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "time": 4.5,
+      "kind": "pop",
+      "gain": 0.025
+    }
+  ],
+  "reference_review": {
+    "author_id": "",
+    "capability": {
+      "mode": "sample_target",
+      "environment": "",
+      "limitations": []
+    }
+  },
+  "ambience": [
+    {
+      "path": "ambience.wav",
+      "start": 0,
+      "end": 9.958,
+      "gain": 0.04
+    }
+  ],
+  "music": {
+    "path": "music.mp3",
+    "gain": 0.06
+  }
+}
