@@ -5,3 +5,12 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Downloaded search-result images / source media (keep out of Git)
+/image-search/
+/research/wuebbe/media/raw/
+
+# Local Python tooling
+.venv/
+__pycache__/
+*.py[cod]

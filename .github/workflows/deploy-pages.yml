@@ -5,6 +5,8 @@ on:
     branches:
       - main
       - arena/3d2bbd1a-05m
+    paths:
+      - 'wubbe/**'
   workflow_dispatch:
 
 permissions:

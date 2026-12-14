@@ -1,0 +1,19 @@
+{
+  "source": "https://wuebbe-forst.de/wp-json/wp/v2/media?per_page=25&page={1..10}&_fields=slug,source_url,media_type,mime_type",
+  "collected_at_utc": "2026-12-14",
+  "pages_fetched": 10,
+  "attachments": 240,
+  "media_type_counts": {
+    "image": 237,
+    "file": 3
+  },
+  "mime_type_counts": {
+    "image/png": 15,
+    "application/zip": 3,
+    "image/jpeg": 222
+  },
+  "video_endpoint_result": [],
+  "media_file_urls_indexed": 240,
+  "source_api_media_files_downloaded": 0,
+  "existing_image_search_candidates": 40
+}

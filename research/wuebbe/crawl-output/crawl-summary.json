@@ -1,0 +1,15 @@
+{
+  "status": "no_source_data",
+  "expected_company_pages": 11,
+  "company_pages": 0,
+  "wordpress_posts": 0,
+  "placeholder_posts_skipped": 0,
+  "selected_media_references": 0,
+  "downloaded": 0,
+  "media_download_failures": 0,
+  "network_exceptions": 26,
+  "ignored_http_responses": 0,
+  "successful_http_responses": 0,
+  "media_scope": "same-site files referenced on selected company pages and posts only",
+  "output_scope": "content markdown + selected media files only; no full-site mirror"
+}
