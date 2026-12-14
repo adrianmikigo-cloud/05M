@@ -5,7 +5,7 @@ Jednostronicowa, responsywna witryna zbudowana w Astro dla firmy pracującej w o
 ## Uruchomienie
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -16,13 +16,13 @@ npm run build
 npm run preview
 ```
 
-Build dla GitHub Pages (z bazową ścieżką repozytorium `/05M`):
+Build dla GitHub Pages (z bazową ścieżką repozytorium `/05M/wubbe`):
 
 ```sh
 npm run build:pages
 ```
 
-Wdrożenie na GitHub Pages jest skonfigurowane w repozytoryjnym workflow [`../.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
+Build dla Pages umieszcza właściwą stronę w `dist/wubbe/` i dodaje przekierowanie z `dist/index.html`. Workflow wdrożeniowy znajduje się w [`../.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
 
 ## Interakcje
 

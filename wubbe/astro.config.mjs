@@ -4,7 +4,8 @@ const isGitHubPagesBuild = process.env.GITHUB_PAGES === 'true';
 
 export default defineConfig({
   site: 'https://adrianmikigo-cloud.github.io',
-  base: isGitHubPagesBuild ? '/05M' : '/',
+  base: isGitHubPagesBuild ? '/05M/wubbe' : '/',
+  outDir: './dist',
   output: 'static',
   trailingSlash: 'never',
   vite: {
