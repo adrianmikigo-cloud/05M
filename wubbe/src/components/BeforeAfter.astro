@@ -1,0 +1,48 @@
+---
+const {
+  id = 'tree-care-comparison',
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  caption = 'Gehölzpflege entlang einer Straße',
+} = Astro.props;
+---
+<figure
+  class="before-after reveal"
+  data-before-after
+  style="--split: 50%"
+  aria-labelledby={`${id}-caption`}
+>
+  <div class="before-after__stage">
+    <img class="before-after__after" src={after} alt={afterAlt} width="1030" height="773" loading="lazy" decoding="async" />
+    <div class="before-after__before" aria-hidden="true">
+      <img src={before} alt="" width="1030" height="773" loading="lazy" decoding="async" />
+      <span class="before-after__label before-after__label--before">VORHER</span>
+    </div>
+    <span class="before-after__label before-after__label--after" aria-hidden="true">NACHHER</span>
+
+    <input
+      class="before-after__range"
+      id={`${id}-range`}
+      data-before-after-range
+      type="range"
+      min="0"
+      max="100"
+      step="1"
+      value="50"
+      aria-label="Vorher-Nachher-Vergleich verschieben"
+      aria-valuetext="50 Prozent der Vorher-Aufnahme sichtbar"
+      aria-describedby={`${id}-hint ${id}-description`}
+    />
+    <div class="before-after__divider" aria-hidden="true">
+      <span class="before-after__handle"><span>↔</span></span>
+    </div>
+  </div>
+  <figcaption class="before-after__caption" id={`${id}-caption`}>
+    <span class="micro-label">VORHER / NACHHER</span>
+    <strong>{caption}</strong>
+    <span id={`${id}-hint`}>Schieber ziehen oder mit den Pfeiltasten bewegen</span>
+    <span class="sr-only" id={`${id}-description`}>Vorher: {beforeAlt}. Nachher: {afterAlt}.</span>
+  </figcaption>
+</figure>

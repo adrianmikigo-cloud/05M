@@ -102,25 +102,104 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Native dialog photo viewer; closes with Escape and returns focus to the selected image.
+// Native range input: mouse, touch, keyboard and assistive technology share one control.
+const beforeAfterRanges = [...document.querySelectorAll('[data-before-after-range]')];
+beforeAfterRanges.forEach((range) => {
+  const comparison = range.closest('[data-before-after]');
+  if (!comparison) return;
+
+  const updateSplit = () => {
+    const value = Math.max(0, Math.min(100, Number(range.value)));
+    comparison.style.setProperty('--split', `${value}%`);
+    range.setAttribute('aria-valuetext', `${value} Prozent der Vorher-Aufnahme sichtbar`);
+  };
+
+  range.addEventListener('input', updateSplit);
+  updateSplit();
+});
+
+// Native dialog photo viewer with visible controls, keyboard arrows and touch swipes.
 const lightbox = document.querySelector('#lightbox');
 const lightboxImage = document.querySelector('#lightbox-image');
 const lightboxTitle = document.querySelector('#lightbox-title');
+const lightboxStatus = document.querySelector('#lightbox-status');
 const lightboxClose = lightbox?.querySelector('.lightbox__close');
+const lightboxPrevious = lightbox?.querySelector('[data-lightbox-previous]');
+const lightboxNext = lightbox?.querySelector('[data-lightbox-next]');
+const lightboxStage = lightbox?.querySelector('.lightbox__stage');
 let activeGalleryButton = null;
+let dialogTrigger = null;
+let touchStart = null;
 
-workCards.forEach((card) => {
-  card.addEventListener('click', () => {
-    if (!lightbox || !lightboxImage || !lightboxTitle || typeof lightbox.showModal !== 'function') return;
-    activeGalleryButton = card;
-    lightboxImage.src = card.dataset.lightboxImage || '';
-    lightboxImage.alt = card.dataset.lightboxAlt || '';
-    lightboxTitle.textContent = card.dataset.lightboxTitle || '';
-    lightbox.showModal();
-  });
-});
+function visibleGalleryCards() {
+  return workCards.filter((card) => !card.hidden);
+}
+
+function showGalleryImage(card) {
+  if (!lightbox || !lightboxImage || !lightboxTitle || typeof lightbox.showModal !== 'function') return;
+  const visibleCards = visibleGalleryCards();
+  const index = visibleCards.indexOf(card);
+  activeGalleryButton = card;
+  lightboxImage.src = card.dataset.lightboxImage || '';
+  lightboxImage.alt = card.dataset.lightboxAlt || '';
+  lightboxTitle.textContent = card.dataset.lightboxTitle || '';
+  if (lightboxStatus) lightboxStatus.textContent = `Bild ${Math.max(index, 0) + 1} von ${visibleCards.length} · ← → oder wischen zum Blättern`;
+  const canNavigate = visibleCards.length > 1;
+  if (lightboxPrevious) lightboxPrevious.disabled = !canNavigate;
+  if (lightboxNext) lightboxNext.disabled = !canNavigate;
+}
+
+function openGallery(card) {
+  if (!lightbox || typeof lightbox.showModal !== 'function') return;
+  dialogTrigger = card;
+  showGalleryImage(card);
+  lightbox.showModal();
+}
+
+function moveGallery(direction) {
+  if (!lightbox?.open) return;
+  const visibleCards = visibleGalleryCards();
+  if (visibleCards.length < 2) return;
+  let index = visibleCards.indexOf(activeGalleryButton);
+  if (index < 0) index = direction > 0 ? -1 : 0;
+  const nextIndex = (index + direction + visibleCards.length) % visibleCards.length;
+  showGalleryImage(visibleCards[nextIndex]);
+}
+
+workCards.forEach((card) => card.addEventListener('click', () => openGallery(card)));
 lightboxClose?.addEventListener('click', () => lightbox?.close());
+lightboxPrevious?.addEventListener('click', () => moveGallery(-1));
+lightboxNext?.addEventListener('click', () => moveGallery(1));
+lightbox?.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveGallery(-1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    moveGallery(1);
+  }
+});
 lightbox?.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
 });
-lightbox?.addEventListener('close', () => activeGalleryButton?.focus());
+lightbox?.addEventListener('close', () => {
+  dialogTrigger?.focus();
+  dialogTrigger = null;
+  activeGalleryButton = null;
+  touchStart = null;
+});
+
+lightboxStage?.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' || event.target.closest('button')) return;
+  touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+}, { passive: true });
+lightboxStage?.addEventListener('pointerup', (event) => {
+  if (!touchStart || touchStart.id !== event.pointerId) return;
+  const deltaX = event.clientX - touchStart.x;
+  const deltaY = event.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(deltaX) >= 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+    moveGallery(deltaX < 0 ? 1 : -1);
+  }
+}, { passive: true });
+lightboxStage?.addEventListener('pointercancel', () => { touchStart = null; }, { passive: true });

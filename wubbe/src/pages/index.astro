@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { benefits, certifications, galleryItems, jobProfiles, requirements, services } from '../data/site-content.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -131,6 +132,28 @@ const countFor = (filter) => filter.key === 'all'
               <a class="service-card__bottom" href="#kontakt"><span>LEISTUNG ANFRAGEN</span><i aria-hidden="true">→</i></a>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison section-pad" id="vergleich" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-label reveal"><span class="section-label__number" aria-hidden="true">↔</span><span>IM DIREKTEN VERGLEICH</span><i></i><span>GEHÖLZPFLEGE</span></div>
+        <div class="comparison__layout">
+          <div class="comparison__copy">
+            <p class="micro-label reveal">VORHER / NACHHER</p>
+            <h2 class="display-heading reveal" id="comparison-title">Pflege macht<br /><em>den Unterschied.</em></h2>
+            <p class="reveal">Ein Bildpaar aus dem Bereich Gehölzpflege zeigt eine Böschung entlang von Straße und Gehweg vor und nach der Freistellung. Ziehen Sie den Regler, um die beiden Aufnahmen zu vergleichen.</p>
+            <span class="comparison__note reveal"><i aria-hidden="true">↔</i> Regler ziehen oder mit den Pfeiltasten bewegen</span>
+          </div>
+          <BeforeAfter
+            id="gehoelzpflege"
+            before={asset('/images/comparisons/tree-care-before.jpg')}
+            after={asset('/images/comparisons/tree-care-after.jpg')}
+            beforeAlt="Dicht bewachsene Böschung vor der Gehölzpflege entlang einer Straße und eines Gehwegs"
+            afterAlt="Freigestellte Böschung nach der Gehölzpflege, neben Straße und Gehweg"
+            caption="Gehölzpflege an einer Straßenböschung"
+          />
         </div>
       </div>
     </section>
@@ -277,14 +300,18 @@ const countFor = (filter) => filter.key === 'all'
 
   <SiteFooter />
 
-  <dialog class="lightbox" id="lightbox" aria-label="Vergrößerte Aufnahme">
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-status">
     <div class="lightbox__inner">
       <button class="lightbox__close" type="button" aria-label="Bild schließen">×</button>
       <figure>
-        <img id="lightbox-image" src="" alt="" />
+        <div class="lightbox__stage">
+          <img id="lightbox-image" src="" alt="" />
+          <button class="lightbox__nav lightbox__nav--previous" type="button" data-lightbox-previous aria-label="Vorheriges Bild"><span aria-hidden="true">←</span></button>
+          <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Nächstes Bild"><span aria-hidden="true">→</span></button>
+        </div>
         <figcaption><span class="micro-label">AUS DEM WÜBBE-LEISTUNGSSPEKTRUM</span><strong id="lightbox-title"></strong></figcaption>
       </figure>
-      <span class="lightbox__index" aria-hidden="true">SCHLIESSEN MIT ESC</span>
+      <span class="lightbox__status" id="lightbox-status" role="status" aria-live="polite" aria-atomic="true"></span>
     </div>
   </dialog>
 </BaseLayout>

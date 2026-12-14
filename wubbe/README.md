@@ -5,14 +5,15 @@ Eine deutschsprachige, responsive Website mit Astro 7.4.1. Die redaktionellen In
 ## Inhalte und Aufbau
 
 - `src/data/site-content.js` — Leistungstexte, Zertifizierungen, Karriereprofile und Galerieeinträge.
-- `src/components/` — gemeinsame Kopf- und Fußzeile.
-- `src/pages/index.astro` — Unternehmensseite mit Leistungen, Geschichte, Qualifikationen, Karriere, Bildergalerie und direktem Kontakt.
+- `src/components/` — gemeinsame Kopf- und Fußzeile sowie der barrierearme Vorher-Nachher-Vergleich.
+- `src/pages/index.astro` — Unternehmensseite mit Leistungen, Geschichte, Qualifikationen, Karriere, Bildergalerie, Vergleichsslider und direktem Kontakt.
 - `src/pages/impressum.astro` — Impressum aus den erfassten Unternehmensangaben.
 - `public/images/brand/` — ausgewähltes Wübbe-Markenzeichen.
 - `public/images/hero/` — Titelbild aus dem Über-uns-Bereich.
 - `public/images/services/` — je ein passendes Motiv für die Leistungsbereiche.
 - `public/images/company/` — Logistik- und Zertifizierungsbilder.
 - `public/images/projects/` — kuratierte Arbeitseinblicke, gefiltert nach Tätigkeitsbereich.
+- `public/images/comparisons/` — ausgewähltes Vorher-Nachher-Bildpaar zur Gehölzpflege.
 - `public/images/contact/` — Bild für den Kontaktabschluss.
 
 Die Website verwendet nur ausgewählte, optimierte Medien aus `research/wuebbe/media/raw/`; die übrigen Crawl-Dateien bleiben im Research-Archiv. Beispiele für die Zuordnung:
@@ -38,7 +39,11 @@ Die Website verwendet nur ausgewählte, optimierte Medien aus `research/wuebbe/m
 | `images/projects/field-maintenance.jpg` | `IMG-20210620-WA0016-1030x773.jpg` |
 | `images/projects/forest-road.jpg` | `IMG-20221104-WA0035-1030x773.jpg` |
 | `images/projects/ditch-maintenance.jpg` | `IMG_0208-1030x769.jpg` |
+| `images/comparisons/tree-care-before.jpg` | `vorher-1030x773.jpg` |
+| `images/comparisons/tree-care-after.jpg` | `nachher-1030x773.jpg` |
 | `images/contact/woodland-work.jpg` | `Titelbild-3-1500x430.jpg` |
+
+Der Vorher-Nachher-Regler funktioniert per Maus, Touch und Tastatur; der native Slider meldet seinen aktuellen Stand für Screenreader. In der vergrößerten Galerie gibt es Vor-/Zurück-Schaltflächen, Pfeiltasten und Wischgesten. Bewegungen bleiben mit `prefers-reduced-motion` reduziert.
 
 Die Karriereübersicht kennzeichnet die Stellen als Profile aus der erfassten Unternehmensdarstellung und verweist für die aktuelle Verfügbarkeit auf direkten Kontakt. Es gibt kein funktionsloses Demo-Formular; Telefonnummer und E-Mail sind direkt verlinkt.
 
