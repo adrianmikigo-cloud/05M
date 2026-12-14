@@ -55,3 +55,7 @@ zasobów działały pod adresem https://adrianmikigo-cloud.github.io/05M/.
 Deploy odbywa się przez GitHub Actions (`.github/workflows/pages.yml`):
 na push do gałęzi `arena/72f653ac-05m` workflow buduje stronę i publikuje
 katalog `dist/` jako artefakt Pages. Weryfikacja deployu: `gh run watch`.
+
+Uwaga: repo ma ograniczenie polityki gałęzi dla środowiska `github-pages`
+(publish tylko z wybranych gałęzi), dlatego workflow nie deklaruje tego
+środowiska — publikacja odbywa się bezpośrednio przez API Pages.
