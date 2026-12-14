@@ -1,0 +1,697 @@
+---
+// Strona wizytówkowa: „Książęca" Kwiaciarnia Gabriela Wrona, Człuchów
+// Samodzielny układ (bez layoutu Kociewie Live) — oddzielna domena treści w obrębie strony.
+const SHOP = {
+  name: '„Książęca” Kwiaciarnia',
+  owner: 'Gabriela Wrona',
+  street: 'ul. Długosza 41',
+  postcode: '77-300',
+  city: 'Człuchów',
+  region: 'woj. pomorskie',
+  phone: '+48 502 461 847',
+  phoneHref: '+48502461847',
+  email: 'gabrysia.wrona@interia.pl',
+  nip: '8431389656',
+  regon: '771632898',
+  lat: '53.66521',
+  lng: '17.35711',
+};
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>„Książęca” Kwiaciarnia — kwiaty w Człuchowie, ul. Długosza 41</title>
+    <meta
+      name="description"
+      content="Kwiaciarnia „Książęca” Gabrieli Wrony w Człuchowie. Bukiety, kompozycje i kwiaty cięte — zamówienie telefoniczne lub e-mailowe."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#fbf7f1" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/05M/kwiaciarnia/" />
+    <meta property="og:title" content="„Książęca” Kwiaciarnia — Człuchów" />
+    <meta
+      property="og:description"
+      content="Kwiaciarnia w Człuchowie przy ul. Długosza 41. Bukiety, kompozycje, kwiaty na okazję."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/05M/kwiaciarnia/" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body>
+    <a class="kr-skip" href="#main">Przejdź do treści</a>
+
+    <header class="kr-hero">
+      <div class="kr-hero__bg" aria-hidden="true">
+        <svg viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M526 12c-14 18-30 34-44 52" stroke="#C9A227" stroke-width="1.5" opacity=".55" />
+          <path d="M526 12c6 34-6 74-26 112" stroke="#C9A227" stroke-width="1.5" opacity=".35" />
+          <g opacity=".9">
+            <circle cx="526" cy="12" r="13" fill="#D98C82" />
+            <circle cx="504" cy="30" r="10" fill="#E8B4A8" />
+            <circle cx="548" cy="34" r="9" fill="#D98C82" />
+            <circle cx="516" cy="48" r="11" fill="#E8B4A8" />
+            <circle cx="538" cy="58" r="8" fill="#C9A227" />
+          </g>
+          <g opacity=".75">
+            <path d="M70 372c0-46 14-86 40-118" stroke="#2F4A3C" stroke-width="1.4" />
+            <path d="M70 372c-34-2-58 12-74 34 32 4 58-8 74-34Z" fill="#3C5A49" opacity=".55" />
+            <path d="M70 372c34-2 58 12 74 34-32 4-58-8-74-34Z" fill="#3C5A49" opacity=".35" />
+            <circle cx="110" cy="254" r="9" fill="#D98C82" opacity=".9" />
+            <circle cx="128" cy="272" r="7" fill="#E8B4A8" opacity=".9" />
+            <circle cx="102" cy="278" r="6" fill="#E8B4A8" opacity=".8" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="kr-wrap kr-hero__inner">
+        <p class="kr-eyebrow">Kwiaciarnia · Człuchów</p>
+        <h1 class="kr-title">
+          <span class="kr-title__mark" aria-hidden="true">✿</span>
+          Książęca
+        </h1>
+        <p class="kr-lead">
+          Kwiaty w centrum Człuchowa. Bukiety, kompozycje i kwiaty cięte — od prostego
+          upominku po dekorację na wyjątkowy dzień.
+        </p>
+        <div class="kr-actions">
+          <a class="kr-btn kr-btn--primary" href={'tel:' + SHOP.phoneHref}>Zadzwoń: {SHOP.phone}</a>
+          <a class="kr-btn" href={'mailto:' + SHOP.email}>Napisz e-mail</a>
+        </div>
+        <p class="kr-meta">{SHOP.street} {SHOP.postcode}, {SHOP.city} · {SHOP.region}</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="kr-section">
+        <div class="kr-wrap kr-grid">
+          <div class="kr-col">
+            <p class="kr-eyebrow">O kwiaciarni</p>
+            <h2 class="kr-h2">Kwiaty dobrane do chwili</h2>
+            <p>
+              „Książęca” to kwiaciarnia prowadzona w Człuchowie przez Gabrielę Wroną.
+              Działalność jest rejestrowana w CEIDG od 2004 roku, więc w praktyce
+              dziesięciolecia temu zyskała stałe miejsce w życiu miasta.
+            </p>
+            <p>
+              Najlepiej sprawdza się rozmowa: opowiedz, na jaki okazję potrzebujesz kwiatów
+              — do wyboru budują się z tego różnice. Telefon lub e-mail działają przez cały tydzień.
+            </p>
+          </div>
+          <aside class="kr-card">
+            <p class="kr-card__label">Najprościej</p>
+            <p class="kr-card__value">Zamówienie</p>
+            <a class="kr-link" href={'tel:' + SHOP.phoneHref}>{SHOP.phone}</a>
+            <a class="kr-link" href={'mailto:' + SHOP.email}>{SHOP.email}</a>
+            <p class="kr-card__note">Jeśli dzwonisz po godzinach — zostaw wiadomość, oddzwonimy.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="kr-section">
+        <div class="kr-wrap">
+          <p class="kr-eyebrow">Oferta</p>
+          <h2 class="kr-h2">Na co zwykle pytają</h2>
+          <div class="kr-cards">
+            <article class="kr-item">
+              <h3>Bukiety</h3>
+              <p>Kompozycja z dostępnych kwiatów — jej kształt i paleta dopasowujemy do okazji i sezonu.</p>
+            </article>
+            <article class="kr-item">
+              <h3>Kompozycje</h3>
+              <p>Dłuższe formy do wnętrza: stolik, parapet, przyjęcie. Rozmiar i styl ustalamy na miejscu.</p>
+            </article>
+            <article class="kr-item">
+              <h3>Okazje specjalne</h3>
+              <p>Urodziny, imieniny, rocznice i inne momenty — warto zapytać z wyprzedzeniem.</p>
+            </article>
+          </div>
+          <p class="kr-note">
+            Konkretna lista i dostępność kwiatów zmieniają się wraz ze sezonem —
+            najpewniejsza jest rozmowa telefoniczna. Podane wyżej kierunki mają charakter
+            poglądowy; o aktualnej ofercie decyduje rozmowa.
+          </p>
+        </div>
+      </section>
+
+      <section class="kr-section">
+        <div class="kr-wrap">
+          <p class="kr-eyebrow">Kadry</p>
+          <h2 class="kr-h2">Jak mogą wyglądać kwiaty</h2>
+          <div class="kr-gallery">
+            <figure class="kr-shot">
+              <img src="/05M/photos/kwiaciarnia/bukiet-na-okazje.jpg" alt="Bukiet kwiatów" width="500" height="333" />
+            </figure>
+            <figure class="kr-shot">
+              <img src="/05M/photos/kwiaciarnia/kompozycja-kwiatowa.jpg" alt="Kompozycja kwiatowa" width="500" height="667" />
+            </figure>
+            <figure class="kr-shot">
+              <img src="/05M/photos/kwiaciarnia/bukiet-kolory.jpg" alt="Bukiet kwiatów" width="500" height="750" />
+            </figure>
+          </div>
+          <p class="kr-note">
+            To zdjęcia poglądowe (stock, licencja Pexels) — nie pokazują naszej konkretnej aranżacji.
+            Jeśli masz własne zdjęcia, chętnie podmienimy je.
+          </p>
+        </div>
+      </section>
+
+      <section class="kr-section kr-section--contact">
+        <div class="kr-wrap kr-contact">
+          <div>
+            <p class="kr-eyebrow">Kontakt</p>
+            <h2 class="kr-h2">Odwiedź nas lub zadzwoń</h2>
+            <ul class="kr-list">
+              <li>
+                <span>Adres</span>
+                <strong>{SHOP.street} {SHOP.postcode}, {SHOP.city}, {SHOP.region}</strong>
+              </li>
+              <li>
+                <span>Telefon</span>
+                <a href={'tel:' + SHOP.phoneHref}>{SHOP.phone}</a>
+              </li>
+              <li>
+                <span>E-mail</span>
+                <a href={'mailto:' + SHOP.email}>{SHOP.email}</a>
+              </li>
+              <li>
+                <span>Godziny otwarcia</span>
+                <strong>Potwierdź telefonicznie — nie mamy stałych godzin na stronie</strong>
+              </li>
+              <li>
+                <span>Identyfikatory</span>
+                <strong>NIP {SHOP.nip} · REGON {SHOP.regon}</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="kr-map">
+            <p class="kr-map__label">Na mapie</p>
+            <a
+              class="kr-map__btn"
+              href={'https://www.google.com/maps/search/?api=1&query=' +
+                SHOP.lat +
+                ',' +
+                SHOP.lng}
+              target="_blank"
+              rel="noopener"
+            >
+              Otwórz w Google Maps →
+            </a>
+            <p class="kr-map__coords">
+              {SHOP.lat}, {SHOP.lng}
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="kr-footer">
+      <div class="kr-wrap kr-footer__inner">
+        <p class="kr-footer__name">„Książęca” Kwiaciarnia — {SHOP.owner}</p>
+        <p>
+          {SHOP.street} {SHOP.postcode}, {SHOP.city} · {SHOP.phone} · {SHOP.email}
+        </p>
+        <p class="kr-footer__fine">
+          Strona wizytówkowa. Zdjęcia poglądowe (Pexels). NIP {SHOP.nip}.
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      :root {
+        --kr-ink: #1d2b24;
+        --kr-ink-soft: #4a5a51;
+        --kr-cream: #fbf7f1;
+        --kr-paper: #ffffff;
+        --kr-blush: #d98c82;
+        --kr-blush-soft: #f3ded8;
+        --kr-leaf: #2f4a3c;
+        --kr-gold: #b9922f;
+        --kr-line: #e8ded2;
+        --kr-radius: 18px;
+        --kr-wrap: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--kr-cream);
+        color: var(--kr-ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .kr-wrap {
+        width: 100%;
+        max-width: var(--kr-wrap);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .kr-skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--kr-leaf);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 0 0 10px 0;
+        z-index: 50;
+      }
+      .kr-skip:focus {
+        left: 0;
+      }
+
+      /* — hero — */
+      .kr-hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(120% 90% at 85% 10%, #f7e3dd 0%, rgba(247, 227, 221, 0) 55%),
+          radial-gradient(90% 80% at 10% 95%, #eef0e6 0%, rgba(238, 240, 230, 0) 60%),
+          var(--kr-cream);
+        border-bottom: 1px solid var(--kr-line);
+      }
+
+      .kr-hero__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .kr-hero__bg svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .kr-hero__inner {
+        position: relative;
+        padding-top: 92px;
+        padding-bottom: 96px;
+      }
+
+      .kr-eyebrow {
+        margin: 0 0 18px;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--kr-gold);
+        font-weight: 600;
+      }
+
+      .kr-title {
+        margin: 0;
+        font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+        font-weight: 500;
+        font-size: clamp(3.4rem, 12vw, 7.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+        color: var(--kr-ink);
+      }
+      .kr-title__mark {
+        display: inline-block;
+        font-size: 0.5em;
+        vertical-align: 0.12em;
+        margin-right: 0.12em;
+        color: var(--kr-blush);
+      }
+
+      .kr-lead {
+        margin: 28px 0 0;
+        max-width: 46ch;
+        font-size: clamp(1.02rem, 2.4vw, 1.22rem);
+        color: var(--kr-ink-soft);
+      }
+
+      .kr-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .kr-btn {
+        display: inline-block;
+        padding: 14px 24px;
+        border-radius: 999px;
+        border: 1px solid var(--kr-line);
+        background: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      }
+      .kr-btn:hover {
+        transform: translateY(-2px);
+        border-color: #d9c8b6;
+        background: #fff;
+      }
+
+      .kr-btn--primary {
+        background: var(--kr-leaf);
+        color: #fff;
+        border-color: var(--kr-leaf);
+      }
+      .kr-btn--primary:hover {
+        background: #263d31;
+        border-color: #263d31;
+      }
+
+      .kr-meta {
+        margin: 26px 0 0;
+        font-size: 0.92rem;
+        color: var(--kr-ink-soft);
+      }
+
+      /* — sekcje — */
+      .kr-section {
+        padding: 84px 0;
+      }
+      .kr-section--contact {
+        padding-top: 48px;
+        background: var(--kr-leaf);
+        color: #f4efe7;
+      }
+
+      .kr-h2 {
+        margin: 0 0 26px;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+      }
+
+      .kr-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: start;
+      }
+      .kr-col p {
+        margin: 0 0 18px;
+        color: var(--kr-ink-soft);
+      }
+
+      .kr-card {
+        background: var(--kr-paper);
+        border: 1px solid var(--kr-line);
+        border-radius: var(--kr-radius);
+        padding: 30px 28px;
+        box-shadow: 0 18px 40px -32px rgba(29, 43, 36, 0.5);
+      }
+      .kr-card__label {
+        margin: 0 0 10px;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--kr-gold);
+      }
+      .kr-card__value {
+        margin: 0 0 18px;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.6rem;
+      }
+      .kr-link {
+        display: block;
+        text-decoration: none;
+        color: var(--kr-leaf);
+        border-bottom: 1px solid transparent;
+        padding: 5px 0;
+        font-weight: 500;
+      }
+      .kr-link:hover {
+        border-bottom-color: var(--kr-leaf);
+      }
+      .kr-card__note {
+        margin: 18px 0 0;
+        font-size: 0.85rem;
+        color: var(--kr-ink-soft);
+      }
+
+      .kr-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .kr-item {
+        background: var(--kr-paper);
+        border: 1px solid var(--kr-line);
+        border-radius: var(--kr-radius);
+        padding: 28px 26px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .kr-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 44px -34px rgba(29, 43, 36, 0.55);
+      }
+      .kr-item h3 {
+        margin: 0 0 10px;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 500;
+        font-size: 1.3rem;
+      }
+      .kr-item p {
+        margin: 0;
+        color: var(--kr-ink-soft);
+        font-size: 0.95rem;
+      }
+
+      .kr-note {
+        margin: 28px 0 0;
+        font-size: 0.85rem;
+        color: var(--kr-ink-soft);
+        max-width: 70ch;
+      }
+
+      /* — galeria — */
+      .kr-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .kr-shot {
+        margin: 0;
+        border-radius: var(--kr-radius);
+        overflow: hidden;
+        background: var(--kr-blush-soft);
+        aspect-ratio: 4 / 5;
+      }
+      .kr-shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+      .kr-shot:hover img {
+        transform: scale(1.04);
+      }
+
+      /* — kontakt — */
+      .kr-contact {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .kr-section--contact .kr-eyebrow {
+        color: #d9b46a;
+      }
+      .kr-section--contact .kr-h2 {
+        color: #fff;
+      }
+      .kr-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .kr-list li {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .kr-list span {
+        font-size: 0.76rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #b9c9be;
+        padding-top: 3px;
+      }
+      .kr-list strong,
+      .kr-list a {
+        font-weight: 400;
+        text-decoration: none;
+        color: #f4efe7;
+      }
+      .kr-list a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      .kr-map {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--kr-radius);
+        padding: 28px 26px;
+      }
+      .kr-map__label {
+        margin: 0 0 12px;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #d9b46a;
+      }
+      .kr-map__btn {
+        display: inline-block;
+        background: #f4efe7;
+        color: #1d2b24;
+        text-decoration: none;
+        padding: 13px 20px;
+        border-radius: 999px;
+        font-weight: 500;
+        transition: transform 0.25s ease;
+      }
+      .kr-map__btn:hover {
+        transform: translateY(-2px);
+      }
+      .kr-map__coords {
+        margin: 18px 0 0;
+        font-size: 0.82rem;
+        color: #b9c9be;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* — stopka — */
+      .kr-footer {
+        background: #16241d;
+        color: #c9d3cb;
+        padding: 40px 0;
+        font-size: 0.9rem;
+      }
+      .kr-footer__inner p {
+        margin: 0 0 6px;
+      }
+      .kr-footer__name {
+        color: #f4efe7;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.1rem;
+      }
+      .kr-footer__fine {
+        font-size: 0.78rem;
+        color: #8fa396;
+        margin-top: 14px;
+      }
+
+      /* — wejście — */
+      .kr-hero__inner,
+      .kr-section {
+        animation: kr-rise 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      }
+      .kr-section:nth-of-type(2) {
+        animation-delay: 0.06s;
+      }
+      .kr-section:nth-of-type(3) {
+        animation-delay: 0.12s;
+      }
+      .kr-section:nth-of-type(4) {
+        animation-delay: 0.18s;
+      }
+      .kr-footer {
+        animation: kr-rise 0.7s 0.24s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      }
+      @keyframes kr-rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .kr-hero__inner,
+        .kr-section,
+        .kr-footer {
+          animation: none;
+        }
+        .kr-btn,
+        .kr-item,
+        .kr-shot img {
+          transition: none;
+        }
+      }
+
+      /* — mobilny — */
+      @media (max-width: 900px) {
+        .kr-grid,
+        .kr-contact {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+        .kr-cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kr-gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kr-section {
+          padding: 64px 0;
+        }
+        .kr-hero__inner {
+          padding-top: 72px;
+          padding-bottom: 76px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .kr-gallery {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kr-list li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2px;
+        }
+        .kr-list span {
+          padding-top: 0;
+        }
+        .kr-actions .kr-btn {
+          flex: 1 1 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </body>
+</html>
