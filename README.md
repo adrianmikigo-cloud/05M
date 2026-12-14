@@ -51,3 +51,7 @@ zawiera link do źródła.
 GitHub Pages (repo `adrianmikigo-cloud/05M`) — build do katalogu `dist/`.
 Skonfigurowano `base: '/05M/'` w `astro.config.mjs`, tak aby ścieżki
 zasobów działały pod adresem https://adrianmikigo-cloud.github.io/05M/.
+
+Deploy odbywa się przez GitHub Actions (`.github/workflows/pages.yml`):
+na push do gałęzi `arena/72f653ac-05m` workflow buduje stronę i publikuje
+katalog `dist/` jako artefakt Pages. Weryfikacja deployu: `gh run watch`.
