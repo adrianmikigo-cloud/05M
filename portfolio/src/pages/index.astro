@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Preloader from '../components/Preloader.astro';
+import Cursor from '../components/Cursor.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Services from '../components/Services.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout>
+  <Preloader />
+  <Cursor />
+  <Header />
+
+  <main>
+    <Hero />
+    <Marquee
+      variant="accent"
+      duration={30}
+      text="Plakaty|Ulotki|Okładki|Logotypy|Billboardy|Katalogi|Wizytówki|Retusz"
+    />
+    <About />
+    <Work />
+    <Marquee
+      variant="dark"
+      reverse
+      duration={38}
+      text="Photoshop|Illustrator|InDesign|Figma|CMYK|PDF/X-4|Typografia|Spady i siatki"
+    />
+    <Services />
+    <Contact />
+  </main>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Studio Forma — grafik komputerowy | plakaty, druki, okładki, billboardy',
+  description =
+    'Grafik komputerowy: plakaty, ulotki, okładki książek, katalogi, wizytówki i reklama zewnętrzna. Od szkicu po gotowy plik do druku.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff5a1f'/><text x='32' y='46' font-size='42' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%230b0b0c'>F</text></svg>"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Safety net: never leave the page locked if the main script fails.
+      setTimeout(function () {
+        var pre = document.getElementById('preloader');
+        if (pre && !pre.classList.contains('is-done')) {
+          pre.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+          document.body.classList.add('is-ready');
+        }
+      }, 4000);
+    </script>
+    <noscript>
+      <style>
+        .preloader { display: none !important; }
+        body.is-loading { overflow: auto !important; }
+      </style>
+    </noscript>
+  </head>
+  <body class="is-loading">
+    <div class="grain" aria-hidden="true"></div>
+    <slot />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+---
+import borys from '../assets/borys-cards.webp';
+import jam from '../assets/jam-session-held.webp';
+import ethiopia from '../assets/ethiopia-book.webp';
+import bnp from '../assets/bnp-paribas-brochure.webp';
+import intercars from '../assets/intercars-billboard.webp';
+
+const services = [
+  {
+    title: 'Identyfikacja wizualna',
+    desc: 'Logo, księga znaku, wizytówki i papeteria. Projektuję znaki, które działają w druku, w sieci i na szyldzie — z pełnymi zestawami plików źródłowych i produkcyjnych.',
+    tags: ['Logo', 'Wizytówki', 'Papeteria', 'Księga znaku'],
+    img: borys,
+  },
+  {
+    title: 'Plakaty i afisze',
+    desc: 'Plakaty koncertowe, eventowe i promocyjne. Mocna typografia, kompozycja, która czyta się z dziesięciu metrów, i przygotowanie pod druk wielkoformatowy.',
+    tags: ['Typografia', 'Druk A1/A2', 'Social media'],
+    img: jam,
+  },
+  {
+    title: 'Książki i magazyny',
+    desc: 'Okładki, skład wewnętrzny, łamanie tekstów, praca z fotografią i infografiką. Prowadzę projekt od manuskryptu po plik PDF/X gotowy do drukarni.',
+    tags: ['InDesign', 'Okładki', 'Skład', 'PDF/X'],
+    img: ethiopia,
+  },
+  {
+    title: 'Druki reklamowe',
+    desc: 'Katalogi firmowe, ulotki, broszury, foldery i roll-upy. Układ oparty na siatce, czytelna hierarchia i poprawne przygotowanie spadów oraz wybarwień CMYK.',
+    tags: ['Katalogi', 'Ulotki', 'Foldery', 'CMYK'],
+    img: bnp,
+  },
+  {
+    title: 'Reklama zewnętrzna',
+    desc: 'Billboardy, banery, witryny i oznakowanie. Skalowalne pliki, kontrast dopasowany do oglądania z dystansu i wersje pod różne nośniki.',
+    tags: ['Billboardy', 'Banery', 'Szyldy'],
+    img: intercars,
+  },
+];
+
+const previews = services.map((s) => s.img.src);
+---
+
+<section class="services section--cream" id="uslugi">
+  <div class="container">
+    <header class="sec-head">
+      <span class="sec-label" data-reveal>(03) — Usługi</span>
+      <h2 class="sec-title">
+        <span class="line" style="--d:.05s"><span>Co mogę</span></span>
+        <span class="line" style="--d:.16s"><span>dla Ciebie <em>zrobić</em></span></span>
+      </h2>
+    </header>
+
+    <div class="svc-list">
+      {services.map((s, i) => (
+        <div class="svc svc__item" data-idx={i}>
+          <div class="svc__row" role="button" tabindex="0" aria-expanded="false">
+            <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="svc__title">{s.title}</h3>
+            <span class="svc__plus" aria-hidden="true">+</span>
+          </div>
+          <div class="svc__panel">
+            <div class="svc__panel-inner">
+              <p>{s.desc}</p>
+              <div class="svc__tags">
+                {s.tags.map((t) => <span>{t}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="svc-preview" id="svc-preview" aria-hidden="true">
+  {previews.map((src, i) => (
+    <img src={src} alt="" class:list={{ 'is-active': i === 0 }} data-idx={i} />
+  ))}
+</div>

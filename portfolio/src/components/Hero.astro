@@ -1,0 +1,59 @@
+---
+import jam from '../assets/jam-session-held.webp';
+import board from '../assets/intercars-billboard.webp';
+import book from '../assets/ekogrod-book.webp';
+
+const rotatorWords = ['plakaty', 'okładki', 'ulotki', 'billboardy', 'logotypy'];
+---
+
+<section class="hero" id="top">
+  <div class="hero__orbs" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+  </div>
+
+  <figure class="float float--1" data-mouse="0.035">
+    <img src={jam.src} alt="Plakat JamSession" width="270" height="340" />
+  </figure>
+  <figure class="float float--2" data-mouse="0.055">
+    <img src={board.src} alt="Billboard Inter Cars" width="210" height="140" />
+  </figure>
+  <figure class="float float--3" data-mouse="0.045">
+    <img src={book.src} alt="Okładka książki Efektywny ekogród" width="190" height="240" />
+  </figure>
+
+  <div class="hero__inner container">
+    <div class="hero__badge" data-reveal style="--d:.7s">
+      <span class="dot"></span>
+      Grafik komputerowy · przyjmuję zlecenia
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line" style="--d:.15s"><span>Projektuję</span></span>
+      <span class="line" style="--d:.28s"><span class="outline">formy,</span></span>
+      <span class="line" style="--d:.41s"><span>które <em>zostają</em></span></span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__sub" data-reveal style="--d:.85s">
+        Plakaty, okładki, ulotki, katalogi i reklama zewnętrzna — od pierwszego szkicu po
+        gotowy, poprawny plik do druku (CMYK, spady, PDF/X).
+      </p>
+      <div class="hero__actions" data-reveal style="--d:.95s">
+        <a href="#realizacje" class="btn btn--fill" data-magnetic><span>Zobacz realizacje</span></a>
+        <a href="#kontakt" class="btn btn--ghost" data-magnetic><span>Napisz do mnie</span></a>
+      </div>
+    </div>
+
+    <div class="hero__meta" data-reveal style="--d:1.05s">
+      <span>W portfolio:</span>
+      <span class="rotator" id="rotator">
+        {rotatorWords.map((w, i) => (
+          <span class:list={{ 'is-active': i === 0 }}>{w}</span>
+        ))}
+      </span>
+    </div>
+  </div>
+
+  <a href="#realizacje" class="hero__scroll">Przewiń <i>↓</i></a>
+</section>

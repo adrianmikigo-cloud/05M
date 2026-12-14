@@ -1,0 +1,30 @@
+---
+interface Props {
+  text: string;
+  variant?: 'accent' | 'dark';
+  reverse?: boolean;
+  duration?: number;
+}
+
+const { text, variant = 'accent', reverse = false, duration = 32 } = Astro.props;
+const items = text.split('|');
+---
+
+<div
+  class:list={['marquee', `marquee--${variant}`, { 'is-reverse': reverse }]}
+  style={`--dur:${duration}s`}
+  aria-hidden="true"
+>
+  <div class="marquee__track">
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {items.map((item) => (
+          <>
+            <span>{item}</span>
+            <i>✳</i>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

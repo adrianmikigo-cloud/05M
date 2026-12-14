@@ -1,0 +1,239 @@
+---
+import jam from '../assets/jam-session-held.webp';
+import marley from '../assets/marley-poster.webp';
+import bnp from '../assets/bnp-paribas-brochure.webp';
+import ravenol from '../assets/ravenol-brochure.webp';
+import hagadabon from '../assets/hagadabon-flyer.webp';
+import ethiopia from '../assets/ethiopia-book.webp';
+import intercars from '../assets/intercars-billboard.webp';
+import gidon from '../assets/gidon-poster.webp';
+import borys from '../assets/borys-cards.webp';
+import kociewska from '../assets/kociewska-poster.webp';
+import nieSam from '../assets/nie-jestes-sam.webp';
+import ekogrod from '../assets/ekogrod-book.webp';
+import zdrowie from '../assets/zdrowie-magazine.webp';
+
+const projects = [
+  { src: jam, title: 'JamSession — plakat koncertowy', cat: 'plakaty', label: 'Plakaty', span: 'w8', extra: '', year: '2017' },
+  { src: marley, title: 'JamSession · urodziny Boba Marleya', cat: 'plakaty', label: 'Plakaty', span: '', extra: '', year: '2017' },
+  { src: bnp, title: 'BNP Paribas Lease Group — katalog', cat: 'druki', label: 'Druki', span: '', extra: '', year: '2018' },
+  { src: ravenol, title: 'Ravenol — katalog techniczny', cat: 'druki', label: 'Druki', span: '', extra: '', year: '2019' },
+  { src: hagadabon, title: 'Hágaðabón — ulotka promocyjna', cat: 'druki', label: 'Druki', span: '', extra: '', year: '2020' },
+  { src: ethiopia, title: 'Etiopia — skład albumu podróżniczego', cat: 'ksiazki', label: 'Książki', span: 'w6', extra: '', year: '2021' },
+  { src: intercars, title: 'Inter Cars — kampania outdoor', cat: 'outdoor', label: 'Outdoor', span: 'w6', extra: '', year: '2022' },
+  { src: gidon, title: 'Gidon & One Love Orchestra — afisz', cat: 'plakaty', label: 'Plakaty', span: '', extra: 'sq', year: '2016' },
+  { src: borys, title: 'P.H.U. Borys — system wizytówek', cat: 'identyfikacja', label: 'Identyfikacja', span: '', extra: 'sq', year: '2021' },
+  { src: kociewska, title: 'Kociewska Wiosna — plakat', cat: 'plakaty', label: 'Plakaty', span: '', extra: 'sq', year: '2016' },
+  { src: nieSam, title: '„Nie jesteś sam” — okładka', cat: 'ksiazki', label: 'Książki', span: '', extra: '', year: '2020' },
+  { src: ekogrod, title: '„Efektywny ekogród” — okładka', cat: 'ksiazki', label: 'Książki', span: '', extra: '', year: '2019' },
+  { src: zdrowie, title: 'Zdrowie z Wyboru — magazyn', cat: 'druki', label: 'Druki', span: '', extra: '', year: '2022' },
+];
+
+const filters = [
+  { id: 'all', label: 'Wszystkie' },
+  { id: 'plakaty', label: 'Plakaty' },
+  { id: 'druki', label: 'Druki' },
+  { id: 'ksiazki', label: 'Książki' },
+  { id: 'identyfikacja', label: 'Identyfikacja' },
+  { id: 'outdoor', label: 'Outdoor' },
+];
+---
+
+<section class="work" id="realizacje">
+  <div class="container">
+    <header class="sec-head">
+      <span class="sec-label" data-reveal>(02) — Realizacje</span>
+      <h2 class="sec-title">
+        <span class="line" style="--d:.05s"><span>Wybrane</span></span>
+        <span class="line" style="--d:.16s"><span>projekty <em>2016–2026</em></span></span>
+      </h2>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filtr realizacji">
+      {filters.map((f, i) => (
+        <button
+          class:list={['filter', { 'is-active': i === 0 }]}
+          data-filter={f.id}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="work__grid" id="work-grid">
+      {projects.map((p, i) => (
+        <article
+          class:list={['card', p.span, p.extra]}
+          data-cat={p.cat}
+          data-tilt
+          data-cursor="view"
+          data-reveal
+          data-full={p.src.src}
+          data-title={p.title}
+          data-label={p.label}
+          data-year={p.year}
+          style={`--d:${(i % 3) * 0.09}s`}
+          tabindex="0"
+          role="button"
+          aria-label={`Powiększ: ${p.title}`}
+        >
+          <div class="card__media">
+            <img src={p.src.src} alt={p.title} loading="lazy" decoding="async" />
+            <div class="card__overlay">
+              <span class="card__cat">{p.label} · {p.year}</span>
+              <h3 class="card__title">{p.title}</h3>
+            </div>
+            <span class="card__idx">{String(i + 1).padStart(2, '0')}</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <button class="lb__close" id="lb-close" aria-label="Zamknij podgląd">✕</button>
+  <button class="lb__nav lb__prev" id="lb-prev" aria-label="Poprzedni projekt">←</button>
+  <figure class="lb__fig">
+    <img id="lb-img" src="" alt="" />
+    <figcaption class="lb__cap">
+      <span id="lb-meta"></span>
+      <strong id="lb-title"></strong>
+    </figcaption>
+  </figure>
+  <button class="lb__nav lb__next" id="lb-next" aria-label="Następny projekt">→</button>
+</div>
+
+<style>
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: rgba(8, 8, 9, 0.94);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 60px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s;
+  }
+
+  .lb.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s var(--ease), visibility 0s;
+  }
+
+  .lb__fig {
+    margin: 0;
+    max-width: min(1100px, 92vw);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: scale(0.94) translateY(14px);
+    transition: transform 0.55s var(--ease);
+  }
+
+  .lb.is-open .lb__fig {
+    transform: scale(1) translateY(0);
+  }
+
+  .lb__fig img {
+    max-width: 100%;
+    max-height: 72vh;
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 8px;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+  }
+
+  .lb__cap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .lb__cap span {
+    font-family: var(--font-d);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .lb__cap strong {
+    font-family: var(--font-d);
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .lb__close,
+  .lb__nav {
+    position: absolute;
+    border: 1px solid rgba(244, 241, 234, 0.25);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.35s var(--ease), color 0.35s, transform 0.35s var(--ease),
+      border-color 0.35s;
+    z-index: 2;
+  }
+
+  .lb__close:hover,
+  .lb__nav:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b0b0c;
+    transform: scale(1.08);
+  }
+
+  .lb__close {
+    top: clamp(14px, 3vw, 34px);
+    right: clamp(14px, 3vw, 34px);
+  }
+
+  .lb__prev {
+    left: clamp(10px, 3vw, 40px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lb__next {
+    right: clamp(10px, 3vw, 40px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lb__prev:hover,
+  .lb__next:hover {
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  @media (max-width: 700px) {
+    .lb__nav {
+      top: auto;
+      bottom: 18px;
+      transform: none;
+    }
+    .lb__prev { left: calc(50% - 66px); }
+    .lb__next { right: calc(50% - 66px); }
+    .lb__prev:hover, .lb__next:hover { transform: scale(1.08); }
+  }
+</style>
