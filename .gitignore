@@ -6,9 +6,8 @@ dist/
 .env.*
 !.env.example
 
-# Downloaded search-result images / source media (keep out of Git)
+# Search-result images are candidates, not the selected source-media archive.
 /image-search/
-/research/wuebbe/media/raw/
 
 # Local Python tooling
 .venv/

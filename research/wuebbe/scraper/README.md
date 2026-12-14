@@ -12,7 +12,9 @@ python3 -m venv .venv
 .venv/bin/scrapy runspider research/wuebbe/scraper/wuebbe_spider.py
 ```
 
-The spider requires Python 3.10+ and Scrapy 2.20 or newer, obeys `robots.txt`, uses a 0.5-second per-domain delay, caps per-domain concurrency at two, enables AutoThrottle, and retries failed requests at most once. The implementation is in `wuebbe_spider.py`; no site-wide link-following rule is configured. Responsive images are reduced to their largest declared candidate where possible; a gallery link to a same-site full-size file takes precedence over its thumbnail. A separate branch-scoped GitHub Actions workflow runs this spider on scraper changes, commits a successful text/index/media export to the current branch, and also uploads a seven-day artifact. A 100 MiB safeguard prevents oversized result commits. Research-only pushes do not trigger the Astro Pages deployment.
+The spider requires Python 3.10+ and Scrapy 2.20 or newer, obeys `robots.txt`, uses a 0.5-second per-domain delay, caps per-domain concurrency at two, enables AutoThrottle, and retries failed requests at most once. The implementation is in `wuebbe_spider.py`; no site-wide link-following rule is configured. Responsive images are reduced to their largest declared candidate where possible; a gallery link to a same-site full-size file takes precedence over its thumbnail.
+
+A separate branch-scoped GitHub Actions workflow runs this spider when the spider or dependency file changes, commits a successful text/index/media export to the current branch, and also uploads a seven-day artifact. A 100 MiB safeguard prevents oversized result commits. Research-only pushes do not trigger the Astro Pages deployment.
 
 ## Output
 
@@ -24,10 +26,8 @@ Successful runs write:
 - `research/wuebbe/crawl-output/crawl-summary.json` — scope and completeness counts;
 - selected downloaded media under `research/wuebbe/media/raw/<year>/<month>/...`, retaining source upload filenames.
 
-Only the downloaded binary media directory is ignored by Git; the Markdown and indexes remain reviewable source files. The existing `pages/`, `company-content.md`, and `article-content.md` in the parent directory are earlier manual captures and are **not** presented as Scrapy output. The full public attachment inventory collected earlier remains in `../media/wp-media-index.csv`; the spider does not download unreferenced library entries. Review generated text and the media index before using anything in the Astro site.
+The selected source binaries are tracked in Git, as requested. The existing `pages/`, `company-content.md`, and `article-content.md` in the parent directory are earlier manual captures and are **not** presented as Scrapy output. The full public attachment inventory collected earlier remains in `../media/wp-media-index.csv`; the spider does not download unreferenced library entries. Review generated text and the media index before using anything in the Astro site.
 
-Network reachability, broken/missing assets, or robots rules can still make a run incomplete. Check `crawl-output/crawl-summary.json`, `media-index.csv`, and Scrapy's log rather than assuming a complete download.
+## Run results
 
-## Latest sandbox run
-
-The spider was exercised on 2026-12-14 with Scrapy 2.20.0. Direct connections to `wuebbe-forst.de` were reset before any HTTP response; with `robots.txt` enforcement enabled, the run recorded **zero** successful HTTP responses or source items, so no Scrapy text export or original binary media was produced here. The summary at `../crawl-output/crawl-summary.json` records the attempt. Run the command above in an environment that can reach the source domain to collect the selected materials.
+A local sandbox attempt on 2026-12-14 could not connect to `wuebbe-forst.de` (26 network exceptions and zero HTTP responses). The same focused spider succeeded on the GitHub-hosted runner: Actions run **49261291133**, output commit **33e4733**. `../crawl-output/crawl-summary.json` records a complete run: 11/11 pages, 122/122 selected media files, no download/network failures, and no company posts (the default placeholder was skipped). The 122 files occupy about 71 MB. This is a selected-page media export, not a download of all 240 media-library entries.
