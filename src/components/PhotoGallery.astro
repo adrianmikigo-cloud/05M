@@ -1,0 +1,75 @@
+---
+const photos = [
+  {
+    file: 'gniew-castle.jpg',
+    title: 'Zamek w Gniewie',
+    alt: 'Zamek w Gniewie — kamienica z charakterystyczną wieżą widoczna z zewnątrz.',
+    credit: 'Monika Towiańska',
+    license: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Zamek_w_Gniewie_1.jpg',
+  },
+  {
+    file: 'tczew-bridge.jpg',
+    title: 'Tczew nad Wisłą',
+    alt: 'Stare miasto w Tczewie widziane od strony mostu na Wiśle.',
+    credit: 'Pumeks',
+    license: 'CC BY-SA 3.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Tczew_on_the_Vistula.jpg',
+  },
+  {
+    file: 'starogard-lake.jpg',
+    title: 'Jezioro Starogrodzkie',
+    alt: 'Woda i brzeg jeziora Starogrodzkiego.',
+    credit: '(Anyżek) Wojtek',
+    license: 'CC BY-SA 3.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Jezioro_Starogrodzkie_-_panoramio_(1).jpg',
+  },
+  {
+    file: 'kociewie-landscape.jpg',
+    title: 'Krajobraz kociewski',
+    alt: 'Otwarty krajobraz z polami i drzewami w tle.',
+    credit: 'MOs810',
+    license: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Kociewie._Krajobraz_kociewski,_okolice_Starogard_Gdanski_(2).JPG',
+  },
+];
+---
+
+<section class="section section--tight" id="kadry">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Region</p>
+      <h2>Kociewie w kadrach</h2>
+      <p class="lead">
+        Cztery spojrzenia na miejsca, które tworzą scenę wydarzeń: od grodu w Gniewie
+        po jezioro i otwarty krajobraz między miastami.
+      </p>
+    </div>
+
+    <div class="photo-grid">
+      {photos.map((photo, i) => (
+        <figure class="photo-card reveal" style={`--d: ${i * 80}ms`}>
+          <img
+            src={`/05M/photos/${photo.file}`}
+            alt={photo.alt}
+            width="1600"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="photo-title">{photo.title}</span>
+            <span class="photo-meta">
+              Zdjęcie: {photo.credit} · <a href={photo.url} target="_blank" rel="noopener">{photo.license}</a>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="photo-note">
+      Zdjęcia poglądowe pochodzą z Wikimedia Commons. Nie dokumentują konkretnych wydarzeń —
+      służą jako przedstawienie miejsc, w których odbywają się koncerty i spotkania.
+    </p>
+  </div>
+</section>

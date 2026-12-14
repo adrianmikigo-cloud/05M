@@ -16,8 +16,8 @@ npm run preview  # podgląd builda
 
 ```
 src/
-  components/     # widoki: hero, ticker, statystyki, miasta, siatka wydarzeń,
-                  #         karty, zapowiedzi, newsletter, stopka, modal
+  components/     # widoki: hero, ticker, statystyki, miasta, galeria zdjęć,
+                  #         siatka wydarzeń, karty, zapowiedzi, newsletter, stopka, modal
   data/events.ts  # dane wydarzeń i zapowiedzi (źródło: kociewie24.eu,
                   #         CKiS Tczew, SCK Starogard, Izba Regionalna Ziemi Świeckiej)
   scripts/        # vanilla JS: odsłony, filtrowanie, animacje (bez frameworków)
@@ -31,6 +31,8 @@ pages/index.astro
 - Aurora tło z dryfującymi orbami + particle canvas w hero.
 - Marquee (ticker) z zapowiedziami pod hero.
 - Liczniki animowane, odsłony elementów przy scrollu (IntersectionObserver).
+- Galeria „Kociewie w kadrach” z rzeczywistymi zdjęciami regionu (Wikimedia
+  Commons, licencje CC BY-SA; linki do źródła w podpisach).
 - Karty wydarzeń: animowane plakaty gradientowe (bez zewnętrznych obrazek —
   stabilne działanie i brak zależności od linków hotlink),
   trzy warianty widoku (kafelki / kompakt / lista), filtr po kategorii,

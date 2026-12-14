@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Ticker from '../components/Ticker.astro';
 import Stats from '../components/Stats.astro';
 import Cities from '../components/Cities.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
 import EventsSection from '../components/EventsSection.astro';
 import Announcements from '../components/Announcements.astro';
 import Newsletter from '../components/Newsletter.astro';
@@ -46,6 +47,7 @@ const tickerItems = [
   <Ticker items={tickerItems} />
   <Stats total={events.length} cities={cityStats.length} categories={categories.length} free={freeCount} />
   <Cities cities={cityStats} />
+  <PhotoGallery />
   <EventsSection events={events} categories={categories} />
   <Announcements items={announcements} events={events} />
   <Newsletter />
