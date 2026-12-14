@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   scrape:
@@ -56,6 +56,28 @@ jobs:
           if not summary.get("selected_media_references"):
               sys.exit("No selected same-site media references were found")
           PY
+
+      - name: Commit selected source files to this branch
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          roots = [Path("research/wuebbe/crawl-output"), Path("research/wuebbe/media/raw")]
+          files = [path for root in roots if root.exists() for path in root.rglob("*") if path.is_file()]
+          total_bytes = sum(path.stat().st_size for path in files)
+          print(f"Publishing {len(files)} selected source files ({total_bytes:,} bytes)")
+          if total_bytes > 100 * 1024 * 1024:
+              raise SystemExit("Source files exceed the 100 MiB Git safeguard; artifact upload will still run")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/wuebbe/crawl-output/
+          git add -f research/wuebbe/media/raw/
+          if git diff --cached --quiet; then
+            echo "No updated crawler outputs to commit"
+          else
+            git commit -m "Add selected Wübbe source files"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload text and selected media artifact
         if: always()
