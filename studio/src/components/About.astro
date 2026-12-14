@@ -1,0 +1,67 @@
+---
+import borys from '../assets/borys-cards.webp';
+
+const stats = [
+  { value: 9, suffix: '+', label: 'lat doświadczenia' },
+  { value: 240, suffix: '+', label: 'zrealizowanych projektów' },
+  { value: 60, suffix: '+', label: 'zadowolonych klientów' },
+  { value: 48, suffix: 'h', label: 'na wycenę i pierwszy szkic' },
+];
+---
+
+<section class="about" id="o-mnie">
+  <div class="container">
+    <header class="sec-head">
+      <span class="sec-label" data-reveal>(03) — O mnie</span>
+      <h2 class="sec-title">
+        <span class="line" style="--d:.05s"><span>Piksel</span></span>
+        <span class="line" style="--d:.16s"><span>i <em>papier</em> —</span></span>
+        <span class="line" style="--d:.27s"><span>jeden warsztat.</span></span>
+      </h2>
+    </header>
+
+    <div class="about__grid">
+      <div class="about__media" data-reveal="clip">
+        <img src={borys.src} alt="Wizytówki P.H.U. Borys — projekt graficzny" data-parallax="0.07" />
+        <span class="tag">Identyfikacja · druk</span>
+      </div>
+
+      <div class="about__body">
+        <p data-reveal>
+          Cześć! Jestem <strong>grafikiem komputerowym</strong> — od ponad dziewięciu lat
+          projektuję materiały, które mają robotę do wykonania: sprzedać, poinformować,
+          zaprosić albo zapadać w pamięć.
+        </p>
+        <p data-reveal style="--d:.1s">
+          Plakaty i afisze, okładki oraz skład książek, katalogi firmowe, ulotki, wizytówki
+          i billboardy. Prowadzę projekt od briefu i moodboardu, przez makiety, aż po
+          <strong>plik produkcyjny do drukarni</strong> — spady, wybarwienia, siatka, PDF/X.
+        </p>
+        <p data-reveal style="--d:.2s">
+          Pracuję zdalnie z klientami z Polski i Europy. Krótka pętla feedbacku,
+          konkretne terminy, zero zgadywania.
+        </p>
+
+        <ul class="chips" data-reveal style="--d:.28s" aria-label="Narzędzia">
+          <li>Photoshop</li>
+          <li>Illustrator</li>
+          <li>InDesign</li>
+          <li>Figma</li>
+          <li>Lightroom</li>
+          <li>After Effects</li>
+        </ul>
+
+        <div class="stats">
+          {stats.map((s, i) => (
+            <div class="stat" data-reveal style={`--d:${0.1 + i * 0.08}s`}>
+              <span class="stat__num">
+                <span data-count={s.value}>0</span><i>{s.suffix}</i>
+              </span>
+              <span class="stat__label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import jam from '../assets/jam-session-held.webp';
+import board from '../assets/intercars-billboard.webp';
+import book from '../assets/ekogrod-book.webp';
+---
+
+<section class="hero" id="top">
+  <div class="hero__inner container">
+    <div class="hero__eyebrow" data-reveal style="--d:.7s">
+      <span class="pill"><i>●</i> przyjmuję zlecenia</span>
+      <span>Grafik komputerowy</span>
+      <span>—</span>
+      <span>od szkicu do druku</span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line" style="--d:.12s"><span>Grafik</span></span>
+      <span class="line" style="--d:.26s"><span class="stroke">Komputerowy</span></span>
+      <span class="line" style="--d:.4s"><span>Dla <em>marki</em>*</span></span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__sub" data-reveal style="--d:.85s">
+        Projektuję <strong>plakaty, okładki, ulotki, katalogi i billboardy</strong> —
+        z pełnym przygotowaniem do druku: CMYK, spady, siatka, PDF/X.
+      </p>
+      <div class="hero__actions" data-reveal style="--d:.95s">
+        <a href="#realizacje" class="btn btn--ink" data-magnetic><span>Zobacz realizacje</span></a>
+        <a href="#kontakt" class="btn btn--line" data-magnetic><span>Wyceń projekt</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="badge" aria-hidden="true">
+    <svg class="badge__spin" viewBox="0 0 100 100">
+      <defs>
+        <path id="circ" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+      </defs>
+      <text>
+        <textPath href="#circ">PLAKATY ✳ DRUK ✳ OKŁADKI ✳ BILLBOARDY ✳ LOGO ✳</textPath>
+      </text>
+    </svg>
+    <span class="badge__dot">P&P</span>
+  </div>
+
+  <div class="fan" data-mouse="0.03" aria-hidden="true">
+    <figure class="fan__item"><img src={jam.src} alt="" /></figure>
+    <figure class="fan__item"><img src={board.src} alt="" /></figure>
+    <figure class="fan__item"><img src={book.src} alt="" /></figure>
+  </div>
+
+  <a href="#pasek" class="hero__scroll">Przewiń <i>↓</i></a>
+</section>

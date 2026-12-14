@@ -1,0 +1,61 @@
+---
+const services = [
+  {
+    title: 'Identyfikacja wizualna',
+    desc: 'Logo, księga znaku, wizytówki i papeteria. Znaki działające w druku, w sieci i na szyldzie — z kompletem plików źródłowych i produkcyjnych.',
+    tags: ['Logo', 'Wizytówki', 'Papeteria', 'Księga znaku'],
+  },
+  {
+    title: 'Plakaty i afisze',
+    desc: 'Plakaty koncertowe, eventowe i promocyjne. Mocna typografia, kompozycja czytelna z dziesięciu metrów, przygotowanie pod druk wielkoformatowy.',
+    tags: ['Typografia', 'Druk A1/A2', 'Social media'],
+  },
+  {
+    title: 'Książki i magazyny',
+    desc: 'Okładki, skład wewnętrzny, łamanie tekstów, praca z fotografią i infografiką. Od manuskryptu po plik PDF/X gotowy do drukarni.',
+    tags: ['InDesign', 'Okładki', 'Skład', 'PDF/X'],
+  },
+  {
+    title: 'Druki reklamowe',
+    desc: 'Katalogi firmowe, ulotki, broszury, foldery i roll-upy. Układ na siatce, czytelna hierarchia, poprawne spady i wybarwienia CMYK.',
+    tags: ['Katalogi', 'Ulotki', 'Foldery', 'CMYK'],
+  },
+  {
+    title: 'Reklama zewnętrzna',
+    desc: 'Billboardy, banery, witryny i oznakowanie. Skalowalne pliki i kontrast dopasowany do oglądania z dystansu, wersje pod różne nośniki.',
+    tags: ['Billboardy', 'Banery', 'Szyldy'],
+  },
+];
+---
+
+<section class="services" id="uslugi">
+  <div class="container">
+    <header class="sec-head">
+      <span class="sec-label" data-reveal>(04) — Usługi</span>
+      <h2 class="sec-title">
+        <span class="line" style="--d:.05s"><span>Co mogę</span></span>
+        <span class="line" style="--d:.16s"><span>dla Ciebie <em>zrobić</em></span></span>
+      </h2>
+    </header>
+
+    <div class="svc-list">
+      {services.map((s, i) => (
+        <div class="svc svc__item" data-idx={i}>
+          <div class="svc__row" role="button" tabindex="0" aria-expanded="false">
+            <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="svc__title">{s.title}</h3>
+            <span class="svc__plus" aria-hidden="true">+</span>
+          </div>
+          <div class="svc__panel">
+            <div class="svc__panel-inner">
+              <p>{s.desc}</p>
+              <div class="svc__tags">
+                {s.tags.map((t) => <span>{t}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

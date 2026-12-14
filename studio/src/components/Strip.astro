@@ -1,0 +1,40 @@
+---
+import jam from '../assets/jam-session-held.webp';
+import ethiopia from '../assets/ethiopia-book.webp';
+import intercars from '../assets/intercars-billboard.webp';
+import borys from '../assets/borys-cards.webp';
+import marley from '../assets/marley-poster.webp';
+import bnp from '../assets/bnp-paribas-brochure.webp';
+import zdrowie from '../assets/zdrowie-magazine.webp';
+
+const items = [
+  { src: jam.src, title: 'JamSession', cat: 'Plakat' },
+  { src: ethiopia.src, title: 'Etiopia — album', cat: 'Książka' },
+  { src: intercars.src, title: 'Inter Cars', cat: 'Billboard' },
+  { src: borys.src, title: 'P.H.U. Borys', cat: 'Wizytówki' },
+  { src: marley.src, title: 'Bob Marley', cat: 'Plakat' },
+  { src: bnp.src, title: 'BNP Paribas', cat: 'Katalog' },
+  { src: zdrowie.src, title: 'Zdrowie z Wyboru', cat: 'Magazyn' },
+];
+---
+
+<section class="hscroll" id="pasek">
+  <div class="hscroll__sticky">
+    <div class="hscroll__head">
+      <span class="sec-label" data-reveal>(01) — Materiały</span>
+      <span class="hscroll__count"><span id="hs-idx">01</span><i>/0{items.length}</i></span>
+    </div>
+
+    <div class="hscroll__track" id="hs-track">
+      {items.map((it, i) => (
+        <figure class="hscroll__item" data-reveal style={`--d:${0.05 * (i % 4)}s`}>
+          <div class="ph"><img src={it.src} alt={it.title} loading="lazy" decoding="async" /></div>
+          <figcaption>
+            <span>{it.title}</span>
+            <b>{String(i + 1).padStart(2, '0')} · {it.cat}</b>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
