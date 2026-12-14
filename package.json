@@ -1,0 +1,16 @@
+{
+  "name": "wuebbe-landing-page",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "start": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "build:pages": "GITHUB_PAGES=true astro build",
+    "preview": "astro preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "astro": "7.4.1"
+  }
+}

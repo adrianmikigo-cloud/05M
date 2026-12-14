@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'WÜBBE — siła w zgodzie z naturą',
+  description = 'Prace leśne, biomasa i przygotowanie terenu. Zobacz, jak zamieniamy pracę w terenie w energię z natury.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14251d" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2314251d'/%3E%3Cpath d='M10 27 19 10l4 8 3-5 5 14H10Z' fill='none' stroke='%23c9ef70' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    <slot />
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

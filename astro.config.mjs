@@ -1,0 +1,16 @@
+import { defineConfig } from 'astro/config';
+
+const isGitHubPagesBuild = process.env.GITHUB_PAGES === 'true';
+
+export default defineConfig({
+  site: 'https://adrianmikigo-cloud.github.io',
+  base: isGitHubPagesBuild ? '/05M' : '/',
+  output: 'static',
+  trailingSlash: 'never',
+  vite: {
+    server: {
+      host: '0.0.0.0',
+      allowedHosts: true,
+    },
+  },
+});
