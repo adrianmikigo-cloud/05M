@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import { benefits, certifications, galleryItems, jobProfiles, requirements, services } from '../data/site-content.js';
+import CaseStudy from '../components/CaseStudy.astro';
+import { benefits, caseStudies, certifications, galleryItems, jobProfiles, requirements, services } from '../data/site-content.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const asset = (path) => `${base}/${path.replace(/^\/+/, '')}`;
@@ -136,25 +136,20 @@ const countFor = (filter) => filter.key === 'all'
       </div>
     </section>
 
-    <section class="comparison section-pad" id="vergleich" aria-labelledby="comparison-title">
+    <section class="case-studies section-pad" id="praxisbeispiele" aria-labelledby="case-studies-title">
       <div class="container">
-        <div class="section-label reveal"><span class="section-label__number" aria-hidden="true">↔</span><span>IM DIREKTEN VERGLEICH</span><i></i><span>GEHÖLZPFLEGE</span></div>
-        <div class="comparison__layout">
-          <div class="comparison__copy">
-            <p class="micro-label reveal">VORHER / NACHHER</p>
-            <h2 class="display-heading reveal" id="comparison-title">Pflege macht<br /><em>den Unterschied.</em></h2>
-            <p class="reveal">Ein Bildpaar aus dem Bereich Gehölzpflege zeigt eine Böschung entlang von Straße und Gehweg vor und nach der Freistellung. Ziehen Sie den Regler, um die beiden Aufnahmen zu vergleichen.</p>
-            <span class="comparison__note reveal"><i aria-hidden="true">↔</i> Regler ziehen oder mit den Pfeiltasten bewegen</span>
+        <div class="section-label reveal"><span class="section-label__number" aria-hidden="true">↔</span><span>ARBEIT AUS DER PRAXIS</span><i></i><span>DREI AUSGEWÄHLTE EINBLICKE</span></div>
+        <div class="case-studies__heading">
+          <div>
+            <p class="micro-label reveal">AUSGANGSLAGE / MASSNAHME / ERGEBNIS</p>
+            <h2 class="display-heading reveal" id="case-studies-title">Wirkung, die<br /><em>sichtbar wird.</em></h2>
           </div>
-          <BeforeAfter
-            id="gehoelzpflege"
-            before={asset('/images/comparisons/tree-care-before.jpg')}
-            after={asset('/images/comparisons/tree-care-after.jpg')}
-            beforeAlt="Dicht bewachsene Böschung vor der Gehölzpflege entlang einer Straße und eines Gehwegs"
-            afterAlt="Freigestellte Böschung nach der Gehölzpflege, neben Straße und Gehweg"
-            caption="Gehölzpflege an einer Straßenböschung"
-          />
+          <p class="case-studies__intro reveal" data-reveal-delay="100">Drei ausgewählte Arbeitssituationen aus Gehölzpflege, Biomasse und Gewässerunterhaltung. Ein Bildpaar macht die Veränderung direkt sichtbar; die weiteren Einblicke zeigen Arbeit und Ziel der jeweiligen Leistung.</p>
         </div>
+        <div class="case-studies__grid">
+          {caseStudies.map((study, index) => <CaseStudy study={study} delay={String(index * 80)} />)}
+        </div>
+        <p class="case-studies__note reveal">Die Texte beschreiben ausgewählte Leistungsbereiche. Konkrete Flächen, Mengen, Zeiträume und Auftraggeber sind für diese Aufnahmen nicht veröffentlicht.</p>
       </div>
     </section>
 

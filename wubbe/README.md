@@ -4,9 +4,9 @@ Eine deutschsprachige, responsive Website mit Astro 7.4.1. Die redaktionellen In
 
 ## Inhalte und Aufbau
 
-- `src/data/site-content.js` — Leistungstexte, Zertifizierungen, Karriereprofile und Galerieeinträge.
-- `src/components/` — gemeinsame Kopf- und Fußzeile sowie der barrierearme Vorher-Nachher-Vergleich.
-- `src/pages/index.astro` — Unternehmensseite mit Leistungen, Geschichte, Qualifikationen, Karriere, Bildergalerie, Vergleichsslider und direktem Kontakt.
+- `src/data/site-content.js` — Leistungstexte, drei Praxisbeispiele, Zertifizierungen, Karriereprofile und Galerieeinträge.
+- `src/components/` — gemeinsame Kopf- und Fußzeile, Praxisbeispiele und barrierearmer Vorher-Nachher-Vergleich.
+- `src/pages/index.astro` — Unternehmensseite mit Leistungen, Geschichte, Praxisbeispielen, Qualifikationen, Karriere, Bildergalerie und direktem Kontakt.
 - `src/pages/impressum.astro` — Impressum aus den erfassten Unternehmensangaben.
 - `public/images/brand/` — ausgewähltes Wübbe-Markenzeichen.
 - `public/images/hero/` — Titelbild aus dem Über-uns-Bereich.

@@ -1,0 +1,51 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+
+const { study, delay = '0' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const asset = (path) => `${base}/${path.replace(/^\/+/, '')}`;
+const titleId = `case-study-${study.id}`;
+---
+<article class="case-study reveal" aria-labelledby={titleId} data-reveal-delay={delay}>
+  <div class="case-study__visual">
+    {study.before ? (
+      <BeforeAfter
+        id={`case-${study.id}`}
+        before={asset(study.before)}
+        after={asset(study.after)}
+        beforeAlt={study.beforeAlt}
+        afterAlt={study.afterAlt}
+        caption={study.mediaCaption}
+        reveal={false}
+      />
+    ) : (
+      <figure class="case-study__photo">
+        <img
+          src={asset(study.image)}
+          alt={study.imageAlt}
+          width={study.imageWidth}
+          height={study.imageHeight}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <span class="micro-label">{study.category}</span>
+          <strong>{study.mediaCaption}</strong>
+        </figcaption>
+      </figure>
+    )}
+  </div>
+  <div class="case-study__body">
+    <p class="case-study__eyebrow"><span>{study.number}</span><span>{study.category}</span></p>
+    <h3 id={titleId}>{study.title}</h3>
+    <p class="case-study__summary">{study.summary}</p>
+    <dl class="case-study__facts">
+      {study.facts.map((fact) => (
+        <div class="case-study__fact">
+          <dt>{fact.label}</dt>
+          <dd>{fact.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</article>

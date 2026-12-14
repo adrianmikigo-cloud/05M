@@ -6,10 +6,11 @@ const {
   beforeAlt,
   afterAlt,
   caption = 'Gehölzpflege entlang einer Straße',
+  reveal = true,
 } = Astro.props;
 ---
 <figure
-  class="before-after reveal"
+  class:list={['before-after', { reveal }] }
   data-before-after
   style="--split: 50%"
   aria-labelledby={`${id}-caption`}

@@ -108,6 +108,60 @@ export const galleryItems = [
   },
 ];
 
+export const caseStudies = [
+  {
+    id: 'roadside-care',
+    number: '01',
+    category: 'GEHÖLZPFLEGE / STRASSENRAND',
+    title: 'Freistellung, die man sehen kann.',
+    summary: 'Ein Vorher-Nachher-Bildpaar aus der Gehölzpflege.',
+    before: '/images/comparisons/tree-care-before.jpg',
+    after: '/images/comparisons/tree-care-after.jpg',
+    beforeAlt: 'Dicht bewachsene Böschung vor der Gehölzpflege entlang einer Straße und eines Gehwegs',
+    afterAlt: 'Freigestellte Böschung nach der Gehölzpflege, neben Straße und Gehweg',
+    mediaCaption: 'Gehölzpflege an einer Straßenböschung',
+    facts: [
+      { label: 'Ausgangslage', detail: 'Dicht bewachsene Böschung neben Straße und Gehweg.' },
+      { label: 'Maßnahme', detail: 'Gehölze auslichten und die Fläche freistellen. Anfallendes Schnittgut kann je nach Auftrag vor Ort gehäckselt oder energetisch verwertet werden.' },
+      { label: 'Ergebnis', detail: 'Die Nachher-Aufnahme zeigt die freigestellte Böschung.' },
+    ],
+  },
+  {
+    id: 'biomass-processing',
+    number: '02',
+    category: 'BIOMASSE / AUFBEREITUNG & LOGISTIK',
+    title: 'Vom Holz zur Biomasse.',
+    summary: 'Das Foto zeigt Materialumschlag an der Aufbereitung.',
+    image: '/images/projects/biomass-processing.jpg',
+    imageAlt: 'Radlader bewegt aufbereitetes Material auf einer Lagerfläche',
+    imageWidth: 1030,
+    imageHeight: 579,
+    mediaCaption: 'Aufbereitung und Materialumschlag',
+    facts: [
+      { label: 'Ausgangslage', detail: 'Frischholz, Grüngut und sperriges Strauchwerk für die weitere Nutzung aufbereiten.' },
+      { label: 'Maßnahme', detail: 'Der selbstfahrende Albach-Holzhäcksler zerkleinert Holz und Strauchwerk; eigene Lkw und Schubboden ergänzen die Logistik.' },
+      { label: 'Ergebnis', detail: 'Als Hackschnitzel kann das aufbereitete Material energetisch genutzt werden.' },
+    ],
+  },
+  {
+    id: 'ditch-maintenance',
+    number: '03',
+    category: 'GEWÄSSER / UNTERHALTUNG',
+    title: 'Wasserabfluss und Ufer im Blick.',
+    summary: 'Ein Einblick in die Pflege eines Grabenabschnitts.',
+    image: '/images/projects/ditch-maintenance.jpg',
+    imageAlt: 'Graben und Böschung nach Pflegearbeiten in einer bewaldeten Landschaft',
+    imageWidth: 1030,
+    imageHeight: 769,
+    mediaCaption: 'Grabenunterhaltung im bewaldeten Umfeld',
+    facts: [
+      { label: 'Ausgangslage', detail: 'Bei der Gewässerunterhaltung zählen Wasserabfluss, Ufererhalt und ökologische Funktion.' },
+      { label: 'Maßnahme', detail: 'Zum Leistungsbild gehören Grabenreinigung, Entkrautung und Entschlammung; je nach Aufgabe auch Gehölzentnahme oder Totholzeinbau.' },
+      { label: 'Ergebnis', detail: 'Ziel ist ein ordnungsgemäßer Wasserabfluss bei Erhalt und Förderung der ökologischen Funktion.' },
+    ],
+  },
+];
+
 export const certifications = [
   { name: 'SURE', detail: 'Nachhaltigkeit land- und forstwirtschaftlicher Biomasse' },
   { name: 'RAL', detail: 'Gütezeichen Wald- und Landschaftspflege' },
