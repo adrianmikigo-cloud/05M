@@ -7,7 +7,7 @@ export default defineConfig({
   base: isGitHubPagesBuild ? '/05M/wubbe' : '/',
   outDir: './dist',
   output: 'static',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   vite: {
     server: {
       host: '0.0.0.0',

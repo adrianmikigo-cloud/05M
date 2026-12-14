@@ -1,144 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { benefits, certifications, galleryItems, jobProfiles, requirements, services } from '../data/site-content.js';
 
-const asset = (path) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
-
-const services = [
-  {
-    number: '01',
-    title: 'Prace leśne',
-    copy: 'Pozyskanie drewna, zrywka i porządkowanie terenu — sprawnie, z poszanowaniem miejsca.',
-    image: asset('/images/forestry.jpg'),
-    alt: 'Maszyna leśna załadowana drewnem na skraju lasu',
-    link: '#realizacje',
-  },
-  {
-    number: '02',
-    title: 'Biomasa i zrębkowanie',
-    copy: 'Z gałęzi, korzeni i pozostałości tworzymy surowiec, który może wrócić do obiegu.',
-    image: asset('/images/silvator.jpg'),
-    alt: 'Zielona maszyna do rozdrabniania drewna podczas pracy',
-    link: '#park',
-  },
-  {
-    number: '03',
-    title: 'Przygotowanie terenu',
-    copy: 'Prace ziemne, drogi technologiczne i rekultywacja dopasowane do warunków w terenie.',
-    image: asset('/images/earthworks.jpg'),
-    alt: 'Maszyna przygotowująca grunt na otwartej przestrzeni',
-    link: '#realizacje',
-  },
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const asset = (path) => `${base}/${path.replace(/^\/+/, '')}`;
+const filters = [
+  { key: 'all', label: 'Alle Einblicke' },
+  { key: 'wald', label: 'Wald & Gehölz' },
+  { key: 'biomasse', label: 'Biomasse & Logistik' },
+  { key: 'landschaft', label: 'Landschaft & Wasser', includes: ['landschaft', 'wasser'] },
 ];
-
-const projects = [
-  {
-    title: 'Drewno, które wraca do obiegu',
-    category: 'biomass',
-    label: 'BIOMASA',
-    image: asset('/images/wood-chipping.jpg'),
-    alt: 'Ramię maszyny podaje korzenie do zielonego rozdrabniacza',
-  },
-  {
-    title: 'Praca w sercu lasu',
-    category: 'forestry',
-    label: 'PRACE LEŚNE',
-    image: asset('/images/forestry.jpg'),
-    alt: 'Maszyna leśna przewożąca pnie drzew przez leśną drogę',
-  },
-  {
-    title: 'Materiał gotowy na kolejny krok',
-    category: 'biomass',
-    label: 'BIOMASA',
-    image: asset('/images/biomass-yard.jpg'),
-    alt: 'Plac przygotowania biomasy z maszynami i stosem zrębków',
-  },
-  {
-    title: 'Zrębkowanie na miejscu',
-    category: 'biomass',
-    label: 'BIOMASA',
-    image: asset('/images/silvator.jpg'),
-    alt: 'Duży zielony rębak pracujący przy załadunku drewna',
-  },
-  {
-    title: 'Transport w zielonym obiegu',
-    category: 'forestry',
-    label: 'TRANSPORT',
-    image: asset('/images/green-transport.jpg'),
-    alt: 'Zielona ciężarówka na placu przy stosie biomasy',
-  },
-  {
-    title: 'Teren przygotowany do pracy',
-    category: 'earthworks',
-    label: 'PRACE TERENOWE',
-    image: asset('/images/land-care.jpg'),
-    alt: 'Maszyna wyrównująca pas terenu wzdłuż leśnej drogi',
-  },
-  {
-    title: 'Droga przez otwarty teren',
-    category: 'earthworks',
-    label: 'PRACE TERENOWE',
-    image: asset('/images/field-track.jpg'),
-    alt: 'Maszyna na płytach drogowych pośród zielonej łąki',
-  },
-  {
-    title: 'Przygotowanie podłoża',
-    category: 'earthworks',
-    label: 'PRACE TERENOWE',
-    image: asset('/images/ground-prep.jpg'),
-    alt: 'Ślady gąsienic na wyrównanej drodze gruntowej',
-  },
-  {
-    title: 'Od korzeni do energii',
-    category: 'biomass',
-    label: 'BIOMASA',
-    image: asset('/images/roots-to-energy.jpg'),
-    alt: 'Maszyna z chwytakiem przenosi korzenie nad rozdrabniaczem',
-  },
-  {
-    title: 'Zielona moc w terenie',
-    category: 'forestry',
-    label: 'PRACE LEŚNE',
-    image: asset('/images/hero-tractor.jpg'),
-    alt: 'Zielony ciągnik z przyczepą na polu podczas pracy',
-  },
-];
+const countFor = (filter) => filter.key === 'all'
+  ? galleryItems.length
+  : galleryItems.filter((item) => (filter.includes ?? [filter.key]).includes(item.category)).length;
 ---
 
-<BaseLayout>
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#start" aria-label="Wübbe — strona główna">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44" fill="none">
-            <path d="M7 31.5 16.2 13l5.1 10.2 4.2-7.9 11.5 16.2H7Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
-            <path d="m16.1 13 5.3 18.5M25.5 15.3l-4.1 16.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
-            <circle cx="34.8" cy="9.1" r="2.1" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="brand__words"><strong>WÜBBE</strong><small>TEREN · BIOMASA · LAS</small></span>
-      </a>
+<BaseLayout
+  title="Wübbe GmbH — Forst- und Landschaftspflege aus Winsen (Luhe)"
+  description="Gehölzpflege, Forstwirtschaft, Biomasse, Renaturierung, Gewässerunterhaltung und Wegebau: das Leistungsspektrum der Wübbe GmbH aus Winsen (Luhe)."
+>
+  <SiteHeader />
 
-      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna">
-        <a href="#uslugi">Co robimy</a>
-        <a href="#park">Park maszyn</a>
-        <a href="#realizacje">Realizacje</a>
-      </nav>
-
-      <a class="header-contact" href="#kontakt">
-        <span>Porozmawiajmy</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </a>
-
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <main>
+  <main id="main-content">
     <section class="hero" id="start" aria-labelledby="hero-title">
       <div class="hero__image-wrap" aria-hidden="true">
-        <img class="hero__image" src={asset('/images/hero-tractor.jpg')} alt="" fetchpriority="high" decoding="async" />
+        <img class="hero__image" src={asset('/images/hero/forest-work.jpg')} alt="" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__grain" aria-hidden="true"></div>
@@ -146,224 +34,257 @@ const projects = [
 
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="eyebrow hero__eyebrow"><span class="eyebrow__pulse"></span> WÜBBE <i></i> PRACE LEŚNE I BIOMASA</p>
-          <h1 id="hero-title">Siła, która<br /><em>wraca naturze.</em></h1>
-          <p class="hero__lead">Od pierwszego cięcia po gotowy zrębek. Łączymy doświadczenie, moc maszyn i szacunek do terenu.</p>
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__pulse"></span> WÜBBE GMBH <i></i> WINSEN (LUHE)</p>
+          <h1 id="hero-title">Wir bewegen<br /><em>Landschaft.</em></h1>
+          <p class="hero__lead">Forst- und Landschaftspflege mit Erfahrung, Spezialmaschinen und einem Blick für das Gelände – aus Winsen (Luhe) für vielseitige Aufgaben im Grünen.</p>
           <div class="hero__actions">
-            <a class="button button--lime" href="#uslugi">
-              <span>Poznaj naszą pracę</span>
+            <a class="button button--lime" href="#leistungen">
+              <span>Leistungen entdecken</span>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="text-link text-link--light" href="#realizacje">Zobacz realizacje <span>↓</span></a>
+            <a class="text-link text-link--light" href="tel:+4941716929100">Direkt anrufen <span>↗</span></a>
           </div>
         </div>
 
         <div class="hero__side-note" aria-hidden="true">
           <span class="hero__side-line"></span>
-          <span>PRACUJEMY<br />W RYTMIE TERENU</span>
+          <span>FORST<br />LANDSCHAFT<br />ENERGIEHOLZ</span>
         </div>
 
         <div class="hero__stamp" aria-hidden="true">
           <svg class="hero__stamp-ring" viewBox="0 0 120 120">
             <defs><path id="stamp-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" /></defs>
             <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1.5 4" />
-            <text><textPath href="#stamp-circle">W NATURALNYM RYTMIE · W NATURALNYM RYTMIE · </textPath></text>
+            <text><textPath href="#stamp-circle">IM EINSATZ FÜR WALD UND LANDSCHAFT · </textPath></text>
           </svg>
-          <span class="hero__stamp-center"><svg viewBox="0 0 28 28"><path d="M4 20 11.5 5 16 14l3-5 5 11H4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /><path d="m11.5 5 4.6 15M19 9l-3 11" stroke="currentColor" stroke-width="1.2" /></svg></span>
+          <span class="hero__stamp-center"><img src={asset('/images/brand/wuebbe-mark.png')} alt="" /></span>
         </div>
 
         <div class="hero__bottom">
-          <div class="hero__coordinates"><span class="hero__coordinates-dot"></span><span>TEREN / ENERGIA / PRZYSZŁOŚĆ</span></div>
-          <a class="scroll-cue" href="#o-nas" aria-label="Przewiń do kolejnej sekcji"><span>SCROLL, BY POZNAĆ</span><i><b></b></i></a>
-          <div class="hero__cycle"><span class="hero__cycle-icon" aria-hidden="true">↗</span><span><strong>Od natury.</strong><br />Z powrotem do natury.</span></div>
+          <div class="hero__coordinates"><span class="hero__coordinates-dot"></span><span>VIEFELDWEG 25 · 21423 WINSEN (LUHE)</span></div>
+          <a class="scroll-cue" href="#ueber-uns" aria-label="Mehr über Wübbe erfahren"><span>MEHR ÜBER WÜBBE</span><i><b></b></i></a>
+          <div class="hero__cycle"><span class="hero__cycle-icon" aria-hidden="true">↗</span><span><strong>Seit Generationen</strong><br />in Land- und Forstwirtschaft verwurzelt.</span></div>
         </div>
       </div>
-      <div class="hero__edge" aria-hidden="true"><span>01 — 03</span><span class="hero__edge-line"></span><span>WÜBBE</span></div>
+      <div class="hero__edge" aria-hidden="true"><span>WÜBBE GMBH</span><span class="hero__edge-line"></span><span>WINSEN</span></div>
     </section>
 
-    <section class="intro section-pad" id="o-nas" aria-labelledby="intro-title">
+    <section class="intro section-pad" id="ueber-uns" aria-labelledby="intro-title">
       <div class="container">
-        <div class="section-label reveal"><span class="section-label__number">01</span><span>RZEMIOSŁO W TERENIE</span><i></i><span>OD PLANU DO OBIEGU</span></div>
+        <div class="section-label reveal"><span class="section-label__number">01</span><span>ÜBER WÜBBE</span><i></i><span>SEIT GENERATIONEN IN RÖNNEBURG VERWURZELT</span></div>
         <div class="intro__headline-grid">
-          <h2 class="display-heading reveal" id="intro-title">Tu ciężka praca<br /><em>ma lekki ślad.</em></h2>
+          <h2 class="display-heading reveal" id="intro-title">Eine Geschichte,<br /><em>die weiterwächst.</em></h2>
           <div class="intro__aside reveal" data-reveal-delay="120">
-            <p>Każdy teren jest inny. Dlatego zaczynamy od dobrego planu, a kończymy dopiero wtedy, gdy wszystko ma swoje miejsce.</p>
-            <a class="text-link text-link--dark" href="#uslugi">Poznaj nasze podejście <span>↘</span></a>
+            <p>Die Wurzeln der Wübbe’schen Land- und Forstwirtschaft reichen bis ins 17. Jahrhundert nach Hamburg-Rönneburg. Aus dem Familienbetrieb ist Schritt für Schritt ein vielseitiger Dienstleister für Forst- und Landschaftspflege geworden.</p>
+            <a class="text-link text-link--dark" href="#leistungen">Das Leistungsspektrum <span>↘</span></a>
           </div>
         </div>
 
         <div class="intro__foundation">
           <div class="foundation-card reveal">
-            <span class="foundation-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none"><path d="M24 5v38M12 16c5 0 9 3.2 12 8.5C27 19.2 31 16 36 16M9 30c6.7 0 11.7 3.2 15 9.5C27.3 33.2 32.3 30 39 30" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /><path d="M15 8c0 3.4 2.6 6 9 8 6.4-2 9-4.6 9-8-4.7 0-7.7 1.3-9 4-1.3-2.7-4.3-4-9-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>
-            </span>
-            <div><p class="micro-label">NATURALNY OBIEG</p><h3>Od lasu do energii.</h3><p>Wykorzystujemy surowiec i pozostałości tak, by praca zostawiała po sobie porządek — i wartość.</p></div>
-            <span class="foundation-card__index">W. / 01</span>
+            <span class="foundation-card__icon"><img src={asset('/images/brand/wuebbe-mark.png')} alt="" loading="lazy" /></span>
+            <div><p class="micro-label">VOM FAMILIENBETRIEB ZUM SPEZIALDIENSTLEISTER</p><h3>Verwurzelt. Gewachsen. In Bewegung.</h3><p>2014 entstand das Dienstleistungsunternehmen zunächst aus dem überbetrieblichen Einsatz der Hoftechnik. Mit der Gründung der Wübbe GmbH und dem neuen Firmensitz in Winsen wurde 2023 ein weiterer Meilenstein erreicht.</p></div>
+            <span class="foundation-card__index">W. / SEIT GENERATIONEN</span>
           </div>
-          <div class="process-steps" aria-label="Jak pracujemy">
-            <article class="process-step reveal" data-reveal-delay="80"><span>01</span><div><h3>Rozpoznajemy</h3><p>Poznajemy teren i potrzeby projektu.</p></div><i aria-hidden="true">↗</i></article>
-            <article class="process-step reveal" data-reveal-delay="160"><span>02</span><div><h3>Działamy</h3><p>Dobieramy ludzi i maszyny do zadania.</p></div><i aria-hidden="true">↗</i></article>
-            <article class="process-step reveal" data-reveal-delay="240"><span>03</span><div><h3>Domykamy obieg</h3><p>Porządkujemy teren. Surowiec wraca do pracy.</p></div><i aria-hidden="true">↗</i></article>
+          <div class="process-steps" aria-label="Meilensteine der Unternehmensgeschichte">
+            <article class="process-step reveal" data-reveal-delay="80"><span>17. JAHRHUNDERT</span><div><h3>Rönneburg</h3><p>Land- und Forstwirtschaft mit dem Namen Wübbe.</p></div><i aria-hidden="true">↗</i></article>
+            <article class="process-step reveal" data-reveal-delay="160"><span>2014</span><div><h3>Dienstleistungen</h3><p>Start mit dem überbetrieblichen Einsatz der Hoftechnik.</p></div><i aria-hidden="true">↗</i></article>
+            <article class="process-step reveal" data-reveal-delay="240"><span>JANUAR 2023</span><div><h3>Wübbe GmbH</h3><p>Neuer Firmensitz in Winsen (Luhe).</p></div><i aria-hidden="true">↗</i></article>
           </div>
+        </div>
+
+        <div class="farm-note reveal">
+          <div class="farm-note__image"><img src={asset('/images/services/agriculture.jpg')} alt="Landwirtschaftliche Maschine bei der Grünlandbewirtschaftung" loading="lazy" decoding="async" /></div>
+          <div class="farm-note__copy">
+            <p class="micro-label">LANDWIRTSCHAFT & PFERDEHALTUNG</p>
+            <h3>Die landwirtschaftlichen Wurzeln bleiben Teil des Betriebs.</h3>
+            <p>Wübbe bewirtschaftet weiterhin eigene Flächen und stellt das Raufutter für die Tiere selbst her. In der Pensionspferdehaltung finden bis zu 30 Pferde ein Zuhause.</p>
+          </div>
+          <span class="farm-note__number">01 / WURZELN</span>
         </div>
       </div>
     </section>
 
-    <div class="ticker" aria-label="Prace leśne, biomasa, przygotowanie terenu">
+    <div class="ticker" aria-label="Forstwirtschaft, Landschaftspflege und Biomasse">
       <div class="ticker__track" aria-hidden="true">
         {Array.from({ length: 4 }).map(() => (
-          <span>SIŁA W NATURALNYM OBIEGU <i>✳</i> PRACE LEŚNE <i>✳</i> BIOMASA <i>✳</i> TEREN GOTOWY NA WIĘCEJ <i>✳</i></span>
+          <span>FORSTWIRTSCHAFT <i>✳</i> LANDSCHAFTSPFLEGE <i>✳</i> BIOMASSE & LOGISTIK <i>✳</i> GEWÄSSER & WEGE <i>✳</i></span>
         ))}
       </div>
     </div>
 
-    <section class="services section-pad" id="uslugi" aria-labelledby="services-title">
+    <section class="services section-pad" id="leistungen" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-label section-label--dark reveal"><span class="section-label__number">02</span><span>CO ROBIMY</span><i></i><span>JEDEN PARTNER, WIELE MOŻLIWOŚCI</span></div>
+        <div class="section-label section-label--dark reveal"><span class="section-label__number">02</span><span>LEISTUNGEN</span><i></i><span>VIELSEITIG IM EINSATZ</span></div>
         <div class="services__heading">
-          <h2 class="display-heading reveal" id="services-title">Teren ma swoje<br /><em>wymagania.</em></h2>
-          <p class="reveal" data-reveal-delay="130">My mamy ludzi, maszyny i doświadczenie, by sprostać im na każdym etapie.</p>
+          <h2 class="display-heading reveal" id="services-title">Spezialaufgaben.<br /><em>Passend gelöst.</em></h2>
+          <p class="reveal" data-reveal-delay="130">Ein breites Leistungsspektrum rund um Gehölze, Wald, Biomasse und Kulturlandschaft – unterstützt durch einen vielseitigen Maschinenpark.</p>
         </div>
 
         <div class="service-grid">
           {services.map((service, index) => (
-            <a class={`service-card reveal service-card--${index + 1}`} href={service.link} aria-label={`${service.title} — zobacz realizacje`}>
-              <div class="service-card__image-wrap"><img src={service.image} alt={service.alt} loading="lazy" decoding="async" /></div>
+            <article class={`service-card reveal service-card--${index + 1}`}>
+              <div class="service-card__image-wrap"><img src={asset(service.image)} alt={service.alt} loading="lazy" decoding="async" /></div>
               <div class="service-card__shade"></div>
-              <div class="service-card__top"><span>{service.number} / USŁUGA</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
-              <div class="service-card__content"><p class="micro-label">W TERENIE, NA CZAS</p><h3>{service.title}</h3><p>{service.copy}</p></div>
-              <span class="service-card__bottom">SPRAWDŹ ZAKRES <i>→</i></span>
-            </a>
+              <div class="service-card__top"><span>{service.number} / {service.category.toUpperCase()}</span><span class="service-card__arrow" aria-hidden="true">↗</span></div>
+              <div class="service-card__content"><p class="micro-label">WÜBBE GMBH · WINSEN (LUHE)</p><h3>{service.title}</h3><p>{service.copy}</p></div>
+              <a class="service-card__bottom" href="#kontakt"><span>LEISTUNG ANFRAGEN</span><i aria-hidden="true">→</i></a>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="machine" id="park" aria-labelledby="machine-title">
+    <section class="machine" id="maschinen" aria-labelledby="machine-title">
       <div class="machine__backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container machine__layout">
         <div class="machine__copy">
-          <div class="section-label section-label--dark reveal"><span class="section-label__number">03</span><span>GOTOWI DO PRACY</span><i></i><span>SPRZĘT, KTÓRY ROBI RÓŻNICĘ</span></div>
-          <p class="micro-label machine__kicker reveal">PARK MASZYNOWY / W DZIAŁANIU</p>
-          <h2 class="display-heading display-heading--light reveal" id="machine-title">Więcej mocy.<br /><em>Mniej zbędnych<br />przejazdów.</em></h2>
-          <p class="machine__description reveal">Dobieramy technologię do zadania, a nie odwrotnie. Dzięki temu cały proces — od przygotowania materiału po jego transport — działa jak jedna dobrze zgrana ekipa.</p>
-          <div class="machine__tags reveal"><span>ZRĘBKOWANIE</span><span>TRANSPORT</span><span>PRACE LEŚNE</span></div>
-          <a class="text-link text-link--light machine__link reveal" href="#realizacje">Zobacz sprzęt w pracy <span>↘</span></a>
+          <div class="section-label section-label--dark reveal"><span class="section-label__number">03</span><span>MASCHINEN & LOGISTIK</span><i></i><span>TECHNIK FÜR SPEZIALAUFGABEN</span></div>
+          <p class="micro-label machine__kicker reveal">GELÄNDEGERECHT AUSGESTATTET</p>
+          <h2 class="display-heading display-heading--light reveal" id="machine-title">Wenn das Gelände<br /><em>anspruchsvoll wird.</em></h2>
+          <p class="machine__description reveal">Für Moorbereiche stehen spezielle Maschinen mit geringem Bodendruck bereit. In der Biomasseaufbereitung kommt ein selbstfahrender Albach-Holzhäcksler zum Einsatz; eigene Lkw, Schubboden, Alumulden und Schlepper mit Häckselwagen ergänzen die Logistik.</p>
+          <div class="machine__tags reveal"><span>MOOR- & SPEZIALTECHNIK</span><span>ALBACH-HOLZHÄCKSLER</span><span>LKW · SCHUBBODEN · HÄCKSELWAGEN</span></div>
+          <a class="text-link text-link--light machine__link reveal" href="#kontakt">Vorhaben besprechen <span>↘</span></a>
         </div>
 
         <div class="machine__visual reveal" data-reveal-delay="120">
           <div class="machine__image-frame">
-            <img src={asset('/images/wood-chipping.jpg')} alt="Maszyna z chwytakiem załadowuje korzenie do rębaka" loading="lazy" decoding="async" />
-            <span class="machine__image-label"><i></i> AKCJA / BIOMASA</span>
+            <img src={asset('/images/company/logistics-yard.jpg')} alt="Wübbe-Fahrzeug an einer Halle für Biomasseaufbereitung und Logistik" loading="lazy" decoding="async" />
+            <span class="machine__image-label"><i></i> FUHRPARK / BIOMASSE & LOGISTIK</span>
           </div>
-          <div class="machine__orbit" aria-hidden="true"><span>01</span><i></i><span>WÜBBE</span></div>
-          <div class="machine__caption"><span>01—03 / PRZYGOTOWANIE SUROWCA</span><span>▶ <b>W TERENIE</b></span></div>
+          <div class="machine__orbit" aria-hidden="true"><span>W.</span><i></i><span>WÜBBE</span></div>
+          <div class="machine__caption"><span>MASCHINEN IM EINSATZ</span><span><b>WINSEN (LUHE)</b></span></div>
         </div>
       </div>
       <div class="machine__watermark" aria-hidden="true">W.</div>
     </section>
 
-    <section class="work section-pad" id="realizacje" aria-labelledby="work-title">
+    <section class="credentials section-pad" id="qualifikation" aria-labelledby="credentials-title">
       <div class="container">
-        <div class="section-label reveal"><span class="section-label__number">04</span><span>Z TERENU</span><i></i><span>RZECZYWISTE REALIZACJE</span></div>
+        <div class="section-label reveal"><span class="section-label__number">04</span><span>QUALIFIKATION</span><i></i><span>PRÄQUALIFIZIERT & ZERTIFIZIERT</span></div>
+        <div class="credentials__heading">
+          <div><h2 class="display-heading reveal" id="credentials-title">Gut aufgestellt.<br /><em>Nachweisbar qualifiziert.</em></h2><p class="credentials__intro reveal" data-reveal-delay="100">Die Wübbe GmbH nennt Zertifizierungen und Präqualifikationen für Biomasse, Wald- und Landschaftspflege, Bau, Verkehrssicherung und weitere Tätigkeitsfelder.</p></div>
+          <img class="credentials__logos reveal" src={asset('/images/company/certifications.png')} alt="SURE-Siegel für nachhaltige Ressourcen, RAL-Gütezeichen Wald- und Landschaftspflege und PQ-Bau" loading="lazy" decoding="async" width="893" height="300" />
+        </div>
+        <ul class="credential-grid">
+          {certifications.map((certificate, index) => (
+            <li class="credential-card reveal" data-reveal-delay={String((index % 3) * 80)}>
+              <span class="credential-card__number">{String(index + 1).padStart(2, '0')}</span>
+              <div><h3>{certificate.name}</h3><p>{certificate.detail}</p></div>
+              <span class="credential-card__arrow" aria-hidden="true">↗</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="work section-pad" id="einblicke" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-label reveal"><span class="section-label__number">05</span><span>EINBLICKE</span><i></i><span>BILDER AUS DEN TÄTIGKEITSBEREICHEN</span></div>
         <div class="work__top">
-          <div><h2 class="display-heading reveal" id="work-title">Efekt widać<br /><em>w terenie.</em></h2><p class="work__description reveal" data-reveal-delay="100">Zajrzyj za kulisy naszych codziennych zadań. Bez scenografii — tak wygląda praca.</p></div>
-          <div class="work__filters reveal" role="group" aria-label="Filtruj realizacje">
-            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Wszystkie <span>10</span></button>
-            <button class="filter-button" type="button" data-filter="forestry" aria-pressed="false">Leśne</button>
-            <button class="filter-button" type="button" data-filter="biomass" aria-pressed="false">Biomasa</button>
-            <button class="filter-button" type="button" data-filter="earthworks" aria-pressed="false">Teren</button>
+          <div><h2 class="display-heading reveal" id="work-title">Maschinen in<br /><em>ihrem Element.</em></h2><p class="work__description reveal" data-reveal-delay="100">Ausgewählte Aufnahmen aus Wald, Biomasse, Landschaftspflege und Logistik.</p></div>
+          <div class="work__filters reveal" role="group" aria-label="Bilder nach Tätigkeitsbereich filtern">
+            {filters.map((filter, index) => (
+              <button class:list={['filter-button', { 'is-active': index === 0 }]} type="button" data-filter={filter.key} aria-pressed={index === 0 ? 'true' : 'false'}>
+                {filter.label} <span>{countFor(filter)}</span>
+              </button>
+            ))}
           </div>
         </div>
 
         <div class="work-grid" id="work-grid">
-          {projects.map((project, index) => (
+          {galleryItems.map((item, index) => (
             <button
               class={`work-card work-card--${index + 1} reveal`}
               type="button"
-              data-category={project.category}
-              data-lightbox-image={project.image}
-              data-lightbox-title={project.title}
-              data-lightbox-alt={project.alt}
-              aria-label={`Powiększ zdjęcie: ${project.title}`}
+              data-category={item.category}
+              data-lightbox-image={asset(item.image)}
+              data-lightbox-title={item.title}
+              data-lightbox-alt={item.alt}
+              aria-label={`Bild vergrößern: ${item.title}`}
             >
-              <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+              <img src={asset(item.image)} alt={item.alt} loading="lazy" decoding="async" />
               <span class="work-card__scrim"></span>
               <span class="work-card__number">{String(index + 1).padStart(2, '0')}</span>
-              <span class="work-card__label">{project.label}</span>
-              <span class="work-card__meta"><strong>{project.title}</strong><i aria-hidden="true">↗</i></span>
+              <span class="work-card__label">{item.label}</span>
+              <span class="work-card__meta"><strong>{item.title}</strong><i aria-hidden="true">↗</i></span>
             </button>
           ))}
         </div>
 
-        <div class="work__foot reveal"><span>KAŻDY TEREN TO NOWA HISTORIA.</span><span>PRZESUŃ KURSOR, BY ODKRYĆ <i>↓</i></span></div>
+        <div class="work__foot reveal"><span>WÜBBE GMBH · FORST- UND LANDSCHAFTSPFLEGE</span><span>AUF EIN BILD KLICKEN, UM ES ZU VERGRÖSSERN <i>↗</i></span></div>
+      </div>
+    </section>
+
+    <section class="careers section-pad" id="karriere" aria-labelledby="careers-title">
+      <div class="container">
+        <div class="section-label section-label--dark reveal"><span class="section-label__number">06</span><span>KARRIERE</span><i></i><span>ARBEITEN IM GRÜNEN</span></div>
+        <div class="careers__layout">
+          <div class="careers__intro">
+            <p class="micro-label reveal">KOMM INS TEAM</p>
+            <h2 class="display-heading reveal" id="careers-title">Draußen arbeiten.<br /><em>Weiterkommen.</em></h2>
+            <p class="careers__lead reveal">Ein abwechslungsreicher Arbeitsalltag, moderne Geräte und ein familiäres Umfeld: Auf der Unternehmensseite werden folgende Berufsbilder beschrieben.</p>
+            <h3 class="careers__subhead reveal">Das bietet Wübbe</h3>
+            <ul class="benefit-list">
+              {benefits.map((benefit, index) => <li class="reveal" data-reveal-delay={String((index % 3) * 80)}><span>+</span>{benefit}</li>)}
+            </ul>
+            <div class="requirements reveal">
+              <h3>Das bringst du mit</h3>
+              <p>{requirements.join(' · ')}</p>
+            </div>
+          </div>
+          <aside class="career-panel reveal" aria-label="Berufsbilder und Bewerbung">
+            <p class="micro-label">BERUFSBILDER</p>
+            <ol class="job-list">
+              {jobProfiles.map((job, index) => (
+                <li>
+                  <span class="job-list__number">0{index + 1}</span>
+                  <div><h3>{job.title}</h3><p>{job.detail}</p></div>
+                  <span class="job-list__arrow" aria-hidden="true">↗</span>
+                </li>
+              ))}
+            </ol>
+            <p class="careers__note">Bitte direkt erfragen, welche Stellen aktuell verfügbar sind. Das auf der erfassten Unternehmensseite angezeigte Bewerbungsformular war deaktiviert.</p>
+            <a class="button button--dark" href="mailto:info@wuebbe-forst.de?subject=Frage%20zu%20Karriere%20bei%20W%C3%BCbbe"><span>Per E-Mail nachfragen</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="contact" id="kontakt" aria-labelledby="contact-title">
-      <div class="contact__image" aria-hidden="true"><img src={asset('/images/green-transport.jpg')} alt="" loading="lazy" decoding="async" /></div>
+      <div class="contact__image" aria-hidden="true"><img src={asset('/images/contact/woodland-work.jpg')} alt="" loading="lazy" decoding="async" /></div>
       <div class="contact__overlay" aria-hidden="true"></div>
       <div class="container contact__inner">
         <div class="contact__copy reveal">
-          <p class="eyebrow"><span class="eyebrow__pulse"></span> TWÓJ TEREN. NASZA EKIPA.</p>
-          <h2 id="contact-title">Zróbmy<br /><em>dobrą robotę.</em></h2>
-          <p>Opowiedz nam o swoim projekcie. Wspólnie znajdziemy najlepszy sposób, żeby ruszyć z miejsca.</p>
-          <button class="button button--lime contact__open" type="button" data-open-contact>
-            <span>Porozmawiajmy o projekcie</span>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
+          <p class="eyebrow"><span class="eyebrow__pulse"></span> WÜBBE GMBH · WINSEN (LUHE)</p>
+          <h2 id="contact-title">Ein Vorhaben<br /><em>im Blick?</em></h2>
+          <p>Für Fragen zu Leistungen, Technik oder einer möglichen Zusammenarbeit erreichen Sie das Team direkt per Telefon oder E-Mail.</p>
+          <div class="contact__actions">
+            <a class="button button--lime" href="tel:+4941716929100"><span>Jetzt anrufen</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+            <a class="text-link text-link--light" href="mailto:info@wuebbe-forst.de">E-Mail schreiben <span>↗</span></a>
+          </div>
         </div>
-        <div class="contact__note reveal" data-reveal-delay="140"><span>PRACA W TERENIE</span><i></i><span>ENERGIA W OBIEGU</span></div>
-      </div>
-    </section>
-
-    <section class="contact-panel" id="contact-panel" aria-labelledby="contact-panel-title" hidden>
-      <div class="contact-panel__inner">
-        <button class="contact-panel__close" type="button" data-close-contact aria-label="Zamknij formularz">×</button>
-        <p class="micro-label">ZACZNIJMY OD ROZMOWY</p>
-        <h2 id="contact-panel-title">Opowiedz nam o<br /><em>swoim projekcie.</em></h2>
-        <p class="contact-panel__intro">Wypełnij krótkie zgłoszenie — to demonstracyjny formularz i nie wysyła danych.</p>
-        <form id="contact-form" class="contact-form">
-          <label>Jak się nazywasz?<input name="name" autocomplete="name" required placeholder="Imię i nazwisko" /></label>
-          <label>Adres e-mail<input name="email" type="email" autocomplete="email" required placeholder="adres@firma.pl" /></label>
-          <label class="contact-form__wide">O czym porozmawiamy?
-            <select name="topic" required>
-              <option value="" disabled selected>Wybierz temat</option>
-              <option>Prace leśne</option>
-              <option>Biomasa i zrębkowanie</option>
-              <option>Przygotowanie terenu</option>
-              <option>Inne zapytanie</option>
-            </select>
-          </label>
-          <label class="contact-form__wide">Kilka słów o zleceniu<textarea name="message" rows="3" placeholder="Lokalizacja, zakres, termin…"></textarea></label>
-          <button class="button button--dark contact-form__submit" type="submit"><span>Przygotuj zgłoszenie</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
-        </form>
+        <address class="contact__details reveal" data-reveal-delay="140">
+          <span class="micro-label">DIREKTER KONTAKT</span>
+          <strong>Wübbe GmbH</strong>
+          <span>Viefeldweg 25<br />D-21423 Winsen (Luhe)</span>
+          <a href="tel:+4941716929100">+49 (0) 4171 6929 100</a>
+          <a href="mailto:info@wuebbe-forst.de">info@wuebbe-forst.de</a>
+        </address>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <a class="brand brand--footer" href="#start" aria-label="Wübbe — na górę strony">
-          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M7 31.5 16.2 13l5.1 10.2 4.2-7.9 11.5 16.2H7Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" /><path d="m16.1 13 5.3 18.5M25.5 15.3l-4.1 16.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" /><circle cx="34.8" cy="9.1" r="2.1" fill="currentColor" /></svg></span>
-          <span class="brand__words"><strong>WÜBBE</strong><small>TEREN · BIOMASA · LAS</small></span>
-        </a>
-        <p class="footer-tagline">W zgodzie z naturą.<br /><em>W gotowości do działania.</em></p>
-        <a class="back-to-top" href="#start" aria-label="Wróć na górę strony">↑</a>
-      </div>
-      <div class="footer-bottom"><span>© 2026 WÜBBE · PRZYKŁADOWA STRONA</span><span>SIŁA W NATURALNYM OBIEGU <i>✳</i></span><a href="#start">WRÓĆ NA GÓRĘ ↑</a></div>
-    </div>
-  </footer>
+  <SiteFooter />
 
-  <dialog class="lightbox" id="lightbox" aria-label="Powiększone zdjęcie realizacji">
+  <dialog class="lightbox" id="lightbox" aria-label="Vergrößerte Aufnahme">
     <div class="lightbox__inner">
-      <button class="lightbox__close" type="button" aria-label="Zamknij zdjęcie">×</button>
+      <button class="lightbox__close" type="button" aria-label="Bild schließen">×</button>
       <figure>
         <img id="lightbox-image" src="" alt="" />
-        <figcaption><span class="micro-label">Z TERENU / WÜBBE</span><strong id="lightbox-title"></strong></figcaption>
+        <figcaption><span class="micro-label">AUS DEM WÜBBE-LEISTUNGSSPEKTRUM</span><strong id="lightbox-title"></strong></figcaption>
       </figure>
-      <span class="lightbox__index" aria-hidden="true">KLIKNIJ, BY WRÓCIĆ DO TERENU</span>
+      <span class="lightbox__index" aria-hidden="true">SCHLIESSEN MIT ESC</span>
     </div>
   </dialog>
 </BaseLayout>

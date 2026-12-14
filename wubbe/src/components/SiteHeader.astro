@@ -1,0 +1,29 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = `${base}/`;
+const mark = `${base}/images/brand/wuebbe-mark.png`;
+---
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={home} aria-label="Wübbe GmbH — Startseite">
+      <span class="brand__mark"><img src={mark} alt="" width="42" height="43" /></span>
+      <span class="brand__words"><strong>WÜBBE</strong><small>FORST · LANDSCHAFT · ENERGIEHOLZ</small></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+      <a href={`${home}#leistungen`}>Leistungen</a>
+      <a href={`${home}#ueber-uns`}>Über uns</a>
+      <a href={`${home}#qualifikation`}>Qualifikation</a>
+      <a href={`${home}#karriere`}>Karriere</a>
+    </nav>
+
+    <a class="header-contact" href={`${home}#kontakt`}>
+      <span>Kontakt</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>

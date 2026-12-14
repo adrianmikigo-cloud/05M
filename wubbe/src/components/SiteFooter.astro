@@ -1,0 +1,29 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = `${base}/`;
+const mark = `${base}/images/brand/wuebbe-mark.png`;
+const imprint = `${home}impressum/`;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand brand--footer" href={home} aria-label="Wübbe GmbH — zur Startseite">
+        <span class="brand__mark"><img src={mark} alt="" width="42" height="43" loading="lazy" /></span>
+        <span class="brand__words"><strong>WÜBBE</strong><small>FORST · LANDSCHAFT · ENERGIEHOLZ</small></span>
+      </a>
+      <p class="footer-tagline">Im Einsatz für Wald,<br /><em>Landschaft und Energieholz.</em></p>
+      <a class="back-to-top" href={`${home}#start`} aria-label="Zur Startseite">↑</a>
+    </div>
+    <div class="footer-contact-row">
+      <a href="tel:+4941716929100">+49 (0) 4171 6929 100</a>
+      <a href="mailto:info@wuebbe-forst.de">info@wuebbe-forst.de</a>
+      <span>Viefeldweg 25 · 21423 Winsen (Luhe)</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} WÜBBE GMBH</span>
+      <span>FORST- UND LANDSCHAFTSPFLEGE</span>
+      <span class="footer-links"><a href={imprint}>Impressum</a><a href="https://wuebbe-forst.de/" target="_blank" rel="noopener noreferrer">wuebbe-forst.de ↗</a></span>
+    </div>
+  </div>
+</footer>

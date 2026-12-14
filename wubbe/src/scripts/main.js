@@ -5,7 +5,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const header = document.querySelector('#site-header');
 const progressBar = document.querySelector('#scroll-progress-bar');
 const hero = document.querySelector('.hero');
-const heroImage = document.querySelector('.hero__image');
 let scrollFrame = false;
 
 function updateScrollState() {
@@ -13,9 +12,8 @@ function updateScrollState() {
   const scrollable = root.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
 
-  if (header) header.classList.toggle('is-scrolled', scrollTop > 24);
+  header?.classList.toggle('is-scrolled', scrollTop > 24);
   if (progressBar) progressBar.style.width = `${progress}%`;
-  if (heroImage && !reducedMotion) heroImage.style.setProperty('--parallax', `${Math.min(scrollTop * 0.12, 95)}px`);
   scrollFrame = false;
 }
 
@@ -52,14 +50,14 @@ if ('IntersectionObserver' in window && !reducedMotion) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-// Small-screen navigation
+// Accessible small-screen navigation.
 const menuToggle = document.querySelector('#menu-toggle');
 const mainNav = document.querySelector('#main-nav');
 
 function setMenuOpen(open) {
   if (!menuToggle || !mainNav) return;
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+  menuToggle.setAttribute('aria-label', open ? 'Navigation schließen' : 'Navigation öffnen');
   mainNav.classList.toggle('is-open', open);
   document.body.classList.toggle('menu-open', open);
 }
@@ -79,7 +77,7 @@ document.addEventListener('click', (event) => {
   }
 });
 
-// Gallery filters
+// Filter the real, selected field photos without hiding them from non-JS users.
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const workCards = [...document.querySelectorAll('.work-card[data-category]')];
 filterButtons.forEach((button) => {
@@ -91,7 +89,10 @@ filterButtons.forEach((button) => {
       item.setAttribute('aria-pressed', String(active));
     });
     workCards.forEach((card, index) => {
-      const visible = filter === 'all' || card.dataset.category === filter;
+      const category = card.dataset.category;
+      const visible = filter === 'all'
+        || category === filter
+        || (filter === 'landschaft' && category === 'wasser');
       card.hidden = !visible;
       if (visible) {
         card.classList.remove('is-visible');
@@ -101,56 +102,25 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Native dialog lightbox
+// Native dialog photo viewer; closes with Escape and returns focus to the selected image.
 const lightbox = document.querySelector('#lightbox');
 const lightboxImage = document.querySelector('#lightbox-image');
 const lightboxTitle = document.querySelector('#lightbox-title');
 const lightboxClose = lightbox?.querySelector('.lightbox__close');
+let activeGalleryButton = null;
 
 workCards.forEach((card) => {
   card.addEventListener('click', () => {
-    if (!lightbox || !lightboxImage || !lightboxTitle) return;
+    if (!lightbox || !lightboxImage || !lightboxTitle || typeof lightbox.showModal !== 'function') return;
+    activeGalleryButton = card;
     lightboxImage.src = card.dataset.lightboxImage || '';
     lightboxImage.alt = card.dataset.lightboxAlt || '';
     lightboxTitle.textContent = card.dataset.lightboxTitle || '';
-    if (typeof lightbox.showModal === 'function') lightbox.showModal();
+    lightbox.showModal();
   });
 });
 lightboxClose?.addEventListener('click', () => lightbox?.close());
 lightbox?.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
 });
-
-// Demo contact panel and transparent front-end-only form
-const contactPanel = document.querySelector('#contact-panel');
-const openContactButton = document.querySelector('[data-open-contact]');
-const closeContactButton = document.querySelector('[data-close-contact]');
-const contactForm = document.querySelector('#contact-form');
-const toast = document.querySelector('#site-toast');
-let toastTimer;
-
-function showToast(message) {
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add('is-visible');
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4800);
-}
-
-openContactButton?.addEventListener('click', () => {
-  if (!contactPanel) return;
-  contactPanel.hidden = false;
-  contactPanel.setAttribute('tabindex', '-1');
-  contactPanel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-  window.setTimeout(() => contactPanel.querySelector('input')?.focus({ preventScroll: true }), reducedMotion ? 0 : 450);
-});
-closeContactButton?.addEventListener('click', () => {
-  if (!contactPanel) return;
-  contactPanel.hidden = true;
-  openContactButton?.focus();
-});
-contactForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  contactForm.reset();
-  showToast('To wersja demonstracyjna — formularz nie wysyła danych.');
-});
+lightbox?.addEventListener('close', () => activeGalleryButton?.focus());

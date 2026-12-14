@@ -17,16 +17,16 @@ for (const entry of entries) {
 }
 
 await writeFile(join(dist, 'index.html'), `<!doctype html>
-<html lang="pl">
+<html lang="de">
   <head>
     <meta charset="utf-8">
     <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url=${redirectPath}">
     <link rel="canonical" href="https://adrianmikigo-cloud.github.io${redirectPath}">
-    <title>WÜBBE — strona przeniesiona</title>
+    <title>WÜBBE — Seite verschoben</title>
   </head>
   <body>
-    <p>Strona WÜBBE jest teraz pod adresem <a href="${redirectPath}">adrianmikigo-cloud.github.io/05M/wubbe/</a>.</p>
+    <p>Die WÜBBE-Seite finden Sie jetzt unter <a href="${redirectPath}">adrianmikigo-cloud.github.io/05M/wubbe/</a>.</p>
   </body>
 </html>
 `, 'utf8');

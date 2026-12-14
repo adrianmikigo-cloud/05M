@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const home = `${base}/`;
+---
+
+<BaseLayout
+  title="Impressum — Wübbe GmbH"
+  description="Impressum und Kontaktdaten der Wübbe GmbH aus Winsen (Luhe)."
+  bodyClass="page--legal"
+>
+  <SiteHeader />
+
+  <main class="legal-page" id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <a class="legal-back" href={`${home}#kontakt`}>← Zurück zur Startseite</a>
+        <p class="eyebrow"><span class="eyebrow__pulse"></span> WÜBBE GMBH · WINSEN (LUHE)</p>
+        <h1>Impressum</h1>
+        <p>Angaben zur Wübbe GmbH und Kontaktmöglichkeiten.</p>
+      </div>
+    </section>
+
+    <section class="legal-content section-pad" aria-label="Impressumsangaben">
+      <div class="container legal-grid">
+        <article class="legal-card legal-card--primary">
+          <p class="micro-label">ANGABEN GEMÄSS § 5 DDG</p>
+          <h2>Wübbe GmbH</h2>
+          <p>Viefeldweg 25<br />D-21423 Winsen (Luhe)<br />Deutschland</p>
+          <p>Vertreten durch den Geschäftsführer:<br /><strong>Frederic Wübbe</strong></p>
+        </article>
+
+        <article class="legal-card">
+          <p class="micro-label">KONTAKT</p>
+          <h2>Direkter Draht</h2>
+          <p>Telefon: <a href="tel:+4941716929100">+49 (0) 4171 6929 100</a><br />E-Mail: <a href="mailto:info@wuebbe-forst.de">info@wuebbe-forst.de</a></p>
+        </article>
+
+        <article class="legal-card">
+          <p class="micro-label">REGISTER & STEUERN</p>
+          <h2>Unternehmensangaben</h2>
+          <p>Registergericht: Amtsgericht Winsen (Luhe)<br />Handelsregister: HRB 211045<br />Umsatzsteuer-Identifikationsnummer: DE358173462</p>
+        </article>
+
+        <article class="legal-card legal-card--wide">
+          <p class="micro-label">STREITBEILEGUNG</p>
+          <h2>Hinweis zur Verbraucherschlichtung</h2>
+          <p>Die Wübbe GmbH ist zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
+          <p class="legal-note">Die Unternehmens- und Kontaktdaten auf dieser Seite beruhen auf dem bereitgestellten Impressum der Wübbe GmbH. Angaben bitte vor einer rechtlichen Verwendung prüfen.</p>
+        </article>
+
+        <a class="legal-home-link" href={home}>← Zur Startseite</a>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
