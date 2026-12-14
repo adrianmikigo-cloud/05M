@@ -14,7 +14,7 @@ python3 -m venv .venv
 
 The spider requires Python 3.10+ and Scrapy 2.20 or newer, obeys `robots.txt`, uses a 0.5-second per-domain delay, caps per-domain concurrency at two, enables AutoThrottle, and retries failed requests at most once. The implementation is in `wuebbe_spider.py`; no site-wide link-following rule is configured. Responsive images are reduced to their largest declared candidate where possible; a gallery link to a same-site full-size file takes precedence over its thumbnail.
 
-A separate branch-scoped GitHub Actions workflow runs this spider when the spider or dependency file changes, commits a successful text/index/media export to the current branch, and also uploads a seven-day artifact. A 100 MiB safeguard prevents oversized result commits. Research-only pushes do not trigger the Astro Pages deployment.
+A separate branch-scoped GitHub Actions workflow runs this spider when the spider or dependency file changes (or by manual dispatch), serializes runs on this branch, commits a successful text/index/media export to the current branch, and also uploads a seven-day artifact. A 100 MiB safeguard prevents oversized result commits. Research-only pushes do not trigger the Astro Pages deployment.
 
 ## Output
 
