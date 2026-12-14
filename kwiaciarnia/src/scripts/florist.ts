@@ -121,7 +121,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const t0 = performance.now();
     const dur = 1800;
     const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
+      // clamp: pierwsza klatka rAF może mieć znacznik WCZEŚNIEJSZY niż t0
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       const e = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(Math.round(target * e));
       if (p < 1) requestAnimationFrame(step);
