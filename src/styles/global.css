@@ -1551,6 +1551,31 @@ body.modal-open {
   -webkit-mask-image: radial-gradient(ellipse at 25% 75%, #000, transparent 72%);
   mask-image: radial-gradient(ellipse at 25% 75%, #000, transparent 72%);
 }
+.poster-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.48) saturate(0.92);
+}
+.poster.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 12, 0.12) 0%,
+    rgba(7, 7, 12, 0.42) 55%,
+    rgba(7, 7, 12, 0.8) 100%
+  );
+}
+.poster.has-image .poster-sweep {
+  opacity: 0.35;
+}
 
 .poster-sweep {
   position: absolute;
@@ -2328,10 +2353,26 @@ body.modal-open {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  background:
+  background-image:
+    var(--modal-image, none),
     radial-gradient(120% 140% at 15% 0%, var(--p1, #ffb454), transparent 60%),
-    radial-gradient(110% 120% at 95% 100%, var(--p2, #ff6b6b), transparent 60%),
-    #0b0b14;
+    radial-gradient(110% 120% at 95% 100%, var(--p2, #ff6b6b), transparent 60%);
+  background-size: cover, auto, auto;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+.modal-hero.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 12, 0.1) 0%,
+    rgba(7, 7, 12, 0.42) 55%,
+    rgba(7, 7, 12, 0.78) 100%
+  );
 }
 .modal-hero::after {
   content: '';

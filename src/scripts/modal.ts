@@ -59,6 +59,10 @@ if (!dialog) {
     current = event;
     heroEl?.style.setProperty('--p1', meta.p1);
     heroEl?.style.setProperty('--p2', meta.p2);
+    if (heroEl) {
+      heroEl.classList.toggle('has-image', Boolean(event.image));
+      heroEl.style.setProperty('--modal-image', event.image ? `url('/05M/${event.image}')` : 'none');
+    }
     if (dayEl) dayEl.textContent = dayNumber(event.date);
     if (monthEl) monthEl.textContent = monthShort(event.date);
     if (weekdayEl) weekdayEl.textContent = weekdayName(event.date);

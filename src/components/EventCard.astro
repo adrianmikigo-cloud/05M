@@ -12,6 +12,7 @@ const { event, index = 0 } = Astro.props;
 const meta = categoryMeta(event.category);
 const days = daysUntil(event.date);
 const soon = days >= 0 && days <= 7;
+const hasImage = Boolean(event.image);
 const haystack = `${event.title} ${event.city} ${event.venue} ${event.description} ${meta.label}`.toLowerCase();
 ---
 <article
@@ -23,7 +24,16 @@ const haystack = `${event.title} ${event.city} ${event.venue} ${event.descriptio
   style={`--d: ${Math.min(index * 60, 540)}ms`}
 >
   <div class="card-media">
-    <div class="poster" style={`--p1:${meta.p1};--p2:${meta.p2}`}>
+    <div class={`poster${hasImage ? ' has-image' : ''}`} style={`--p1:${meta.p1};--p2:${meta.p2}`}>
+      {hasImage && (
+        <img
+          class="poster-photo"
+          src={`/05M/${event.image}`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <div class="poster-sweep" aria-hidden="true"></div>
       <div class="poster-orb poster-orb-a" aria-hidden="true"></div>
       <div class="poster-orb poster-orb-b" aria-hidden="true"></div>

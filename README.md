@@ -33,9 +33,9 @@ pages/index.astro
 - Liczniki animowane, odsłony elementów przy scrollu (IntersectionObserver).
 - Galeria „Kociewie w kadrach” z rzeczywistymi zdjęciami regionu (Wikimedia
   Commons, licencje CC BY-SA; linki do źródła w podpisach).
-- Karty wydarzeń: animowane plakaty gradientowe (bez zewnętrznych obrazek —
-  stabilne działanie i brak zależności od linków hotlink),
-  trzy warianty widoku (kafelki / kompakt / lista), filtr po kategorii,
+- Karty wydarzeń: opcjonalne zdjęcie (poster lub kadr miejsca) z ciemnym
+  gradientem pod datą i kategorią; bez zdjęcia — animowany plakat gradientowy.
+  Trzy warianty widoku (kafelki / kompakt / lista), filtr po kategorii,
   miasto i wyszukiwaniu (z normalizacją polskich znaków).
 - Modal szczegółów wydarzenia z animacją wejścia i generowaniem pliku `.ics`
   („Dodaj do kalendarza”).
