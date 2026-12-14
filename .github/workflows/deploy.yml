@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [arena/7c71503f-05m]
+  schedule:
+    # Re-assert this site every 15 minutes so a parallel session's
+    # deployment can't keep the root URL pointing elsewhere.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
