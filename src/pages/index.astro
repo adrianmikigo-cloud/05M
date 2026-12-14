@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import Stats from '../components/Stats.astro';
+import Cities from '../components/Cities.astro';
+import EventsSection from '../components/EventsSection.astro';
+import Announcements from '../components/Announcements.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+import Modal from '../components/Modal.astro';
+import { announcements, categories, events } from '../data/events';
+import { upcoming } from '../utils/format';
+
+const nextEvent = upcoming(events)[0] ?? null;
+const cityNames = [...new Set(events.map((event) => event.city))].sort((a, b) =>
+  a.localeCompare(b, 'pl'),
+);
+
+const cityStats = cityNames.map((name) => ({
+  name,
+  count: events.filter((event) => event.city === name).length,
+}));
+
+const freeCount = events.filter((event) => event.free).length;
+
+const tickerItems = [
+  { tag: 'Zapowiedź', text: 'Sylwester Miejski na Kanonce w Tczewie — 31 grudnia, wstęp wolny' },
+  { tag: 'Koncerty', text: 'Staszek z Gór — Góralski Wieczór Kolęd w CKiS Tczew, 19 grudnia' },
+  { tag: 'Dla rodzin', text: 'Wigilijne Spotkanie Tczewian — 19 grudnia, park za CKiS' },
+  { tag: 'Kultura', text: 'Kacper Ruciński — premierowy program w Sali „Sokół” w Starogardzie, 16 grudnia' },
+  { tag: 'Dla rodzin', text: 'Niedziela w klimacie Gwiezdnych Wojen — gry i LEGO w Świeciu, 20 grudnia' },
+  { tag: 'Wieczory', text: '35. Finał WOŚP w Pelplinie — 31 stycznia 2027' },
+];
+---
+<Layout
+  title="Kociewie Live — kalendarz wydarzeń regionu"
+  description="Koncerty, spektakle, spotkania i wydarzenia rodzinne w Świeciu, Tczewie, Starogardzie Gdańskim i okolicach. Kalendarz wydarzeń Kociewia."
+>
+  <Hero
+    nextEvent={nextEvent}
+    totalCount={events.length}
+    citiesCount={cityStats.length}
+    categoriesCount={categories.length}
+  />
+  <Ticker items={tickerItems} />
+  <Stats total={events.length} cities={cityStats.length} categories={categories.length} free={freeCount} />
+  <Cities cities={cityStats} />
+  <EventsSection events={events} categories={categories} />
+  <Announcements items={announcements} events={events} />
+  <Newsletter />
+  <Footer />
+  <Modal />
+
+  <script is:inline set:html={`window.__EVENTS__ = ${JSON.stringify(events)};`}></script>
+  <script>import '../scripts/nav.ts';</script>
+  <script>import '../scripts/reveal.ts';</script>
+  <script>import '../scripts/hero-fx.ts';</script>
+  <script>import '../scripts/events-filter.ts';</script>
+  <script>import '../scripts/modal.ts';</script>
+  <script>import '../scripts/newsletter.ts';</script>
+</Layout>

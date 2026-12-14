@@ -1,0 +1,34 @@
+---
+interface Tick {
+  tag: string;
+  text: string;
+}
+
+interface Props {
+  items: Tick[];
+}
+
+const { items } = Astro.props;
+---
+<div class="ticker" role="region" aria-label="Zapowiedzi w biegu">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-group">
+      {items.map((it) => (
+        <span class="tick">
+          <span class="tag">{it.tag}</span>
+          <span>{it.text}</span>
+          <span class="sep" aria-hidden="true"></span>
+        </span>
+      ))}
+    </div>
+    <div class="marquee-group">
+      {items.map((it) => (
+        <span class="tick">
+          <span class="tag">{it.tag}</span>
+          <span>{it.text}</span>
+          <span class="sep" aria-hidden="true"></span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>

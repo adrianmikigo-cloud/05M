@@ -1,0 +1,69 @@
+---
+import type { EventItem } from '../data/events';
+import { categoryMeta } from '../data/events';
+import { daysUntil, dayNumber, monthShort, weekdayName } from '../utils/format';
+
+interface Props {
+  event: EventItem;
+  index?: number;
+}
+
+const { event, index = 0 } = Astro.props;
+const meta = categoryMeta(event.category);
+const days = daysUntil(event.date);
+const soon = days >= 0 && days <= 7;
+const haystack = `${event.title} ${event.city} ${event.venue} ${event.description} ${meta.label}`.toLowerCase();
+---
+<article
+  class="event-card reveal"
+  data-event-id={event.id}
+  data-category={event.category}
+  data-city={event.city}
+  data-search={haystack}
+  style={`--d: ${Math.min(index * 60, 540)}ms`}
+>
+  <div class="card-media">
+    <div class="poster" style={`--p1:${meta.p1};--p2:${meta.p2}`}>
+      <div class="poster-sweep" aria-hidden="true"></div>
+      <div class="poster-orb poster-orb-a" aria-hidden="true"></div>
+      <div class="poster-orb poster-orb-b" aria-hidden="true"></div>
+      <div class="poster-top">
+        <span class="poster-cat"><span class="chip-dot" style={`--dot:${meta.p1}`}></span>{meta.label}</span>
+        {soon && <span class="poster-soon">Wkrótce</span>}
+      </div>
+      <div class="poster-bottom">
+        <span class="poster-when">
+          <span class="poster-month">{monthShort(event.date)}</span>
+          <span class="poster-weekday">{weekdayName(event.date)}</span>
+        </span>
+        <span class="poster-day">{dayNumber(event.date)}</span>
+      </div>
+    </div>
+    <button
+      class="card-hit"
+      type="button"
+      data-open-event={event.id}
+      aria-label={`Zobacz szczegóły: ${event.title}`}
+    ></button>
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="card-city">{event.city}</span>
+      <span class="card-venue">{event.venue}</span>
+    </div>
+    <h3 class="card-title">
+      <button type="button" data-open-event={event.id}>{event.title}</button>
+    </h3>
+    <p class="card-desc">{event.description}</p>
+    <div class="card-foot">
+      <span class="chip chip-cat"><span class="chip-dot" style={`--dot:${meta.p1}`}></span>{meta.label}</span>
+      {event.note && <span class="card-note">{event.note}</span>}
+      <span class={`card-price${event.free ? ' is-free' : ''}`}>
+        {event.free ? 'Wstęp wolny' : event.price ? `Bilet: ${event.price}` : 'Szczegóły u organizatora'}
+      </span>
+      <button type="button" class="card-more" data-open-event={event.id}>
+        Szczegóły <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,47 @@
+---
+---
+<section class="section" id="newsletter">
+  <div class="container">
+    <div class="newsletter-panel reveal">
+      <p class="eyebrow"><span class="dot"></span>Newsletter</p>
+      <h2>Nie przegap niczego</h2>
+      <p class="lead">
+        Jedna wiadomość w tygodniu z najważniejszymi zapowiedziami, premierami
+        i wydarzeniami dla rodzin. Bez spamu, bez klikania w linki — tylko to,
+        co naprawdę się dzieje w regionie.
+      </p>
+
+      <form class="newsletter-form" data-newsletter novalidate>
+        <label class="visually-hidden" for="newsletter-email">Adres e-mail</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          placeholder="twoj@email.pl"
+          autocomplete="email"
+          required
+          data-newsletter-input
+        />
+        <button class="btn btn-primary" type="submit">Zapisz się</button>
+      </form>
+      <p class="newsletter-error" data-newsletter-error role="alert"></p>
+
+      <div class="newsletter-success" data-newsletter-success role="status" tabindex="-1">
+        <span class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 12.5 5 5L20 6.5" />
+          </svg>
+        </span>
+        <div>
+          <strong>Jesteś na liście!</strong>
+          <span>Pierwsza zapowiedź znajdziesz w skrzynce w najbliższym poniedziałku.</span>
+        </div>
+      </div>
+
+      <p class="newsletter-note">
+        Adres e-mail jest używany wyłącznie do wysyłki zapowiedzi wydarzeń.
+        Bez sprzedaży danych i bez wysyłki „ofert” — obiecujemy.
+      </p>
+    </div>
+  </div>
+</section>

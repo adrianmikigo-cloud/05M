@@ -1,0 +1,70 @@
+---
+---
+<header class="nav" data-nav>
+  <div class="container nav-inner">
+    <a href="/05M/" class="brand" aria-label="Kociewie Live — strona główna">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        Kociewie Live
+        <small>Kalendarz regionu</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Główne sekcje">
+      <a class="nav-link" href="#wydarzenia">Wydarzenia</a>
+      <a class="nav-link" href="#miejsca">Miasta</a>
+      <a class="nav-link" href="#zapowiedzi">Zapowiedzi</a>
+      <a class="nav-link" href="#newsletter">Newsletter</a>
+    </nav>
+
+    <a href="#wydarzenia" class="btn btn-primary btn-sm nav-cta">Zobacz wydarzenia</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Otwórz menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu id="mobile-menu">
+  <div class="mobile-menu-inner">
+    <div class="close-row">
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-close
+        aria-label="Zamknij menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <a class="mobile-link" href="#wydarzenia">Wydarzenia <span>Kalendarz</span></a>
+    <a class="mobile-link" href="#miejsca">Miasta <span>W Twojej okolicy</span></a>
+    <a class="mobile-link" href="#zapowiedzi">Zapowiedzi <span>Najnowsze informacje</span></a>
+    <a class="mobile-link" href="#newsletter">Newsletter <span>Powiadomienia</span></a>
+    <a href="#wydarzenia" class="btn btn-primary btn-sm" style="margin-top: 36px; width: 100%;">Zobacz wydarzenia</a>
+  </div>
+</div>
+
+<script>
+  // Link aktywny na podstawie aktualnej ścieżki (pojedyncza strona).
+  const path = window.location.pathname.replace(/\/+$/, '');
+  document.querySelectorAll<HTMLElement>('.nav-link').forEach((link) => {
+    const href = link.getAttribute('href') ?? '';
+    if (href.startsWith('#')) {
+      const id = href.slice(1);
+      const section = document.getElementById(id);
+      if (section) link.dataset.target = id;
+    }
+  });
+  if (path !== '' && path !== '/05M' && path !== '/05M/index.html') {
+    document.querySelectorAll<HTMLElement>('.nav-link').forEach((link) => link.classList.remove('is-active'));
+  }
+</script>

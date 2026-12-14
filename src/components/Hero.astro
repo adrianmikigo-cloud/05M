@@ -1,0 +1,97 @@
+---
+import type { EventItem } from '../data/events';
+import { categoryMeta } from '../data/events';
+import { dayNumber, formatDateLong, monthShort } from '../utils/format';
+
+interface Props {
+  nextEvent: EventItem | null;
+  totalCount: number;
+  citiesCount: number;
+  categoriesCount: number;
+}
+
+const { nextEvent, totalCount, citiesCount, categoriesCount } = Astro.props;
+const meta = nextEvent ? categoryMeta(nextEvent.category) : null;
+const p1 = meta?.p1 ?? '#ffb454';
+const p2 = meta?.p2 ?? '#ff6b6b';
+---
+<section class="hero" data-hero>
+  <div class="hero-aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-spot" data-hero-spot aria-hidden="true"></div>
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Kalendarz regionu · Kociewie</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Co dzieje się</span></span>
+        <span class="line"><span class="line-inner"><span class="grad-text">na Kociewiu</span>?</span></span>
+      </h1>
+      <p class="hero-lead">
+        Koncerty, spektakle, spotkania i wydarzenia rodzinne w Świeciu, Tczewie,
+        Starogardzie Gdańskim i okolicach. Wszystkie zapowiedzi w jednym miejscu —
+        bez przeglądania kilku stron.
+      </p>
+      <div class="hero-actions">
+        <a href="#wydarzenia" class="btn btn-primary">
+          Zobacz wydarzenia <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#zapowiedzi" class="btn btn-ghost">Najnowsze zapowiedzi</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>{totalCount}</strong> wydarzeń w kalendarzu</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span><strong>{citiesCount}</strong> miast regionu</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span><strong>{categoriesCount}</strong> kategorii</span>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      {nextEvent ? (
+        <div class="next-card">
+          <span class="float-chip float-chip--a">{nextEvent.time || 'Cały dzień'}</span>
+          <span class="float-chip float-chip--b">{nextEvent.city}</span>
+          <div class="next-card-top">
+            <span class="live-pill"><span class="dot"></span>Następne wydarzenie</span>
+            <span class="next-date">{formatDateLong(nextEvent.date)}</span>
+          </div>
+          <div class="next-poster" style={`--p1:${p1};--p2:${p2}`}>
+            <span class="np-day">{dayNumber(nextEvent.date)}</span>
+            <span class="np-month">{monthShort(nextEvent.date)}</span>
+          </div>
+          <h2 class="next-title">{nextEvent.title}</h2>
+          <p class="next-venue">{nextEvent.city} · {nextEvent.venue}</p>
+          <div class="countdown" role="timer" aria-label="Pozostały czas do rozpoczęcia wydarzenia">
+            <div class="cd-cell"><span class="num" data-cd="days">00</span><span class="lbl">dni</span></div>
+            <div class="cd-cell"><span class="num" data-cd="hours">00</span><span class="lbl">godz.</span></div>
+            <div class="cd-cell"><span class="num" data-cd="minutes">00</span><span class="lbl">min</span></div>
+            <div class="cd-cell"><span class="num" data-cd="seconds">00</span><span class="lbl">sek.</span></div>
+          </div>
+          <div class="next-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-open-event={nextEvent.id}>
+              Zobacz szczegóły
+            </button>
+            <a href="#wydarzenia" class="link-arrow">Wszystkie wydarzenia <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      ) : (
+        <div class="next-card">
+          <p class="kicker">Następny sezon</p>
+          <h2 class="next-title">Nowe zapowiedzi już wkrótce</h2>
+          <p class="next-venue">Obserwuj kalendarz i listę zapowiedzi.</p>
+          <div class="next-actions">
+            <a href="#zapowiedzi" class="btn btn-primary btn-sm">Zobacz zapowiedzi</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span>Przewiń</span><span class="line"></span></div>
+</section>

@@ -1,0 +1,86 @@
+---
+import type { CategoryMeta } from '../data/events';
+import type { EventItem } from '../data/events';
+import EventCard from './EventCard.astro';
+
+interface Props {
+  events: EventItem[];
+  categories: CategoryMeta[];
+}
+
+const { events, categories } = Astro.props;
+
+const counts: Record<string, number> = {};
+categories.forEach((c) => {
+  counts[c.id] = events.filter((e) => e.category === c.id).length;
+});
+---
+<section class="section" id="wydarzenia">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Kalendarz</p>
+      <h2>Najbliższe wydarzenia</h2>
+      <p class="lead">
+        Przeglądaj zapowiedzi od najbliższych dni. Zawęź wynik po kategorii,
+        wyszukaj tytuł, miasto lub miejsce — a potem wybierz wygodny widok listy.
+      </p>
+    </div>
+
+    <div class="events-controls">
+      <div class="filter-row" role="group" aria-label="Filtruj według kategorii">
+        <button
+          class="filter-chip"
+          type="button"
+          data-filter-category="all"
+          aria-pressed="true"
+        >
+          Wszystkie <span class="count">{events.length}</span>
+        </button>
+        {categories.map((c) => (
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter-category={c.id}
+            aria-pressed="false"
+          >
+            {c.label} <span class="count">{counts[c.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.2-3.2" />
+        </svg>
+        <input
+          type="search"
+          placeholder="Szukaj: tytuł, miasto, miejsce…"
+          aria-label="Szukaj wydarzeń"
+          data-search-input
+        />
+      </div>
+
+      <div class="segmented" role="group" aria-label="Widok listy">
+        <button type="button" data-view="gallery" aria-pressed="true">Zdjęcia</button>
+        <button type="button" data-view="compact" aria-pressed="false">Kompakt</button>
+        <button type="button" data-view="list" aria-pressed="false">Lista</button>
+      </div>
+    </div>
+
+    <div class="results-line">
+      <span data-results-count aria-live="polite">{events.length} wydarzeń w kalendarzu</span>
+      <button type="button" class="reset" data-reset-filters>Wyczyść filtry</button>
+    </div>
+
+    <div class="events-grid" data-events-grid>
+      {events.map((e, i) => <EventCard event={e} index={i} />)}
+    </div>
+
+    <div class="events-empty" data-events-empty>
+      <h3>Brak wyników</h3>
+      <p>Spróbuj innej kategorii, miasta lub krótszej frazy.</p>
+      <button type="button" class="btn btn-ghost btn-sm" data-reset-filters>Pokaż wszystkie wydarzenia</button>
+    </div>
+  </div>
+</section>

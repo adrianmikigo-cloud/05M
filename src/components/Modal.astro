@@ -1,0 +1,29 @@
+---
+---
+<dialog class="modal" id="event-modal" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close-modal aria-label="Zamknij okno">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <div class="modal-hero" id="modal-hero">
+      <span class="mh-day" id="modal-day">—</span>
+      <span class="mh-meta">
+        <span class="mh-month" id="modal-month">—</span>
+        <span class="mh-weekday" id="modal-weekday"></span>
+      </span>
+    </div>
+    <div class="modal-body">
+      <p class="modal-kicker" id="modal-kicker"></p>
+      <h2 id="modal-title"></h2>
+      <ul class="modal-meta" id="modal-meta"></ul>
+      <p class="modal-desc" id="modal-desc"></p>
+      <p class="modal-note" id="modal-note" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="modal-ics">Dodaj do kalendarza (.ics)</button>
+        <a class="btn btn-ghost btn-sm" id="modal-source" target="_blank" rel="noopener">Źródło ↗</a>
+      </div>
+    </div>
+  </div>
+</dialog>

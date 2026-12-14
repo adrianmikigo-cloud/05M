@@ -1,0 +1,60 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/05M/" class="brand" aria-label="Kociewie Live — początek">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-text">
+            Kociewie Live
+            <small>Kalendarz regionu</small>
+          </span>
+        </a>
+        <p>
+          Kalendarz wydarzeń Kociewia — koncerty, spektakle, spotkania i wydarzenia
+          rodzinne w Świeciu, Tczewie, Starogardzie Gdańskim i okolicach.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kalendarz</h4>
+        <ul>
+          <li><a href="#wydarzenia">Wszystkie wydarzenia</a></li>
+          <li><a href="#miejsca">Miasta regionu</a></li>
+          <li><a href="#zapowiedzi">Zapowiedzi i nowości</a></li>
+          <li><button type="button" data-reset-filters>Wyczyść filtry</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Organizatory</h4>
+        <ul>
+          <li><a href="https://kociewie24.eu" target="_blank" rel="noopener">kociewie24.eu</a></li>
+          <li><a href="https://ckswiecie.eu" target="_blank" rel="noopener">CKiS Tczew</a></li>
+          <li><a href="https://sck.starogard.pl" target="_blank" rel="noopener">SCK Starogard Gdański</a></li>
+          <li><a href="https://ckswiecie.eu" target="_blank" rel="noopener">Izba Regionalna Ziemi Świeckiej</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>O stronie</h4>
+        <ul>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="https://github.com/adrianmikigo-cloud/05M" target="_blank" rel="noopener">Kod źródłowy (Astro)</a></li>
+        </ul>
+        <p class="footer-note">
+          Dane wydarzeń pochodzą z kociewie24.eu oraz stron organizatorów.
+          Każde wydarzenie zawiera link do źródła. Strona demonstracyjna zbudowana
+          w Astro — bez frameworka JavaScript.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} Kociewie Live — kalendarz regionu</span>
+      <span class="astro-tag"><span class="mark" aria-hidden="true">A</span> Zbudowane z Astro</span>
+    </div>
+  </div>
+</footer>

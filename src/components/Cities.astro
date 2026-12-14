@@ -1,0 +1,51 @@
+---
+export interface CityStat {
+  name: string;
+  count: number;
+}
+
+interface Props {
+  cities: CityStat[];
+}
+
+const { cities } = Astro.props;
+
+const plural = (n: number) =>
+  n === 1 ? 'wydarzenie' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'wydarzenia' : 'wydarzeń';
+---
+<section class="section" id="miejsca">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>W Twojej okolicy</p>
+      <h2>Wybierz miasto</h2>
+      <p class="lead">
+        Filtruj kalendarz po miejscu — od Świeca po Gniew. Kliknij miasto,
+        aby zobaczyć tylko jego wydarzenia, albo wróć do pełnej listy.
+      </p>
+    </div>
+
+    <div class="cities-grid">
+      {cities.map((c, i) => (
+        <button
+          type="button"
+          class="city-card reveal"
+          data-city-filter={c.name}
+          aria-pressed="false"
+          style={`--d: ${i * 70}ms`}
+        >
+          <span class="city-name">{c.name}</span>
+          <span class="city-count"><strong>{c.count}</strong> {plural(c.count)}</span>
+          <svg class="city-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </button>
+      ))}
+    </div>
+
+    <p class="cities-note">
+      <span>Chcesz porównać cały region?</span>
+      <button type="button" class="btn-link" data-reset-filters>Pokaż wszystkie wydarzenia</button>
+    </p>
+  </div>
+</section>

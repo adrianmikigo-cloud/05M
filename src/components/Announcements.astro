@@ -1,0 +1,49 @@
+---
+import type { Announcement, EventItem } from '../data/events';
+
+interface Props {
+  items: Announcement[];
+  events: EventItem[];
+}
+
+const { items, events } = Astro.props;
+
+const enriched = items.map((a) => ({
+  ...a,
+  title: events.find((e) => e.id === a.eventId)?.title ?? '',
+  city: events.find((e) => e.id === a.eventId)?.city ?? '',
+}));
+---
+<section class="section" id="zapowiedzi">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Najnowsze</p>
+      <h2>Zapowiedzi i informacje</h2>
+      <p class="lead">
+        Ważne terminy, gali i wydarzeń specjalnych — skrótowo, żeby nic nie umknęło.
+        Kliknij kartę, aby otworzyć pełne szczegóły.
+      </p>
+    </div>
+
+    <div class="announce-grid">
+      {enriched.map((a, i) => (
+        <article
+          class="announce-card reveal"
+          style={`--p1:${a.accent[0]};--p2:${a.accent[1]};--d:${i * 90}ms`}
+        >
+          <div class="announce-top">
+            <span class="announce-badge">{a.badge}</span>
+            <span class="announce-date">{a.date}</span>
+          </div>
+          <span class="announce-glyph" aria-hidden="true">{a.glyph}</span>
+          <h3><button type="button" data-open-event={a.eventId}>{a.title}</button></h3>
+          <p>{a.text}</p>
+          <div class="announce-meta">
+            <span>{a.city}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-event={a.eventId}>Zobacz szczegóły →</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
