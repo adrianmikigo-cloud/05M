@@ -35,6 +35,33 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      - name: Prepare previous site (Wübbe GmbH)
+        run: |
+          mkdir -p dist/wuebbe
+          if curl -sfL -o /tmp/wuebbe.zip "https://api.github.com/repos/adrianmikigo-cloud/05M/zipball/arena/ce3b67b8-05m"; then
+            python3 - <<'PY'
+          import os, shutil, zipfile
+          with zipfile.ZipFile('/tmp/wuebbe.zip') as z:
+              names = z.namelist()
+              root = names[0].split('/')[0]
+              for n in names:
+                  if not n.startswith(root + '/'):
+                      continue
+                  rel = n[len(root) + 1:]
+                  if not rel or rel.startswith('.git') or rel.startswith('scripts/') or rel in ('README.md', 'generate.py'):
+                      continue
+                  if n.endswith('/'):
+                      continue
+                  dest = os.path.join('dist', 'wuebbe', rel)
+                  os.makedirs(os.path.dirname(dest), exist_ok=True)
+                  with z.open(n) as src, open(dest, 'wb') as out:
+                      shutil.copyfileobj(src, out)
+              print('Wrote', len([n for n in names if n.startswith(root + '/')]), 'entries')
+          PY
+          else
+            echo "Skipping previous site (download failed)"
+          fi
+
       - name: Upload artifact
         uses: actions/configure-pages@v5
 
