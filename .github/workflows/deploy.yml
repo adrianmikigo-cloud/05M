@@ -30,15 +30,36 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: studio/package-lock.json
+          cache-dependency-path: |
+            studio/package-lock.json
+            kwiaciarnia/package-lock.json
 
-      - name: Install dependencies
+      # 1) strona graficzna (root: /05M/)
+      - name: Install dependencies (studio)
         working-directory: studio
         run: npm ci
 
-      - name: Build
+      - name: Build (studio)
         working-directory: studio
         run: npm run build
+
+      # 2) strona kwiaciarni (podstrona: /05M/kwiaciarnia/)
+      - name: Install dependencies (kwiaciarnia)
+        working-directory: kwiaciarnia
+        run: npm ci
+
+      - name: Build (kwiaciarnia)
+        working-directory: kwiaciarnia
+        run: npm run build
+
+      # 3) scalenie obu buildów w jeden serwis (hashowane nazwy _astro nie kolidują)
+      - name: Merge builds into one site
+        run: |
+          mkdir site
+          cp -r studio/dist/. site/
+          cp -r kwiaciarnia/dist/. site/
+          echo "=== merged site ==="
+          find site -maxdepth 2 | sort | head -40
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -46,7 +67,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: studio/dist
+          path: site
 
   deploy:
     needs: build

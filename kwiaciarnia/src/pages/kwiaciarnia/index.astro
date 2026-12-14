@@ -1,0 +1,484 @@
+---
+// Strona wizytówkowa: „Książęca" Kwiaciarnia Gabriela Wrona, Człuchów
+// Nowa szata: Nocny Ogród — dark botanical + animacje
+import '../../styles/florist.css';
+
+const SHOP = {
+  name: '„Książęca” Kwiaciarnia',
+  owner: 'Gabriela Wrona',
+  street: 'ul. Długosza 41',
+  postcode: '77-300',
+  city: 'Człuchów',
+  region: 'woj. pomorskie',
+  phone: '+48 502 461 847',
+  phoneHref: '+48502461847',
+  email: 'gabrysia.wrona@interia.pl',
+  nip: '8431389656',
+  regon: '771632898',
+  lat: '53.66521',
+  lng: '17.35711',
+};
+
+const P = '/05M/photos/kwiaciarnia';
+
+const gallery = [
+  { src: `${P}/nq-piwonie.jpg`, cap: 'Piwonie w pełnym rozkwicie', cls: 'shot--wide', alt: 'Zbliżenie na różowe piwonie' },
+  { src: `${P}/nq-tulipany-studio.jpg`, cap: 'Tulipany — studiowa kompozycja', cls: 'shot--tall', alt: 'Różowe i fioletowe tulipany na tle piaskowego różu' },
+  { src: `${P}/bukiet-w-papierze.jpg`, cap: 'Bukiet owijany na miejscu', cls: '', alt: 'Ręce owijające bukiet kwiatów w papierze' },
+  { src: `${P}/nq-tulipany-kolor.jpg`, cap: 'Wiosenna mieszanka tulipanów', cls: '', alt: 'Kolorowe tulipany — żółte, fioletowe, koralowe' },
+  { src: `${P}/wazon-w-misce.jpg`, cap: 'Kwiaty w wiadrach — zaplecze', cls: '', alt: 'Kwiaty w wiadrach w zapleczu kwiaciarni' },
+  { src: `${P}/artystyczny-uklad.jpg`, cap: 'Kompozycja kwiatowa', cls: 'shot--tall', alt: 'Artystyczna kompozycja kwiatowa' },
+  { src: `${P}/nq-tulipany-pasek.jpg`, cap: 'Tulipany na różowym tle', cls: '', alt: 'Różowe i fioletowe tulipany' },
+  { src: `${P}/reki-ukladajace.jpg`, cap: 'Dłonie florystki przy pracy', cls: '', alt: 'Ręce układające kwiaty' },
+  { src: `${P}/nq-tulipany-pion.jpg`, cap: 'Bukiet tulipanów', cls: '', alt: 'Bukiet różowych tulipanów' },
+  { src: `${P}/usmiechnieta-floristka.jpg`, cap: 'Florystka w kwiaciarni', cls: '', alt: 'Uśmiechnięta florystka w kwiaciarni' },
+];
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>„Książęca” Kwiaciarnia — kwiaty w Człuchowie, ul. Długosza 41</title>
+    <meta
+      name="description"
+      content="Kwiaciarnia „Książęca” Gabrieli Wrony w Człuchowie. Bukiety, kompozycje i kwiaty cięte — zamówienie telefoniczne lub e-mailowe."
+    />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/05M/kwiaciarnia/" />
+    <meta property="og:title" content="„Książęca” Kwiaciarnia — Człuchów" />
+    <meta
+      property="og:description"
+      content="Kwiaciarnia w Człuchowie przy ul. Długosza 41. Bukiety, kompozycje, kwiaty na każdą okazję."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/05M/kwiaciarnia/" />
+    <meta name="theme-color" content="#0f1512" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        var pre = document.getElementById('pre');
+        if (pre && !pre.classList.contains('is-done')) {
+          pre.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+          document.body.classList.add('is-ready');
+        }
+      }, 4000);
+    </script>
+    <noscript>
+      <style>
+        .pre { display: none !important; }
+        body.is-loading { overflow: auto !important; }
+        .js [data-k2], .js .line > span { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+
+  <body class="is-loading">
+    <a class="skip" href="#main">Przejdź do treści</a>
+
+    <!-- preloader -->
+    <div class="pre" id="pre" aria-hidden="true">
+      <div class="pre__top">
+        <span>Książęca<i>✿</i></span>
+        <span>Kwiaciarnia · Człuchów</span>
+      </div>
+      <div class="pre__bar"><span id="pre-bar"></span></div>
+      <div class="pre__pct"><span id="pre-count">0</span><sup>%</sup></div>
+    </div>
+
+    <!-- cursor -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <div class="cursor__dot" id="cursor-dot"></div>
+      <div class="cursor__ring" id="cursor-ring">
+        <span class="cursor__label">powiększ</span>
+      </div>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <!-- nav -->
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="#top">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="9" r="4" fill="#1a1013" opacity=".9" />
+            <circle cx="7.5" cy="12.5" r="3" fill="#1a1013" opacity=".7" />
+            <circle cx="16.5" cy="12.5" r="3" fill="#1a1013" opacity=".7" />
+            <path d="M12 14v7" stroke="#1a1013" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        Książęca
+      </a>
+      <nav class="nav__links" aria-label="Sekcje">
+        <a href="#o-kwiaciarni">O kwiaciarni</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#kadry">Kadry</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav__cta" href={'tel:' + SHOP.phoneHref}><span>Zadzwoń</span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <i></i><i></i>
+      </button>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Mobilne">
+      <a href="#o-kwiaciarni">O kwiaciarni</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#kadry">Kadry</a>
+      <a href="#kontakt">Kontakt</a>
+      <div class="menu__foot">
+        <span>{SHOP.street}, {SHOP.city}</span>
+        <span>{SHOP.phone}</span>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="petals" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow" data-k2 style="--d:.75s">
+              <span class="pulse"></span> Kwiaciarnia · Człuchów · od 2004
+            </p>
+            <h1>
+              <span class="line" style="--d:.15s"><span>Książęca</span></span>
+              <span class="line" style="--d:.3s"><span><em class="outline">kwiaty</em></span></span>
+              <span class="line" style="--d:.45s"><span>na chwilę</span></span>
+            </h1>
+            <p class="lead" data-k2 style="--d:.9s">
+              Kwiaty w centrum Człuchowa — od prostego upominku po dekorację
+              na dzień, który ma się pamiętać. Komponowane ręcznie, na miejscu.
+            </p>
+            <div class="actions" data-k2 style="--d:1s">
+              <a class="btn btn--rose" href={'tel:' + SHOP.phoneHref} data-magnetic>
+                <span>Zadzwoń: {SHOP.phone}</span>
+              </a>
+              <a class="btn btn--ghost" href={'mailto:' + SHOP.email} data-magnetic>
+                <span>Napisz e-mail</span>
+              </a>
+            </div>
+            <p class="hero__meta" data-k2 style="--d:1.1s">
+              <strong>{SHOP.street} {SHOP.postcode}, {SHOP.city}</strong> · {SHOP.region}
+            </p>
+          </div>
+
+          <figure class="hero__media" data-k2="clip" style="--d:.5s">
+            <span class="hero__badge" aria-hidden="true">świeżo<br />co&nbsp;dziś</span>
+            <div class="frame">
+              <img
+                src={`${P}/bukiet-w-papierze.jpg`}
+                alt="Bukiet kwiatów owijany w papierze"
+                width="1500"
+                height="1000"
+                data-parallax="0.06"
+              />
+            </div>
+            <div class="hero__float" data-mouse="0.03" aria-hidden="true">
+              <img src={`${P}/nq-piwonie.jpg`} alt="" width="600" height="400" />
+            </div>
+          </figure>
+        </div>
+
+        <a class="scroll-cue" href="#o-kwiaciarni">Przewiń <i>↓</i></a>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" style="--dur:32s">
+          {[0, 1].map(() => (
+            <div class="marquee__group">
+              {['Bukiety', 'Kompozycje', 'Kwiaty cięte', 'Wieńce', 'Dekoracje', 'Okazje'].map((t) => (
+                <>
+                  <span>{t}</span>
+                  <i>✿</i>
+                </>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="sec about" id="o-kwiaciarni">
+        <div class="wrap">
+          <p class="sec-label" data-k2>(01) — O kwiaciarni</p>
+          <h2 class="h2">
+            <span class="line" style="--d:.05s"><span>Kwiaty dobrane</span></span>
+            <span class="line" style="--d:.16s"><span>do <em>chwili</em></span></span>
+          </h2>
+
+          <div class="about__grid">
+            <div class="about__text">
+              <p data-k2>
+                „Książęca” to kwiaciarnia prowadzona w Człuchowie przez Gabrielę Wroną.
+                Działalność jest rejestrowana w CEIDG od 1 października 2004 roku —
+                <strong>od ponad dwudziestu lat</strong> kwiaciarnia działa w tym samym
+                miejscu w centrum miasta.
+              </p>
+              <p data-k2 style="--d:.1s">
+                Najlepiej sprawdza się rozmowa: powiedz, na jaką okazję potrzebujesz kwiatów,
+                a razem dobierzemy formę i paletę kolorów. Sezon ma znaczenie — część
+                kompozycji jest dostępna tylko w określonym czasie roku.
+              </p>
+            </div>
+
+            <aside class="quote" data-k2 style="--d:.15s" data-parallax="0.04">
+              <p class="quote__label">Zanim zadzwonisz</p>
+              <p>
+                Jeśli wiesz, na jaką okazję kupujesz kwiaty i do kiedy mają być gotowe,
+                zmniejszy to czas przygotowania bukietu — zwłaszcza w sezonie.
+              </p>
+              <p class="quote__foot">
+                Zapytanie możesz też wysłać mailowo —
+                <a href={'mailto:' + SHOP.email}>{SHOP.email}</a>
+              </p>
+            </aside>
+          </div>
+
+          <div class="stats">
+            <div class="stat" data-k2>
+              <span class="stat__num"><span data-count="2004">0</span></span>
+              <span class="stat__label">rok założenia</span>
+            </div>
+            <div class="stat" data-k2 style="--d:.08s">
+              <span class="stat__num"><span data-count="20">0</span><i>+</i></span>
+              <span class="stat__label">lat w tym samym miejscu</span>
+            </div>
+            <div class="stat" data-k2 style="--d:.16s">
+              <span class="stat__num"><span data-count="3">0</span></span>
+              <span class="stat__label">kroki do zamówienia</span>
+            </div>
+            <div class="stat" data-k2 style="--d:.24s">
+              <span class="stat__num"><span data-count="100">0</span><i>%</i></span>
+              <span class="stat__label">kompozycje ręczne</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFER -->
+      <section class="sec" id="oferta">
+        <div class="wrap">
+          <p class="sec-label" data-k2>(02) — Oferta</p>
+          <h2 class="h2">
+            <span class="line" style="--d:.05s"><span>Na co zwykle</span></span>
+            <span class="line" style="--d:.16s"><span><em>pytają</em></span></span>
+          </h2>
+
+          <div class="cards">
+            <article class="card" data-k2>
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 43V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M24 28c-4 0-7-3-7-7 4 0 7 3 7 7Z" fill="currentColor" opacity=".75" />
+                  <path d="M24 24c4 0 7-3 7-7-4 0-7 3-7 7Z" fill="currentColor" opacity=".55" />
+                  <circle cx="24" cy="15" r="7" fill="currentColor" opacity=".85" />
+                  <circle cx="17" cy="20" r="4.5" fill="currentColor" opacity=".6" />
+                  <circle cx="31" cy="20" r="4.5" fill="currentColor" opacity=".6" />
+                </svg>
+              </span>
+              <h3>Bukiety</h3>
+              <p>Kompozycja z kwiatów dostępnych w danym dniu — forma i paleta dopasowane do okazji.</p>
+            </article>
+
+            <article class="card" data-k2 style="--d:.1s">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M13 16h22l-2 18a4 4 0 0 1-4 3H19a4 4 0 0 1-4-3L13 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M19 26c2-5 6-8 11-8s9 3 11 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="24" cy="15" r="5" fill="currentColor" opacity=".7" />
+                </svg>
+              </span>
+              <h3>Kompozycje</h3>
+              <p>Dłuższe formy do wnętrza — stolik, parapet, przyjęcie. Rozmiar ustalamy indywidualnie.</p>
+            </article>
+
+            <article class="card" data-k2 style="--d:.2s">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 16v22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M24 16c-6 0-11 4-11 10 6 0 11-4 11-10Z" fill="currentColor" opacity=".55" />
+                  <path d="M24 16c6 0 11 4 11 10-6 0-11-4-11-10Z" fill="currentColor" opacity=".35" />
+                  <path d="M14 24h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M17 24c0-5 4-8 7-8s7 3 7 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Okazje specjalne</h3>
+              <p>Urodziny, imieniny, rocznice i inne momenty — warto zapytać z wyprzedzeniem.</p>
+            </article>
+          </div>
+
+          <p class="note" data-k2>
+            Kierunki powyżej mają charakter poglądowy. Konkretna lista, dostępność
+            kwiatów i termin realizacji uzgadniamy telefonicznie — to zależy od dnia i sezonu.
+          </p>
+        </div>
+      </section>
+
+      <!-- STEPS -->
+      <section class="sec" id="zamowienie" style="padding-top:0">
+        <div class="wrap">
+          <p class="sec-label" data-k2>(03) — Jak zamówić</p>
+          <h2 class="h2">
+            <span class="line" style="--d:.05s"><span>Trzy <em>kroki</em></span></span>
+          </h2>
+
+          <ol class="steps">
+            <li data-k2>
+              <span class="step__n">01</span>
+              <h3>Opisz okazję</h3>
+              <p>Dzwonisz lub piszesz: kto i na jaką okazję, w jakim terminie. Wystarczy krótka wiadomość.</p>
+            </li>
+            <li data-k2 style="--d:.12s">
+              <span class="step__n">02</span>
+              <h3>Dobieramy kwiaty</h3>
+              <p>Proponujemy kompozycję z kwiatów dostępnych w danym dniu — wysyłamy zdjęcie lub opis do akceptacji.</p>
+            </li>
+            <li data-k2 style="--d:.24s">
+              <span class="step__n">03</span>
+              <h3>Odbiór w kwiaciarni</h3>
+              <p>Odbierasz bukiet u nas, przy ul. Długosza 41 — wygodnie, bez pośpiechu.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="sec" id="kadry" style="background:var(--bg-2); border-block:1px solid var(--line)">
+        <div class="wrap">
+          <p class="sec-label" data-k2>(04) — Kadry</p>
+          <h2 class="h2">
+            <span class="line" style="--d:.05s"><span>Jak mogą wyglądać</span></span>
+            <span class="line" style="--d:.16s"><span><em>kwiaty</em></span></span>
+          </h2>
+
+          <div class="gallery" id="gallery">
+            {gallery.map((g, i) => (
+              <button
+                class:list={['shot', g.cls]}
+                type="button"
+                data-k2
+                data-full={g.src}
+                data-cap={g.cap}
+                data-idx={i}
+                data-cursor="view"
+                style={`--d:${(i % 3) * 0.08}s`}
+                aria-label={`Powiększ: ${g.cap}`}
+              >
+                <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                <span class="zoom" aria-hidden="true">⌕</span>
+                <span class="cap">{g.cap}</span>
+              </button>
+            ))}
+          </div>
+
+          <p class="credit" data-k2>
+            Zdjęcia poglądowe — wolne licencje (Unsplash / Pexels) oraz materiały kwiaciarni.
+            Nie dokumentują konkretnej realizacji.
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="sec contact" id="kontakt">
+        <div class="wrap">
+          <p class="sec-label" data-k2>(05) — Kontakt</p>
+          <h2 class="h2">
+            <span class="line" style="--d:.05s"><span>Zadzwoń</span></span>
+            <span class="line" style="--d:.16s"><span>albo <em>napisz</em></span></span>
+          </h2>
+
+          <div class="contact__grid">
+            <ul class="clist" data-k2>
+              <li>
+                <span>Adres</span>
+                <strong>{SHOP.street} {SHOP.postcode}, {SHOP.city}, {SHOP.region}</strong>
+              </li>
+              <li>
+                <span>Telefon</span>
+                <a href={'tel:' + SHOP.phoneHref}>{SHOP.phone}</a>
+              </li>
+              <li>
+                <span>E-mail</span>
+                <a href={'mailto:' + SHOP.email}>{SHOP.email}</a>
+              </li>
+              <li>
+                <span>Godziny</span>
+                <strong>Potwierdź telefonicznie — nie ma stałych godzin otwarcia</strong>
+              </li>
+              <li>
+                <span>Dane firmowe</span>
+                <strong>NIP {SHOP.nip} · REGON {SHOP.regon}</strong>
+              </li>
+            </ul>
+
+            <aside class="mapcard" data-k2 style="--d:.12s">
+              <p class="mapcard__label">Na mapie</p>
+              <a
+                class="mapcard__btn"
+                href={`https://www.google.com/maps/search/?api=1&query=${SHOP.lat},${SHOP.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+              >
+                <span>Otwórz w Google Maps →</span>
+              </a>
+              <p class="mapcard__coords">{SHOP.lat}, {SHOP.lng}</p>
+              <div class="mapcard__pin" aria-hidden="true"><b></b></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <p class="footer__name">{SHOP.name}</p>
+            <p>{SHOP.owner} · {SHOP.street}, {SHOP.city}</p>
+          </div>
+          <div>
+            <p><a href={'tel:' + SHOP.phoneHref}>{SHOP.phone}</a></p>
+            <p><a href={'mailto:' + SHOP.email}>{SHOP.email}</a></p>
+          </div>
+          <div class="footer__clock" id="clock" aria-label="Lokalny czas">--:--:-- CET</div>
+        </div>
+        <div class="footer__fine">
+          <span>© {new Date().getFullYear()} {SHOP.name}</span>
+          <span>NIP {SHOP.nip} · REGON {SHOP.regon}</span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" id="to-top" type="button" aria-label="Do góry"><span>↑</span></button>
+
+    <!-- LIGHTBOX -->
+    <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
+      <button class="lb__btn lb__close" id="lb-close" aria-label="Zamknij">✕</button>
+      <button class="lb__btn lb__prev" id="lb-prev" aria-label="Poprzednie">←</button>
+      <figure class="lb__fig">
+        <img id="lb-img" src="" alt="" />
+        <figcaption class="lb__cap" id="lb-cap"></figcaption>
+      </figure>
+      <button class="lb__btn lb__next" id="lb-next" aria-label="Następne">→</button>
+    </div>
+
+    <script>
+      import '../../scripts/florist';
+    </script>
+  </body>
+</html>
