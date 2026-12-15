@@ -42,6 +42,7 @@ jobs:
             restauracja07/package-lock.json
             restauracja08/package-lock.json
             motel01/package-lock.json
+            motel02/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -98,6 +99,10 @@ jobs:
         run: npm ci --prefix motel01
       - name: Build motel 01
         run: npm run build --prefix motel01
+      - name: Install motel 02 dependencies
+        run: npm ci --prefix motel02
+      - name: Build motel 02
+        run: npm run build --prefix motel02
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -119,6 +124,8 @@ jobs:
           cp -r restauracja08/dist/. _site/
           mkdir -p _site/motel01
           cp -r motel01/dist/. _site/motel01/
+          mkdir -p _site/motel02
+          cp -r motel02/dist/. _site/motel02/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
