@@ -1,0 +1,50 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+const base = `${import.meta.env.BASE_URL}restauracja04/images/`;
+const images = {
+  room: { src: `${base}interior.jpg`, alt: 'Ciepłe wnętrze włoskiej restauracji z nakrytymi drewnianymi stołami', credit: 'https://www.pexels.com/photo/elegant-modern-restaurant-interior-with-cozy-ambiance-33948377/' },
+  pasta: { src: `${base}pasta.jpg`, alt: 'Makaron z tartufami na jasnym talerzu', credit: 'https://www.pexels.com/photo/plate-of-pasta-2773940/' },
+  chef: { src: `${base}chef.jpg`, alt: 'Kucharz dopracowuje danie w profesjonalnej kuchni', credit: 'https://www.pexels.com/photo/chef-preparing-dish-in-a-professional-kitchen-36430082/' },
+  dessert: { src: `${base}dessert.jpg`, alt: 'Deser z owocami na eleganckim talerzu', credit: 'https://www.pexels.com/photo/gourmet-dessert-on-elegant-dining-table-29380158/' },
+  wine: { src: `${base}wine.jpg`, alt: 'Czerwone wino nalewane do kieliszka przy kolacji', credit: 'https://www.pexels.com/photo/elegant-fine-dining-experience-with-wine-pour-40090789/' },
+};
+const dishes = [
+  { id: 'tagliatelle', type: 'PRIMI · PASTA', name: 'Tagliatelle del bosco', desc: 'Świeży makaron, masło ziołowe, pecorino i odrobina leśnego aromatu. Prosto z patelni, bez czekania.', price: '46 zł', photo: images.pasta, note: 'RĘCZNIE ROBIONE CODZIENNIE' },
+  { id: 'torta', type: 'DOLCI · DESER', name: 'Dolce della sera', desc: 'Deser dnia, krem mascarpone i coś owocowego. Zostaw na niego trochę miejsca — warto.', price: '28 zł', photo: images.dessert, note: 'SŁODKI FINAŁ' },
+  { id: 'calice', type: 'VINO · NA WIECZÓR', name: 'Un rosso, un racconto', desc: 'Kieliszek wina z małej winnicy. Zapytaj, co dziś otworzyliśmy — opowiemy, skąd przyjechało.', price: '29 zł', photo: images.wine, note: 'DOBIERZEMY NA MIEJSCU' },
+];
+---
+<SiteLayout>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="Casa Luce — początek strony"><span class="brand__seal">L<span>✳</span></span><span>CASA LUCE<small>CUCINA · VINO · AMICI</small></span></a>
+    <nav class="desktop-nav" aria-label="Nawigacja główna"><a href="#storia">La casa</a><a href="#menu">Menu</a><a href="#galleria">I piatti</a><a href="#prenota">Rezerwacja</a></nav>
+    <a class="nav-reserve" href="#prenota">Zarezerwuj stolik <span>↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobilne" inert><a href="#storia">La casa <small>01</small></a><a href="#menu">Menu <small>02</small></a><a href="#galleria">I piatti <small>03</small></a><a href="#prenota">Rezerwacja <small>04</small></a><a class="mobile-menu__cta" href="mailto:ciao@casaluce.example?subject=Rezerwacja%20stolika">Napisz do nas ↗</a></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src={images.room.src} alt={images.room.alt} fetchpriority="high"/>
+      <div class="hero__shade"></div><div class="hero__grid-lines" aria-hidden="true"></div>
+      <div class="hero__topline"><span>GDAŃSK · LA NOSTRA CASA</span><i></i><span>DAL 2024 · 04</span></div>
+      <div class="hero__content"><p class="eyebrow"><span></span>UNA PICCOLA OSTERIA</p><h1 id="hero-title"><span class="hero__line"><span>Un po’ di</span></span><span class="hero__line"><span><em>luce.</em></span></span><span class="hero__line"><span>Un po’ di</span></span><span class="hero__line"><span>vita.</span></span><span class="hero__line"><span>Sempre.</span></span></h1><p>Wieczory, które zaczynają się od „tylko na chwilę”, a kończą przy ostatnim kawałku deseru.</p><a class="button button--gold" href="#prenota">Usiądź z nami <span>↗</span></a></div>
+      <div class="hero__side-note"><span>PIANO, PIANO</span><b>✳</b><span>TUTTO BENE</span></div><div class="hero__orbit" aria-hidden="true"><span>UN APERITIVO</span><b>✳</b><span>UN ALTRO</span></div>
+      <a class="hero__credit" href={images.room.credit} target="_blank" rel="noreferrer">Zdjęcie wnętrza · Pexels ↗</a>
+      <a class="hero__scroll" href="#storia"><span>SCENDI PIANO</span><i>↓</i></a>
+      <span class="hero__counter">04 <i>—</i> 04</span>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Un tavolo per tutti</span><i>✳</i><span>Fatto con amore</span><i>✳</i><span>Buona cucina, buona compagnia</span><i>✳</i><span>Un tavolo per tutti</span><i>✳</i><span>Fatto con amore</span><i>✳</i><span>Buona cucina, buona compagnia</span><i>✳</i></div></div>
+
+    <section class="story section-pad" id="storia" aria-labelledby="story-title"><div class="story__vertical"><span>02</span><i></i><span>LA CASA</span></div><div class="story__copy reveal"><p class="eyebrow"><span></span>LA NOSTRA IDEA DI CASA</p><h2 id="story-title">Kuchnia prosta.<br /><em>Wieczór</em><br />nieco dłuższy.</h2><p>W kuchni dużo się dzieje. Przy stole — trochę mniej. Gotujemy z sezonu, nalewamy coś dobrego i pozwalamy rozmowom zostać jeszcze jeden kieliszek.</p><a class="text-link" href="#menu">Poznaj nasze menu <span>↘</span></a></div><div class="story__photo reveal"><img src={images.chef.src} alt={images.chef.alt} loading="lazy"/><span class="story__stamp">OGGI IN CUCINA <b>✳</b></span><a href={images.chef.credit} target="_blank" rel="noreferrer">Zdjęcie kuchni · Pexels ↗</a></div><span class="story__scribble" aria-hidden="true">piano, piano</span></section>
+
+    <section class="menu-intro" id="menu" aria-labelledby="menu-title"><div class="menu-intro__head reveal"><p class="eyebrow"><span></span>IL MENU DI OGGI</p><h2 id="menu-title">Menu na teraz.<br /><em>Wspomnienie na dłużej.</em></h2><p>To tylko kilka przykładowych smaków. Pełna karta podąża za sezonem i porannymi zakupami.</p></div><div class="menu-intro__list reveal"><div><span>01 · ANTIPASTI</span><p>Na początek, do podziału.</p></div><div><span>02 · PRIMI</span><p>Makaron robiony na miejscu.</p></div><div><span>03 · DOLCI</span><p>Bo deser zawsze ma miejsce.</p></div><a href="#galleria">Zobacz wybrane pozycje <b>↓</b></a></div></section>
+
+    <section class="dish-gallery" id="galleria" aria-labelledby="gallery-title"><div class="dish-gallery__head reveal"><div><p class="eyebrow"><span></span>ASSAGGIA CON GLI OCCHI</p><h2 id="gallery-title">Najpierw<br /><em>spojrzenie.</em></h2></div><p>Najedź, dotknij lub ustaw fokus na zdjęciu. Wyskakujące okno pokaże składniki, krótki opis i przykładową cenę.</p></div><div class="dish-grid">{dishes.map((dish,index)=><article class="dish-card reveal"><button class="dish-card__trigger" type="button" data-dish-popover aria-expanded="false" aria-controls={`dish-popover-${dish.id}`} aria-label={`Pokaż szczegóły: ${dish.name}`}><img src={dish.photo.src} alt={dish.photo.alt} loading="lazy"/><span class="dish-card__index">0{index+1}</span><span class="dish-card__hint">POKAŻ DANIE <i>↗</i></span><span class="dish-popover" id={`dish-popover-${dish.id}`} data-popover aria-hidden="true"><span class="dish-popover__top"><span>{dish.type}</span><i>✳</i></span><strong>{dish.name}</strong><span class="dish-popover__description">{dish.desc}</span><span class="dish-popover__bottom"><small>{dish.note}</small><b>{dish.price}</b></span></span></button><a class="dish-card__credit" href={dish.photo.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></article>)}</div><div class="dish-gallery__foot"><span>04 ASSAGGI · PREZZI I MENU SĄ PRZYKŁADOWE</span><i></i><a href="#prenota">Chcesz spróbować? <b>↗</b></a></div></section>
+
+    <section class="moment"><div class="moment__image reveal"><img src={images.wine.src} alt={images.wine.alt} loading="lazy"/><a href={images.wine.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></div><div class="moment__copy reveal"><span class="moment__quote">“</span><p class="eyebrow"><span></span>IL TEMPO GIUSTO</p><blockquote>Nie spiesz się.<br /><em>Chwila jeszcze trwa.</em></blockquote><span class="moment__caption">DOBRE RZECZY LUBIĄ ZOSTAĆ PRZY STOLE.</span></div></section>
+
+    <section class="reservation" id="prenota" aria-labelledby="reservation-title"><div class="reservation__flower" aria-hidden="true">✳</div><div class="reservation__copy reveal"><p class="eyebrow"><span></span>CI VEDIAMO A TAVOLA</p><h2 id="reservation-title">Zrób miejsce<br />na coś<br /><em>dobrego.</em></h2><p>Na szybki lunch, długą kolację albo „wpadnijmy gdzieś, gdzie jest dobrze”.</p><a class="button button--cream" href="mailto:ciao@casaluce.example?subject=Rezerwacja%20stolika">Poproś o stolik <span>↗</span></a><a class="reservation__phone" href="tel:+48585550123">albo zadzwoń: +48 585 550 123</a></div><div class="reservation__details reveal"><div><small>CI TROVI</small><p>ul. Wajdeloty 18<br/>80-437 Gdańsk</p><a href="https://maps.google.com/?q=Wajdeloty+18+Gdansk" target="_blank" rel="noreferrer">Otwórz mapę ↗</a></div><div><small>ORARI</small><p>Wt–Czw · 15:00–22:00<br/>Pt–Sob · 13:00–23:00<br/>Niedziela · 13:00–20:00</p></div><div><small>NOTA</small><p>To koncepcja demonstracyjna — nazwa, adres, godziny i menu są fikcyjne.</p></div></div></section>
+  </main>
+  <footer class="footer"><a class="brand brand--footer" href="#top"><span class="brand__seal">L<span>✳</span></span><span>CASA LUCE<small>CUCINA · VINO · AMICI</small></span></a><p>La vita è bella.<br/><em>Przy stole jeszcze bardziej.</em></p><span>GDAŃSK · PIANO, PIANO</span><small>Zdjęcia stockowe: Pexels. Linki do źródeł znajdziesz przy fotografiach.</small></footer>
+</SiteLayout>
