@@ -1,0 +1,119 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+import { shop, mapsUrl } from '../../config/shop';
+
+const services = [
+  { number: '01', title: 'Bukiety', text: 'Na dzień dobry, na wielkie „tak” i na wszystkie małe okazje pomiędzy.', art: 'art-bouquet', tag: 'od serca, na każdy dzień' },
+  { number: '02', title: 'Kompozycje', text: 'Kwiaty, które pięknie opowiadają o Twoim domu i ważnych chwilach.', art: 'art-vase', tag: 'dobrane do wnętrza' },
+  { number: '03', title: 'Dekoracje', text: 'Ślubne, rodzinne i firmowe — dopracowane w każdym szczególe.', art: 'art-event', tag: 'chwile warte oprawy' },
+];
+const gallery = [
+  { title: 'Lekkość w różu', kind: 'gallery-art--one', label: 'Bukiet różowych kwiatów w ceramicznym wazonie' },
+  { title: 'Małe rzeczy', kind: 'gallery-art--two', label: 'Pastelowa kompozycja z tulipanów' },
+  { title: 'Zielone myśli', kind: 'gallery-art--three', label: 'Liście i kwiaty w naturalnym świetle' },
+  { title: 'Dzień pełen słońca', kind: 'gallery-art--four', label: 'Żółte i kremowe kwiaty' },
+  { title: 'Zebrane razem', kind: 'gallery-art--five', label: 'Kolorowy bukiet sezonowy' },
+  { title: 'Na dobranoc', kind: 'gallery-art--six', label: 'Romantyczna kompozycja kwiatowa' },
+];
+---
+<SiteLayout>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label={`${shop.name} — strona główna`}><span class="brand__mark">R<span>✿</span></span><span class="brand__text">{shop.name}<small>kwiaty z sercem · {shop.city.split(' ').at(-1)}</small></span></a>
+    <nav class="desktop-nav" aria-label="Nawigacja główna">
+      <a href="#about">Nasza historia</a><a href="#offer">Oferta</a><a href="#gallery">Galeria</a><a href="#contact">Kontakt</a>
+    </nav>
+    <a class="header-call magnetic" href={`tel:${shop.phoneHref}`}><span>Zadzwoń do nas</span><b aria-hidden="true">↗</b></a>
+    <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="full-menu"><span></span><span></span></button>
+  </header>
+  <nav id="full-menu" class="full-menu" aria-label="Menu mobilne" inert>
+    <div class="full-menu__inner"><p class="eyebrow">Dobrze, że jesteś</p><a href="#about"><span>01</span>Nasza historia</a><a href="#offer"><span>02</span>Oferta</a><a href="#gallery"><span>03</span>Galeria</a><a href="#contact"><span>04</span>Kontakt</a><a class="menu-phone" href={`tel:${shop.phoneHref}`}>{shop.phone} ↗</a></div>
+    <span class="menu-flower" aria-hidden="true">✿</span>
+  </nav>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <p class="eyebrow reveal-line"><span>WARSZAWA · KWIATY TWORZONE Z CZUŁOŚCIĄ</span></p>
+        <h1 class="hero-title"><span class="line-mask"><span id="hero-title">Kwiaty mówią</span></span><span class="line-mask"><em>więcej.</em> <span>My słuchamy.</span></span></h1>
+        <p class="hero__intro">Wybieramy najpiękniejsze kwiaty sezonu i układamy z nich historie, które możesz podarować.</p>
+        <div class="hero__actions"><a class="button button--primary magnetic" href={`tel:${shop.phoneHref}`}><span>Zamów telefonicznie</span><span class="button__icon">↗</span></a><a class="text-link" href="#offer">Poznaj naszą ofertę <span>↓</span></a></div>
+        <div class="hero__meta"><span class="availability-dot"></span><span data-hero-status>Sprawdzamy godziny</span><span class="meta-divider"></span><span>{shop.hours}</span></div>
+      </div>
+      <div class="hero__visual" data-parallax>
+        <div class="hero__sun"></div><div class="hero__arc"></div>
+        <div class="hero__visual-note"><span>01 / 03</span><span>Piękno, które zostaje</span></div>
+        <svg class="hero-botanical" viewBox="0 0 600 720" role="img" aria-label="Ilustracja bukietu w różanym odcieniu">
+          <defs><linearGradient id="vase" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d6a89b"/><stop offset=".5" stop-color="#f0d8c7"/><stop offset="1" stop-color="#b67970"/></linearGradient><linearGradient id="petal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7c8c4"/><stop offset="1" stop-color="#c87d86"/></linearGradient><linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#73936d"/><stop offset="1" stop-color="#284d39"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="16"/></filter></defs>
+          <ellipse cx="306" cy="657" rx="160" ry="23" fill="#49382d" opacity=".14" filter="url(#soft)"/>
+          <g fill="none" stroke="#365b42" stroke-width="7" stroke-linecap="round"><path d="M292 530Q240 314 185 145"/><path d="M301 523Q343 299 413 125"/><path d="M303 510Q305 290 292 95"/><path d="M303 532Q193 366 120 248"/><path d="M308 525Q420 352 482 236"/></g>
+          <g fill="url(#leaf)"><path d="M229 360Q133 271 149 213Q218 239 252 328Q244 349 229 360Z"/><path d="M352 350Q371 247 450 204Q469 278 371 369Z"/><path d="M264 280Q199 172 221 118Q286 169 283 268Z"/><path d="M344 263Q359 166 416 127Q426 202 362 281Z"/><path d="M216 436Q128 400 111 335Q188 348 239 419Z"/><path d="M370 435Q434 363 497 353Q471 430 385 458Z"/></g>
+          <g fill="url(#petal)" stroke="#e6a8a8" stroke-width="2"><circle cx="185" cy="136" r="48"/><circle cx="413" cy="116" r="45"/><circle cx="292" cy="91" r="54"/><circle cx="118" cy="243" r="39"/><circle cx="482" cy="229" r="40"/></g>
+          <g fill="#f8e2ca"><circle cx="185" cy="136" r="16"/><circle cx="413" cy="116" r="14"/><circle cx="292" cy="91" r="18"/><circle cx="118" cy="243" r="12"/><circle cx="482" cy="229" r="13"/></g>
+          <g fill="#e7a1aa"><path d="M161 139q24-43 49 0-25 39-49 0"/><path d="M393 117q20-36 40 0-20 34-40 0"/><path d="M267 93q25-47 50 0-25 45-50 0"/></g>
+          <path d="M228 472h158l-22 164q-57 47-115 0Z" fill="url(#vase)"/><ellipse cx="307" cy="472" rx="79" ry="17" fill="#e6c8b8"/><ellipse cx="307" cy="474" rx="66" ry="10" fill="#8b6960" opacity=".32"/><path d="M253 505q6 72 18 112" fill="none" stroke="#fff6ee" stroke-width="9" opacity=".42" stroke-linecap="round"/>
+          <g fill="#e5bd79"><circle cx="510" cy="421" r="3"/><circle cx="115" cy="410" r="4"/><circle cx="433" cy="515" r="3"/><circle cx="173" cy="493" r="3"/></g>
+        </svg>
+        <div class="hero__caption"><span>Sezonowe kwiaty</span><i>✳</i><span>z warszawskiej pracowni</span></div>
+      </div>
+      <div class="hero__bottom"><span>PRZEWIŃ, BY ODKRYĆ</span><span class="hero__scroll-line"></span><span>52°13′N 21°00′E</span></div>
+      <div class="petal-field" aria-hidden="true"></div>
+    </section>
+
+    <div class="marquee" aria-label="Bukiety, wieńce, kompozycje, kwiaty na każdą okazję"><div class="marquee__track"><span>Bukiety</span><i>✿</i><span>Wieńce</span><i>✿</i><span>Kompozycje</span><i>✿</i><span>Kwiaty na co dzień</span><i>✿</i><span aria-hidden="true">Bukiety</span><i aria-hidden="true">✿</i><span aria-hidden="true">Wieńce</span><i aria-hidden="true">✿</i><span aria-hidden="true">Kompozycje</span><i aria-hidden="true">✿</i><span aria-hidden="true">Kwiaty na co dzień</span><i aria-hidden="true">✿</i></div></div>
+
+    <section class="about section-pad" id="about">
+      <div class="section-kicker"><span>01</span><span class="kicker-line"></span><span>NASZA HISTORIA</span></div>
+      <div class="about__grid">
+        <div class="about__heading"><p class="eyebrow">OD {shop.founded} ROKU</p><h2 class="section-title reveal-heading"><span>Piękno ma</span><br /><em>swoje korzenie.</em></h2></div>
+        <div class="about__body"><p class="about__lead">Wierzymy, że dobry bukiet nie potrzebuje wielkiej okazji. Wystarczy myśl o kimś bliskim.</p><p>Nasza pracownia to małe miejsce pełne wielkich zachwytów. Każdego ranka wybieramy świeże kwiaty, pytamy o ich historię i układamy je tak, by mogły stać się częścią Twojej.</p><div class="owner-signature"><span class="signature-mark">A.</span><span><strong>{shop.owner}</strong><small>florystka i właścicielka</small></span></div></div>
+      </div>
+      <aside class="callout"><span class="callout__flower" aria-hidden="true">✿</span><div><p class="eyebrow">ZANIM ZADZWONISZ</p><blockquote>„Powiedz mi, co chcesz przekazać. Kwiaty dobierzemy razem.”</blockquote><p class="callout__caption">— Anna, {shop.name}</p></div><span class="callout__index">01 / 04</span></aside>
+      <div class="about__stats"><div class="stat"><strong data-count="12">0</strong><span>lat układania historii</span></div><div class="stat"><strong data-count="365">0</strong><span>powodów, by podarować kwiaty</span></div><div class="stat"><strong data-count="100">0<sup>%</sup></strong><span>serca w każdej kompozycji</span></div></div>
+    </section>
+
+    <section class="offer section-pad" id="offer">
+      <div class="section-kicker"><span>02</span><span class="kicker-line"></span><span>CO MOŻEMY STWORZYĆ</span><span class="section-kicker__right">Z KWIATÓW, KTÓRE KOCHAMY</span></div>
+      <div class="section-head"><h2 class="section-title reveal-heading"><span>Niech kwiaty</span><br /><em>powiedzą za Ciebie.</em></h2><p>Małe gesty, ważne okazje, codzienne zachwyty. Znajdziemy na nie odpowiedni kształt.</p></div>
+      <div class="service-grid">
+        {services.map((service) => <article class="service-card" data-reveal>
+          <div class={`service-card__art ${service.art}`} aria-hidden="true"><span class="art-orb"></span><span class="art-stem art-stem--one"></span><span class="art-stem art-stem--two"></span><span class="art-bloom art-bloom--one">✿</span><span class="art-bloom art-bloom--two">✿</span><span class="art-bloom art-bloom--three">✿</span><span class="art-vase"></span><span class="art-label">KWIATY<br />SEZONOWE</span></div>
+          <div class="service-card__details"><div><span class="service-card__number">{service.number} / OFERTA</span><h3>{service.title}</h3><p>{service.text}</p></div><a href={`tel:${shop.phoneHref}`} aria-label={`Zapytaj o: ${service.title}`} class="round-arrow magnetic">↗</a></div>
+          <span class="service-card__tag">{service.tag}</span>
+        </article>)}
+      </div>
+      <p class="availability-note"><span>✳</span> Dostępność i wybór kwiatów zależą od dnia oraz sezonu — zadzwoń, a opowiemy Ci, co dziś najpiękniejsze.</p>
+    </section>
+
+    <section class="steps section-pad" id="how">
+      <div class="section-kicker"><span>03</span><span class="kicker-line"></span><span>PROŚCIEJ SIĘ NIE DA</span></div>
+      <div class="steps__intro"><h2 class="section-title reveal-heading"><span>Trzy kroki do</span><br /><em>małego zachwytu.</em></h2><a class="text-link" href={`tel:${shop.phoneHref}`}>Zacznijmy rozmowę <span>↗</span></a></div>
+      <div class="steps-grid">
+        <article class="step" data-reveal><span class="step__number">01</span><span class="step__icon">☏</span><h3>Zadzwoń</h3><p>Opowiedz, dla kogo i na jaką okazję szukasz kwiatów.</p><span class="step__line"></span></article>
+        <article class="step" data-reveal><span class="step__number">02</span><span class="step__icon">✳</span><h3>Wybierz</h3><p>Wspólnie dobierzemy kwiaty, kolory i rozmiar kompozycji.</p><span class="step__line"></span></article>
+        <article class="step" data-reveal><span class="step__number">03</span><span class="step__icon">♡</span><h3>Podaruj</h3><p>Odbierz gotowy bukiet i zobacz, jak zmienia się czyjś dzień.</p><span class="step__line"></span></article>
+      </div>
+    </section>
+
+    <section class="gallery section-pad" id="gallery">
+      <div class="section-kicker"><span>04</span><span class="kicker-line"></span><span>MAŁE ZACHWYTY</span><span class="section-kicker__right">Z NASZEJ PRACOWNI</span></div>
+      <div class="section-head"><h2 class="section-title reveal-heading"><span>Każdy bukiet</span><br /><em>ma swój charakter.</em></h2><p>Kolory, faktury i zapachy zmieniają się z porami roku. Zobacz, co ostatnio nas zachwyciło.</p></div>
+      <div class="gallery-grid">
+        {gallery.map((item, index) => <button class={`gallery-item ${index % 3 === 1 ? 'gallery-item--offset' : ''}`} data-gallery-item data-index={index} aria-label={`Otwórz ilustrację: ${item.label}`}>
+          <span class={`gallery-art ${item.kind}`} role="img" aria-label={item.label}><span class="gallery-blob"></span><span class="gallery-stem gallery-stem--a"></span><span class="gallery-stem gallery-stem--b"></span><span class="gallery-stem gallery-stem--c"></span><span class="gallery-flower gallery-flower--a">✿</span><span class="gallery-flower gallery-flower--b">✿</span><span class="gallery-flower gallery-flower--c">✿</span><span class="gallery-vase"></span><span class="gallery-spark">✳</span></span>
+          <span class="gallery-item__caption"><span>{item.title}</span><span>0{index + 1} <b>↗</b></span></span>
+        </button>)}
+      </div>
+      <p class="gallery-note"><span>✳</span> Wersja demonstracyjna używa ilustracji wektorowych; podmień je na własne, licencjonowane zdjęcia w wysokiej rozdzielczości.</p>
+    </section>
+
+    <section class="contact section-pad" id="contact">
+      <div class="contact__ornament" aria-hidden="true">✳</div>
+      <div class="section-kicker"><span>05</span><span class="kicker-line"></span><span>WPADNIJ LUB ZADZWOŃ</span></div>
+      <div class="contact__grid"><div class="contact__heading"><p class="eyebrow">JESTEŚMY BLISKO</p><h2 class="section-title reveal-heading"><span>Porozmawiajmy</span><br /><em>o kwiatach.</em></h2><a class="button button--primary magnetic" href={`tel:${shop.phoneHref}`}><span>{shop.phone}</span><span class="button__icon">↗</span></a></div>
+        <div class="contact__details"><div class="contact-row"><span>ODWIEDŹ NAS</span><p>{shop.street}<br />{shop.city}</p><a href={mapsUrl} target="_blank" rel="noreferrer">Otwórz mapę Google <span>↗</span></a></div><div class="contact-row"><span>NAPISZ LUB ZADZWOŃ</span><p><a href={`mailto:${shop.email}`}>{shop.email}</a><br /><a href={`tel:${shop.phoneHref}`}>{shop.phone}</a></p></div><div class="contact-row contact-row--hours"><span>GODZINY OTWARCIA</span><p>{shop.hours}</p><span class="open-status"><i></i><b data-open-status>Sprawdzamy godziny</b></span></div><div class="contact-row contact-row--legal"><span>DANE FIRMY</span><p>NIP {shop.nip}<br />REGON {shop.regon}</p></div></div></div>
+      <div class="map-card"><div class="map-card__pattern" aria-hidden="true"></div><span class="map-pin"><i>✿</i></span><div class="map-card__label"><span>NASZA PRACOWNIA</span><strong>{shop.street}, {shop.city}</strong></div><a href={mapsUrl} target="_blank" rel="noreferrer" aria-label="Otwórz lokalizację w Mapach Google">↗</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand--footer" href="#top"><span class="brand__mark">R<span>✿</span></span><span class="brand__text">{shop.name}<small>kwiaty z sercem</small></span></a><p class="footer-note">Ręcznie układane. Z miłością do kwiatów.</p><div class="footer-clock"><span>WARSZAWA · CZAS LOKALNY</span><time id="local-clock">--:--:--</time></div><div class="footer-bottom"><span>© {new Date().getFullYear()} {shop.name} · {shop.owner}</span><a href="#top">DO GÓRY ↑</a><span>PROJEKT Z MIŁOŚCIĄ DO RZECZY PIĘKNYCH</span></div></footer>
+  <dialog class="lightbox" aria-label="Galeria zdjęć"><button class="lightbox__close" data-lightbox-close aria-label="Zamknij galerię">×</button><button class="lightbox__prev" data-lightbox-prev aria-label="Poprzednie zdjęcie">←</button><div class="lightbox__content"><div class="lightbox__art" data-lightbox-art></div><p class="lightbox__caption" data-lightbox-caption></p><span class="lightbox__counter" data-lightbox-counter></span></div><button class="lightbox__next" data-lightbox-next aria-label="Następne zdjęcie">→</button></dialog>
+</SiteLayout>
