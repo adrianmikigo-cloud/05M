@@ -34,18 +34,30 @@ function setupAppearanceDrawer() {
   const closeButton = drawer?.querySelector<HTMLButtonElement>('[data-close-appearance]');
   const resetButton = drawer?.querySelector<HTMLButtonElement>('[data-reset-appearance]');
   if (!drawer || !open) return;
-  const defaults = { layout: 'editorial', style: 'soft', palette: 'garden' };
+  const defaults = { layout: 'editorial', style: 'soft', palette: 'garden', 'body-font': 'dm', 'heading-font': 'playfair', 'body-size': 'large', 'heading-size': 'large' };
   const valid: Record<string, string[]> = {
-    layout: ['editorial', 'wide', 'compact'],
-    style: ['soft', 'clean', 'editorial'],
-    palette: ['garden', 'rose', 'night'],
+    layout: ['editorial', 'wide', 'compact', 'split', 'showcase'],
+    style: ['soft', 'clean', 'editorial', 'graphic'],
+    palette: ['garden', 'rose', 'night', 'clay'],
+    'body-font': ['dm', 'inter', 'manrope', 'lora'],
+    'heading-font': ['playfair', 'lora', 'space', 'dm'],
+    'body-size': ['small', 'normal', 'large', 'xlarge'],
+    'heading-size': ['small', 'normal', 'large', 'xlarge'],
   };
+  const dataKey = (setting: string) => setting.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   const apply = (setting: string, value: string) => {
     if (!valid[setting]?.includes(value)) return;
-    document.body.dataset[setting] = value;
+    document.body.dataset[dataKey(setting)] = value;
     drawer.querySelectorAll<HTMLButtonElement>(`[data-setting="${setting}"]`).forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.value === value));
     });
+  };
+  const saveCurrent = () => {
+    const current = Object.keys(defaults).reduce<Record<string, string>>((result, setting) => {
+      result[setting] = document.body.dataset[dataKey(setting)] ?? defaults[setting as keyof typeof defaults];
+      return result;
+    }, {});
+    try { localStorage.setItem('kwiaciarnia-flow01-look', JSON.stringify(current)); } catch { /* private browsing: preview still works for this visit */ }
   };
   try {
     const saved = JSON.parse(localStorage.getItem('kwiaciarnia-flow01-look') ?? '{}') as Record<string, string>;
@@ -59,7 +71,7 @@ function setupAppearanceDrawer() {
       const value = button.dataset.value;
       if (!setting || !value) return;
       apply(setting, value);
-      try { localStorage.setItem('kwiaciarnia-flow01-look', JSON.stringify({ layout: document.body.dataset.layout, style: document.body.dataset.style, palette: document.body.dataset.palette })); } catch { /* private browsing: preview still works for this visit */ }
+      saveCurrent();
     });
   });
   const close = () => { if (drawer.open) drawer.close(); };

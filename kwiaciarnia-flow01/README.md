@@ -6,4 +6,5 @@ Kolejna wersja projektu w Astro. Zawiera pełnoekranowy hero z przenikaniem zdj�
 - Dane sklepu: `src/config/shop.ts`
 - Zdjęcia Pexels i źródła: `src/data/photos.ts`
 - Animacje: GSAP / ScrollTrigger oraz TypeScript
+- Panel wyglądu: 5 układów, 4 style, 4 palety, wybór fontu tekstu i nagłówków oraz 4 rozmiary
 - Build: `npm ci && npm run build`
