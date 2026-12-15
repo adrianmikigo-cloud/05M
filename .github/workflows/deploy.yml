@@ -32,6 +32,7 @@ jobs:
             kwiaciarnia-pro/package-lock.json
             kwiaciarnia-flow/package-lock.json
             kwiaciarnia-flow01/package-lock.json
+            kwiaciarnia-flow02/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -48,6 +49,10 @@ jobs:
         run: npm ci --prefix kwiaciarnia-flow01
       - name: Build flow 01 template
         run: npm run build --prefix kwiaciarnia-flow01
+      - name: Install flow 02 template dependencies
+        run: npm ci --prefix kwiaciarnia-flow02
+      - name: Build flow 02 template
+        run: npm run build --prefix kwiaciarnia-flow02
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -58,6 +63,7 @@ jobs:
           cp -r kwiaciarnia-pro/dist/. _site/
           cp -r kwiaciarnia-flow/dist/. _site/
           cp -r kwiaciarnia-flow01/dist/. _site/
+          cp -r kwiaciarnia-flow02/dist/. _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
