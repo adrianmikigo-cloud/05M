@@ -32,6 +32,10 @@ jobs:
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
         run: npm run build --prefix kwiaciarnia-szablon
+      - name: Install professional template dependencies
+        run: npm ci --prefix kwiaciarnia-pro
+      - name: Build professional template
+        run: npm run build --prefix kwiaciarnia-pro
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -39,6 +43,7 @@ jobs:
           if [ -d public ]; then cp -r public/. _site/; fi
           if [ -d dist ]; then cp -r dist/. _site/; fi
           cp -r kwiaciarnia-szablon/dist/. _site/
+          cp -r kwiaciarnia-pro/dist/. _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
