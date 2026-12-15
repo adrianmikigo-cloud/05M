@@ -1,0 +1,123 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+import { shop, mapsUrl } from '../../config/shop';
+import { photos } from '../../data/photos';
+
+const heroSlides = [
+  { src: photos.hero.src, alt: photos.hero.alt, source: photos.hero.source, caption: 'Z codziennych kwiatów robimy małe święta.' },
+  { src: photos.assortment[0].src, alt: photos.assortment[0].alt, source: photos.assortment[0].source, caption: 'Róże? Jasne. Ale tylko jeśli pasują do tej historii.' },
+  { src: photos.assortment[2].src, alt: photos.assortment[2].alt, source: photos.assortment[2].source, caption: 'Kwiatowa oprawa, która zostawia miejsce na emocje.' },
+];
+---
+<SiteLayout>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label={`${shop.name} — strona główna`}><span class="brand__symbol">R<span>✳</span></span><span class="brand__name">{shop.shortName}<small>KWIATY Z SERCEM</small></span></a>
+    <nav class="nav" aria-label="Nawigacja główna"><a href="#o-nas">Nasza pracownia</a><a href="#oferta">Co układamy</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="header-cta magnetic" href={`tel:${shop.phoneHref}`}><span>Zadzwoń</span><b>↗</b></a>
+    <button class="appearance-toggle" type="button" data-open-appearance aria-label="Otwórz ustawienia wyglądu" aria-haspopup="dialog"><span aria-hidden="true">☷</span><b>Wygląd</b></button>
+    <button class="menu-button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-overlay"><span></span><span></span></button>
+  </header>
+  <nav class="menu-overlay" id="menu-overlay" aria-label="Menu mobilne" inert>
+    <div class="menu-overlay__content"><p class="eyebrow">DOBRZE, ŻE JESTEŚ</p><a href="#o-nas"><small>01</small>Nasza pracownia</a><a href="#oferta"><small>02</small>Co układamy</a><a href="#galeria"><small>03</small>Galeria</a><a href="#kontakt"><small>04</small>Kontakt</a><a class="menu-overlay__phone" href={`tel:${shop.phoneHref}`}>{shop.phone} ↗</a></div>
+    <span class="menu-overlay__flower" aria-hidden="true">✳</span>
+  </nav>
+  <dialog class="style-drawer" aria-labelledby="style-drawer-title">
+    <div class="style-drawer__top"><span>USTAWIENIA PODGLĄDU</span><button class="style-drawer__close" type="button" data-close-appearance aria-label="Zamknij ustawienia">×</button></div>
+    <h2 id="style-drawer-title">Ułóż stronę<br /><em>po swojemu.</em></h2>
+    <p class="style-drawer__intro">Zmieniaj warianty i od razu zobacz, jak zmienia się klimat strony.</p>
+    <section class="setting-group" aria-labelledby="layout-label"><h3 id="layout-label">01 · Układ</h3><div class="setting-options" role="group" aria-label="Wybierz układ"><button type="button" data-setting="layout" data-value="editorial" aria-pressed="true">Editorial <small>asymetryczny</small></button><button type="button" data-setting="layout" data-value="wide" aria-pressed="false">Szeroki <small>więcej zdjęć</small></button><button type="button" data-setting="layout" data-value="compact" aria-pressed="false">Kompakt <small>mniej odstępów</small></button></div></section>
+    <section class="setting-group" aria-labelledby="style-label"><h3 id="style-label">02 · Styl</h3><div class="setting-options" role="group" aria-label="Wybierz styl"><button type="button" data-setting="style" data-value="soft" aria-pressed="true">Miękki</button><button type="button" data-setting="style" data-value="clean" aria-pressed="false">Prosty</button><button type="button" data-setting="style" data-value="editorial" aria-pressed="false">Magazynowy</button></div></section>
+    <section class="setting-group" aria-labelledby="palette-label"><h3 id="palette-label">03 · Kolorystyka</h3><div class="palette-options" role="group" aria-label="Wybierz paletę"><button type="button" data-setting="palette" data-value="garden" aria-pressed="true"><i class="swatch swatch--garden"></i>Ogród</button><button type="button" data-setting="palette" data-value="rose" aria-pressed="false"><i class="swatch swatch--rose"></i>Różane światło</button><button type="button" data-setting="palette" data-value="night" aria-pressed="false"><i class="swatch swatch--night"></i>Nocny ogród</button></div></section>
+    <button class="style-drawer__reset" type="button" data-reset-appearance>Przywróć ustawienia początkowe <span>↺</span></button>
+    <p class="style-drawer__note">To interaktywny podgląd wariantów szablonu.</p>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow"><span class="eyebrow-dot"></span>MAŁA PRACOWNIA · WARSZAWA</p>
+        <h1 id="hero-title" class="hero__title"><span class="hero-line"><span>Nie trzeba</span></span><span class="hero-line"><em>okazji.</em></span><span class="hero-line hero-line--last"><span>Wystarczy, że</span></span><span class="hero-line"><span>o kimś myślisz.</span></span></h1>
+        <p class="hero__lead">Powiedz nam, komu chcesz zrobić dzień. My dobierzemy kwiaty, zwiążemy bukiet i przygotujemy go na odbiór.</p>
+        <div class="hero__actions"><a class="button button--dark magnetic" href={`tel:${shop.phoneHref}`}><span>Porozmawiajmy o bukiecie</span><i>↗</i></a><a class="under-link" href="#oferta">Zobacz, co układamy <span>↓</span></a></div>
+        <div class="hero__note"><span class="live-dot"></span><span data-hero-status>Sprawdzamy godziny</span><b></b><span>{shop.hours}</span></div>
+      </div>
+      <div class="hero__photo-wrap" data-parallax>
+        <div class="hero-slider" data-hero-slider aria-label="Zdjęcia kwiaciarni">
+          {heroSlides.map((slide, index) => <figure class={`hero-slide ${index === 0 ? 'is-active' : ''}`} data-hero-slide aria-hidden={index === 0 ? 'false' : 'true'}>
+            <img src={slide.src} alt={slide.alt} width="1800" height="1200" fetchpriority={index === 0 ? 'high' : 'auto'} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+            <span class="hero__photo-wash"></span>
+            <figcaption><span>{slide.caption}</span><a href={slide.source} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></figcaption>
+          </figure>)}
+        </div>
+        <div class="hero-slider__controls" role="group" aria-label="Sterowanie sliderem">
+          <button type="button" data-slide-prev aria-label="Poprzednie zdjęcie">←</button>
+          <div class="hero-slider__dots">{heroSlides.map((_, index) => <button type="button" data-slide-to={index} aria-label={`Pokaż zdjęcie ${index + 1}`} aria-pressed={index === 0 ? 'true' : 'false'}></button>)}</div>
+          <button type="button" data-slide-next aria-label="Następne zdjęcie">→</button>
+          <span class="hero-slider__count"><b data-slide-current>01</b> / {String(heroSlides.length).padStart(2, '0')}</span>
+          <span class="hero-slider__progress"><i data-slide-progress></i></span>
+        </div>
+      </div>
+      <div class="hero__bottom"><span>PRZEWIŃ, ZOBACZ, ZAPYTAJ</span><i></i><span>52°13′N 21°00′E</span></div>
+      <div class="hero-glow hero-glow--one" aria-hidden="true"></div><div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+    </section>
+
+    <div class="ticker" aria-label="Bukiety na co dzień, kwiaty do domu, dekoracje na wyjątkowe chwile"><div class="ticker__track"><span>Bukiety na co dzień</span><i>✳</i><span>Kwiaty do domu</span><i>✳</i><span>Dekoracje na ważne chwile</span><i>✳</i><span>Wieńce i pożegnania</span><i>✳</i><span aria-hidden="true">Bukiety na co dzień</span><i aria-hidden="true">✳</i><span aria-hidden="true">Kwiaty do domu</span><i aria-hidden="true">✳</i><span aria-hidden="true">Dekoracje na ważne chwile</span><i aria-hidden="true">✳</i><span aria-hidden="true">Wieńce i pożegnania</span><i aria-hidden="true">✳</i></div></div>
+
+    <section class="offer section-wrap" id="oferta">
+      <div class="section-top"><p class="eyebrow"><span>01 / NASZA OFERTA</span></p><p class="section-aside">Kwiaty dobieramy do okazji, osoby<br />i tego, co akurat jest najpiękniejsze.</p></div>
+      <div class="section-heading"><h2>Nie musisz znać<br /><em>nazw kwiatów.</em></h2><p>Wystarczy, że powiesz nam, co lubi osoba, którą chcesz obdarować. Dobry bukiet zaczyna się od takiej rozmowy.</p></div>
+      <div class="offer-grid">
+        {photos.assortment.map((item, index) => <article class={`offer-card offer-card--${index + 1}`} data-reveal>
+          <div class="offer-card__image"><img src={item.src} alt={item.alt} width="1200" height="1450" loading="lazy" decoding="async"/><span class="offer-card__number">{item.number}</span><a class="photo-source" href={item.source} target="_blank" rel="noreferrer" aria-label="Źródło zdjęcia: Pexels">Pexels ↗</a></div>
+          <div class="offer-card__body"><div><p class="eyebrow">{item.category}</p><h3>{item.title}</h3></div><a class="circle-link magnetic" href={`tel:${shop.phoneHref}`} aria-label={`Zapytaj o: ${item.title}`}>↗</a><p class="offer-card__text">{item.text}</p></div>
+        </article>)}
+      </div>
+      <div class="availability"><span>✳</span><p>Kwiaty zmieniają się z porami roku, a dostawa potrafi zaskoczyć. <strong>Dzisiejszy wybór i dostępność najlepiej potwierdzić telefonicznie.</strong></p><a href={`tel:${shop.phoneHref}`}>Zapytaj, co mamy dziś <b>↗</b></a></div>
+    </section>
+
+    <section class="studio section-wrap" id="o-nas">
+      <div class="studio__photo" data-reveal><img src={photos.florist.src} alt={photos.florist.alt} width="1200" height="1500" loading="lazy" decoding="async"/><span class="image-tag">Z NASZEJ PRACOWNI <i>✳</i></span><a class="photo-source" href={photos.florist.source} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a><span class="studio__outline" aria-hidden="true"></span></div>
+      <div class="studio__copy"><p class="eyebrow">02 / POZNAJMY SIĘ</p><h2>Najpierw<br /><em>słuchamy.</em><br />Potem układamy.</h2><p class="studio__lead">Nie musisz wiedzieć, czy to jaskier, czy ranunculus. Naprawdę.</p><p>Powiedz: „lubi ciepłe kolory”, „nie przepada za różami”, „ma być radośnie, ale bez przesady”. Takie wskazówki wystarczą. My już znajdziemy kwiaty, które powiedzą resztę.</p><div class="signature"><span class="signature__mark">A.</span><span><strong>{shop.owner}</strong><small>florystka, która lubi słuchać</small></span></div><a href="#kontakt" class="under-link">Wpadnij do naszej pracowni <span>↗</span></a></div>
+      <span class="studio__scribble" aria-hidden="true">kwiaty & dobre myśli</span>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto__image"><img src={photos.assortment[1].src} alt="Róże w wazonie rozświetlają spokojne wnętrze" loading="lazy" decoding="async"/><a href={photos.assortment[1].source} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></div>
+      <div class="manifesto__copy"><span class="manifesto__flower" aria-hidden="true">✳</span><p class="eyebrow">NIE TRZEBA WIELKICH SŁÓW</p><blockquote>„Czasem wystarczy bukiet i zwykłe: <em>pomyślałam o Tobie.</em>”</blockquote><span class="manifesto__rule"></span><p class="manifesto__caption">I właśnie takie bukiety lubimy układać najbardziej.</p></div>
+      <span class="manifesto__index">R / 02</span>
+    </section>
+
+    <section class="gallery section-wrap" id="galeria">
+      <div class="section-top"><p class="eyebrow"><span>03 / OSTATNIO NAS ZACHWYCIŁO</span></p><a href={`tel:${shop.phoneHref}`} class="under-link">Stwórzmy coś dla Ciebie <span>↗</span></a></div>
+      <div class="section-heading"><h2>Kwiaty mają<br /><em>różne nastroje.</em></h2><p>Trochę słońca, trochę spokoju, czasem całe „brakowało mi Ciebie”. Zobacz, co możesz u nas znaleźć.</p></div>
+      <div class="filmstrip-shell">
+        <div class="photo-grid filmstrip" data-filmstrip tabindex="0" aria-label="Galeria kwiatów — przewijana poziomo">
+          {photos.gallery.map((image, index) => <button class={`photo-tile photo-tile--${index + 1}`} data-gallery-item data-index={index} data-image={image.src} data-caption={image.title} data-source={image.source} aria-label={`Powiększ zdjęcie: ${image.title}`}>
+            <span class="photo-tile__frame"><img src={image.src} alt={image.alt} width="1100" height="1200" loading="lazy" decoding="async"/><span class="photo-tile__zoom">↗</span><span class="photo-tile__source">PEXELS ↗</span></span>
+            <span class="photo-tile__caption"><span>{image.title}</span><b>0{index + 1}</b></span>
+          </button>)}
+        </div>
+        <div class="filmstrip-controls"><button type="button" data-film-prev aria-label="Przewiń galerię w lewo">←</button><div class="filmstrip-progress" aria-hidden="true"><i data-film-progress></i></div><button type="button" data-film-next aria-label="Przewiń galerię w prawo">→</button><span data-film-count>01 — 08</span></div>
+      </div>
+      <p class="gallery-credit">Zdjęcia stockowe: <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a>. Otwórz podpis zdjęcia, aby przejść do jego źródła. Przykładowe fotografie pokazują klimat i asortyment — gotowe bukiety mogą się różnić.</p>
+    </section>
+
+    <section class="steps section-wrap">
+      <div class="section-top"><p class="eyebrow"><span>04 / BEZ KOMBINOWANIA</span></p><p class="section-aside">Dobra rozmowa to połowa<br />dobrego bukietu.</p></div>
+      <div class="section-heading"><h2>Ty mówisz.<br /><em>My ogarniamy.</em></h2><p>Zamawianie kwiatów ma być przyjemne. Możesz przyjść z konkretnym pomysłem albo tylko z myślą, że chcesz komuś poprawić dzień.</p></div>
+      <div class="steps-grid"><article class="step-card" data-reveal><span class="step-card__no">01</span><span class="step-card__icon">☏</span><h3>Zadzwoń albo wpadnij</h3><p>Opowiedz, dla kogo są kwiaty i kiedy mają być gotowe.</p><i class="step-card__line"></i></article><article class="step-card" data-reveal><span class="step-card__no">02</span><span class="step-card__icon">✳</span><h3>Powiedz, co lubi</h3><p>Kolory, okazja, budżet — tyle nam wystarczy. Resztę dobierzemy razem.</p><i class="step-card__line"></i></article><article class="step-card" data-reveal><span class="step-card__no">03</span><span class="step-card__icon">♡</span><h3>Odbierz i podaruj</h3><p>My przygotujemy bukiet, Ty możesz zająć się najprzyjemniejszą częścią.</p><i class="step-card__line"></i></article></div>
+    </section>
+
+    <section class="faq section-wrap" aria-labelledby="faq-title"><div class="faq__intro"><p class="eyebrow">05 / DOBRZE WIEDZIEĆ</p><h2 id="faq-title">Kilka pytań,<br /><em>które często słyszymy.</em></h2></div><div class="faq-list"><details><summary>Czy mogę zamówić bukiet tego samego dnia?<span>+</span></summary><p>Najczęściej tak, ale wybór kwiatów zmienia się z dnia na dzień. Zadzwoń — powiemy, co mamy świeżego i ile potrzebujemy czasu.</p></details><details><summary>Czy muszę wiedzieć, jakie kwiaty wybrać?<span>+</span></summary><p>Nie. Powiedz, jaki efekt lubisz, komu podarujesz bukiet i w jakim budżecie mamy się zmieścić. Resztę wymyślimy razem.</p></details><details><summary>Czy przygotujecie dekoracje na ślub lub przyjęcie?<span>+</span></summary><p>Tak. Najlepiej porozmawiajmy wcześniej o miejscu, terminie i klimacie, jaki chcesz stworzyć. Wtedy spokojnie zaplanujemy kwiaty.</p></details><details><summary>Czy dostarczacie kwiaty?<span>+</span></summary><p>Możliwość i koszt dostawy zależą od adresu oraz terminu. Zadzwoń, podaj lokalizację, a sprawdzimy dostępne opcje.</p></details></div></section>
+
+    <section class="contact section-wrap" id="kontakt">
+      <div class="contact__top"><p class="eyebrow">06 / WPADNIJ, ZADZWOŃ, NAPISZ</p><span class="contact__flower" aria-hidden="true">✳</span></div>
+      <div class="contact__grid"><div class="contact__headline"><h2>Masz kogoś<br />na myśli?<br /><em>Zadzwoń.</em></h2><p>Opowiedz nam o tej osobie. Resztę wymyślimy razem.</p><a class="button button--light magnetic" href={`tel:${shop.phoneHref}`}><span>{shop.phone}</span><i>↗</i></a></div><div class="contact__details"><div class="contact-row"><span>ADRES</span><p>{shop.street}<br />{shop.city}</p><a href={mapsUrl} target="_blank" rel="noreferrer">Pokaż trasę w Google Maps ↗</a></div><div class="contact-row"><span>GODZINY</span><p>{shop.hours}</p><small class="open-badge"><i></i><b data-open-status>Sprawdzamy godziny</b></small></div><div class="contact-row"><span>NAPISZ / ZADZWOŃ</span><p><a href={`mailto:${shop.email}`}>{shop.email}</a><br /><a href={`tel:${shop.phoneHref}`}>{shop.phone}</a></p></div><div class="contact-row contact-row--legal"><span>DANE FIRMY</span><p>NIP {shop.nip}<br />REGON {shop.regon}</p></div></div></div>
+      <a class="map-strip" href={mapsUrl} target="_blank" rel="noreferrer" aria-label="Otwórz adres kwiaciarni w Google Maps"><span class="map-strip__texture"></span><span class="map-strip__pin">✳</span><span class="map-strip__text"><small>ZNAJDŹ NAS</small><strong>{shop.street}, {shop.city}</strong></span><span class="map-strip__arrow">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer__main"><a class="brand brand--footer" href="#top"><span class="brand__symbol">R<span>✳</span></span><span class="brand__name">{shop.shortName}<small>KWIATY Z SERCEM</small></span></a><p>Ładne rzeczy są jeszcze ładniejsze,<br />kiedy można się nimi z kimś podzielić.</p><div class="footer__clock"><small>WARSZAWA · CZAS LOKALNY</small><time id="local-clock">--:--:--</time></div></div><div class="footer__bottom"><span>© {new Date().getFullYear()} {shop.name} · {shop.owner}</span><a href="#top">DO GÓRY ↑</a><span>ŚWIEŻE KWIATY, DOBRA ROZMOWA.</span></div></footer>
+
+  <dialog class="lightbox" aria-label="Galeria zdjęć"><button class="lightbox__close" data-lightbox-close aria-label="Zamknij galerię">×</button><button class="lightbox__prev" data-lightbox-prev aria-label="Poprzednie zdjęcie">←</button><figure class="lightbox__figure"><img data-lightbox-image alt=""/><figcaption><span data-lightbox-caption></span><a data-lightbox-source target="_blank" rel="noreferrer">Źródło: Pexels ↗</a></figcaption><small data-lightbox-counter></small></figure><button class="lightbox__next" data-lightbox-next aria-label="Następne zdjęcie">→</button></dialog>
+</SiteLayout>
