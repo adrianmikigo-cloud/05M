@@ -34,6 +34,7 @@ jobs:
             kwiaciarnia-flow01/package-lock.json
             kwiaciarnia-flow02/package-lock.json
             restauracja01/package-lock.json
+            restauracja02/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -58,6 +59,10 @@ jobs:
         run: npm ci --prefix restauracja01
       - name: Build restauracja 01
         run: npm run build --prefix restauracja01
+      - name: Install restauracja 02 dependencies
+        run: npm ci --prefix restauracja02
+      - name: Build restauracja 02
+        run: npm run build --prefix restauracja02
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -70,6 +75,7 @@ jobs:
           cp -r kwiaciarnia-flow01/dist/. _site/
           cp -r kwiaciarnia-flow02/dist/. _site/
           cp -r restauracja01/dist/. _site/
+          cp -r restauracja02/dist/. _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
