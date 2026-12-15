@@ -1,0 +1,85 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+const base = `${import.meta.env.BASE_URL}restauracja01/images/`;
+const photos = {
+  room: { src: `${base}interior.jpg`, alt: 'Ciepłe wnętrze restauracji z drewnianymi stołami i miękkim światłem', credit: 'https://www.pexels.com/photo/elegant-modern-restaurant-interior-with-cozy-ambiance-33948377/' },
+  pasta: { src: `${base}pasta.jpg`, alt: 'Domowy makaron z sosem i świeżą bazylią na ceramicznym talerzu', credit: 'https://www.pexels.com/photo/plate-of-pasta-2773940/' },
+  chef: { src: `${base}chef.jpg`, alt: 'Kucharz starannie wykańcza danie w restauracyjnej kuchni', credit: 'https://www.pexels.com/photo/chef-preparing-dish-in-a-professional-kitchen-36430082/' },
+  dessert: { src: `${base}dessert.jpg`, alt: 'Deser z owocami podany na jasnym talerzu w restauracji', credit: 'https://www.pexels.com/photo/gourmet-dessert-on-elegant-dining-table-29380158/' },
+  wine: { src: `${base}wine.jpg`, alt: 'Czerwone wino nalewane do kieliszka przy nakrytym stole', credit: 'https://www.pexels.com/photo/elegant-fine-dining-experience-with-wine-pour-40090789/' },
+};
+const menu = [
+  { category: 'PRIMI', name: 'Tagliatelle al tartufo', description: 'Świeży makaron, masło szałwiowe, pecorino i płatki trufli.', price: '46 zł', image: photos.pasta },
+  { category: 'DOLCI', name: 'Torta della casa', description: 'Czekoladowe ciasto, krem mascarpone, owoce sezonowe.', price: '28 zł', image: photos.dessert },
+  { category: 'VINO', name: 'Calice della sera', description: 'Kieliszek naturalnego wina dobrany do wieczornego menu.', price: '29 zł', image: photos.wine },
+];
+const gallery = [photos.room, photos.pasta, photos.dessert, photos.wine, photos.chef];
+---
+<SiteLayout>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="LUCE — strona główna"><span class="brand__mark">L<span>✳</span></span><span class="brand__type">LUCE<small>CUCINA DI CASA</small></span></a>
+    <nav class="desktop-nav" aria-label="Nawigacja główna"><a href="#storia">Nasza historia</a><a href="#menu">Menu</a><a href="#galleria">Galeria</a><a href="#visit">Znajdź nas</a></nav>
+    <a class="header-book" href="#rezerwacja">Zarezerwuj stolik <span>↗</span></a>
+    <button class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobilne" inert>
+    <a href="#storia">Nasza historia <small>01</small></a><a href="#menu">Menu <small>02</small></a><a href="#galleria">Galeria <small>03</small></a><a href="#visit">Znajdź nas <small>04</small></a><a class="mobile-nav__book" href="#rezerwacja">Zarezerwuj stolik ↗</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src={photos.room.src} alt={photos.room.alt} fetchpriority="high" />
+      <div class="hero__veil"></div>
+      <div class="hero__meta"><span>GDAŃSK · WRZESZCZ</span><i></i><span>CUCINA ITALIANA</span></div>
+      <div class="hero__copy">
+        <p class="eyebrow"><span></span>MAŁA TRATTORIA, DUŻO SERCA</p>
+        <h1 id="hero-title">Dobre rzeczy<br />dzieją się<br /><em>przy stole.</em></h1>
+        <p class="hero__lead">Sezonowa kuchnia, wino nalewane bez pośpiechu i jeszcze jedno miejsce dla kogoś, kogo lubisz.</p>
+        <a class="button button--light" href="#rezerwacja">Usiądź z nami <span>↗</span></a>
+      </div>
+      <a class="hero__credit" href={photos.room.credit} target="_blank" rel="noreferrer">Zdjęcie wnętrza · Pexels ↗</a>
+      <a class="hero__scroll" href="#storia"><span>SCROLL TO SAVOR</span><i></i></a>
+      <div class="hero__stamp" aria-hidden="true"><span>FATTO</span><b>✳</b><span>CON AMORE</span></div>
+    </section>
+
+    <div class="marquee" aria-label="Dobre jedzenie, dobre wino, dobry wieczór"><div class="marquee__track"><span>Fatto con amore</span><i>✳</i><span>Buon appetito</span><i>✳</i><span>Tempo per stare insieme</span><i>✳</i><span>Fatto con amore</span><i>✳</i><span>Buon appetito</span><i>✳</i><span>Tempo per stare insieme</span><i>✳</i></div></div>
+
+    <section class="story section-pad" id="storia" aria-labelledby="story-title">
+      <div class="story__image-wrap"><img src={photos.chef.src} alt={photos.chef.alt} loading="lazy"/><span class="image-index">01 / LA CUCINA</span><a class="photo-credit" href={photos.chef.credit} target="_blank" rel="noreferrer">Zdjęcie · Pexels ↗</a></div>
+      <div class="story__copy"><p class="eyebrow eyebrow--dark"><span></span>JAK U BABCI, TYLKO NAD MORZEM</p><h2 id="story-title">Włoskie<br />serce.<br /><em>Gdański rytm.</em></h2><p class="story__lead">Nie gonimy za trendami. Szukamy tego, co dobre, świeże i warte wspólnego czasu.</p><p>Ciasto wyrabiamy rano, sosy pyrkają powoli, a karta zmienia się razem z porami roku. Prosto, hojnie, po sąsiedzku — tak, jak lubimy najbardziej.</p><a class="text-link" href="#menu">Poznaj nasze menu <span>↓</span></a></div>
+      <span class="story__ornament" aria-hidden="true">buona<br/>vita</span>
+    </section>
+
+    <section class="menu-section section-pad" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading"><div><p class="eyebrow eyebrow--dark"><span></span>CO DZISIAJ DOBREGO?</p><h2 id="menu-title">Z karty, która<br /><em>żyje sezonem.</em></h2></div><p class="section-heading__note">Kilka ulubionych smaków na początek. Pełne menu układamy z tego, co najlepsze na targu.</p></div>
+      <div class="menu-filters" role="group" aria-label="Filtruj przykładowe menu"><button type="button" data-filter="all" aria-pressed="true">Wszystko</button><button type="button" data-filter="PRIMI" aria-pressed="false">Primi</button><button type="button" data-filter="DOLCI" aria-pressed="false">Dolci</button><button type="button" data-filter="VINO" aria-pressed="false">Vino</button></div>
+      <div class="menu-grid">
+        {menu.map((dish, index) => <article class="menu-card" data-menu-card data-category={dish.category}>
+          <div class="menu-card__photo"><img src={dish.image.src} alt={dish.image.alt} loading="lazy"/><span class="menu-card__number">0{index + 1}</span><a href={dish.image.credit} target="_blank" rel="noreferrer" aria-label="Źródło zdjęcia na Pexels">Pexels ↗</a></div>
+          <div class="menu-card__info"><p>{dish.category}</p><h3>{dish.name}</h3><span>{dish.description}</span><b>{dish.price}</b></div>
+        </article>)}
+      </div>
+      <p class="menu-disclaimer">Karta i ceny mają charakter przykładowy — zmieniają się wraz z sezonem.</p>
+    </section>
+
+    <section class="quote-band" aria-label="Nasza filozofia"><div class="quote-band__image"><img src={photos.wine.src} alt={photos.wine.alt} loading="lazy"/><a href={photos.wine.credit} target="_blank" rel="noreferrer">Zdjęcie · Pexels ↗</a></div><div class="quote-band__copy"><span class="quote-mark">“</span><blockquote>Najlepszy składnik?<br /><em>Czas spędzony razem.</em></blockquote><p>RESZTA TO DOBRE OLIWA, DOBRY STÓŁ I JESZCZE JEDEN KAWAŁEK.</p></div></section>
+
+    <section class="gallery section-pad" id="galleria" aria-labelledby="gallery-title">
+      <div class="section-heading section-heading--gallery"><div><p class="eyebrow eyebrow--dark"><span></span>UN PO' DI ISPIRAZIONE</p><h2 id="gallery-title">Smaki, światło<br /><em>i dobre towarzystwo.</em></h2></div><p class="section-heading__note">Mały podgląd tego, co czeka przy naszym stole. Zdjęcia poglądowe ze stocku.</p></div>
+      <div class="gallery-rail" data-gallery-rail tabindex="0" aria-label="Pozioma galeria restauracji">
+        {gallery.map((item, index) => <button class="gallery-tile" type="button" data-gallery-item data-src={item.src} data-alt={item.alt} data-credit={item.credit} aria-label={`Powiększ zdjęcie ${index + 1}: ${item.alt}`}><img src={item.src} alt={item.alt} loading="lazy"/><span>0{index + 1}<i>↗</i></span></button>)}
+      </div>
+      <div class="gallery-controls"><span>SCORRI PER GUARDARE</span><div class="gallery-controls__line"><i data-gallery-progress></i></div><button type="button" data-gallery-prev aria-label="Przewiń galerię w lewo">←</button><button type="button" data-gallery-next aria-label="Przewiń galerię w prawo">→</button></div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit__copy"><p class="eyebrow"><span></span>CI VEDIAMO A TAVOLA</p><h2 id="visit-title">Zostaw nam<br />miejsce <em>w swoim<br />wieczorze.</em></h2><p>Wpadnij spontanicznie albo zarezerwuj ulubiony stolik. Będzie nam miło.</p><a class="button button--gold" id="rezerwacja" href="mailto:ciao@luce-trattoria.example?subject=Rezerwacja%20stolika">Napisz po rezerwację <span>↗</span></a><a class="visit__phone" href="tel:+48585550123">albo zadzwoń: +48 585 550 123</a></div>
+      <div class="visit__details"><div class="visit__detail"><span>GDZIE</span><p>ul. Wajdeloty 18<br/>80-437 Gdańsk</p><a href="https://maps.google.com/?q=Wajdeloty+18+Gdansk" target="_blank" rel="noreferrer">Otwórz mapę ↗</a></div><div class="visit__detail"><span>KIEDY</span><p>Wt–Czw · 15:00–22:00<br/>Pt–Sob · 13:00–23:00<br/>Niedziela · 13:00–20:00</p></div><div class="visit__detail"><span>MAŁA UWAGA</span><p>To projekt demonstracyjny. Nazwa, adres, godziny i menu są przykładowe.</p></div></div>
+      <div class="visit__seal" aria-hidden="true">A PRESTO<br/><b>✳</b><br/>LUCE</div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand brand--footer" href="#top"><span class="brand__mark">L<span>✳</span></span><span class="brand__type">LUCE<small>CUCINA DI CASA</small></span></a><p>Il cibo unisce.<br/><em>Jedzenie łączy.</em></p><span>GDAŃSK · FATTO CON AMORE</span><small class="footer__credits">Zdjęcia stockowe: Pexels — linki do autorów i źródeł znajdują się przy fotografiach.</small></footer>
+
+  <dialog class="lightbox" aria-label="Powiększone zdjęcie"><button type="button" data-lightbox-close aria-label="Zamknij zdjęcie">×</button><figure><img data-lightbox-image alt=""/><figcaption><span data-lightbox-caption></span><a data-lightbox-credit target="_blank" rel="noreferrer">Źródło zdjęcia ↗</a></figcaption></figure></dialog>
+</SiteLayout>
