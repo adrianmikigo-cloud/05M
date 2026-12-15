@@ -1,0 +1,45 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+const base = `${import.meta.env.BASE_URL}restauracja08/images/`;
+const images = {
+  room: { src: `${base}interior.jpg`, alt: 'Kameralne wnętrze restauracji przygotowane na kolację', credit: 'https://www.pexels.com/photo/elegant-modern-restaurant-interior-with-cozy-ambiance-33948377/' },
+  chef: { src: `${base}chef.jpg`, alt: 'Kucharz wykańcza danie w profesjonalnej kuchni', credit: 'https://www.pexels.com/photo/chef-preparing-dish-in-a-professional-kitchen-36430082/' },
+  dessert: { src: `${base}dessert.jpg`, alt: 'Deser z owocami podany na eleganckim talerzu', credit: 'https://www.pexels.com/photo/gourmet-dessert-on-elegant-dining-table-29380158/' },
+};
+const menu = [
+  { no: '01', group: 'z ogrodu', kind: 'ogrod', name: 'Pomidory, na początek', description: 'Pomidory w kilku odsłonach · twarożek ziołowy · olej z liści', price: '32 zł', note: 'NA LEKKI START' },
+  { no: '02', group: 'z ogrodu', kind: 'ogrod', name: 'Marchew i palone masło', description: 'Młoda marchew · kwaśna śmietana · chrupiące ziarna', price: '38 zł', note: 'SEZONOWY ULUBIENIEC' },
+  { no: '03', group: 'z kuchni', kind: 'kuchnia', name: 'Danie, które dziś gra', description: 'Codziennie inne. Najlepiej zapytać przy stole.', price: '54 zł', note: 'ZAPYTAJ OBSŁUGĘ' },
+  { no: '04', group: 'na koniec', kind: 'koniec', name: 'Owoc, krem, kruszonka', description: 'Deser z tego, co dojrzało. Dziś i tylko dziś.', price: '27 zł', note: 'ZOSTAW MIEJSCE' },
+];
+---
+<SiteLayout>
+  <header class="header" id="top">
+    <a class="logo" href="#top" aria-label="SAD — strona główna"><span class="logo__mark">s.</span><span class="logo__name">SAD<small>KUCHNIA SEZONOWA</small></span></a>
+    <span class="header__place">GDAŃSK <i>·</i> WRZESZCZ</span>
+    <nav class="nav" aria-label="Nawigacja główna"><a href="#filozofia">O nas</a><a href="#menu">Menu</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="header__cta" href="mailto:stol@sad.example?subject=Rezerwacja%20w%20SAD">Rezerwacja <span>↗</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otwórz menu"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobilne" inert><a href="#filozofia">O nas <small>01</small></a><a href="#menu">Menu <small>02</small></a><a href="#kontakt">Kontakt <small>03</small></a><a href="mailto:stol@sad.example?subject=Rezerwacja%20w%20SAD">Rezerwacja ↗</a></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__meta"><span>OD POLA DO STOŁU</span><i></i><span>SEZON · 08</span></div>
+      <div class="hero__text"><p class="eyebrow"><span></span>RESTAURACJA · GDAŃSK</p><h1 id="hero-title">Dobrze<br/>rośnie<span>.</span></h1><p class="hero__lead">Smak ma swój rytm.<br/>My go nie poganiamy.</p><a class="hero__link" href="#filozofia">Poznaj SAD <b>↓</b></a></div>
+      <figure class="hero__photo"><img src={images.room.src} alt={images.room.alt} fetchpriority="high"/><span class="hero__photo-label">NA MIEJSCE · OD SERCA</span><a href={images.room.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></figure>
+      <div class="hero__season"><span>TERAZ W SEZONIE</span><b>zielone<br/>liście<br/>i spokój</b><i>✳</i></div>
+      <a class="hero__down" href="#filozofia" aria-label="Przewiń dalej">↓</a>
+    </section>
+
+    <section class="intro" id="filozofia" aria-labelledby="intro-title"><div class="intro__label"><span>01</span><i></i><small>NASZA FILOZOFIA</small></div><div class="intro__content"><p class="eyebrow">KRÓTKA DROGA, DOBRY SMAK</p><h2 id="intro-title">Ziemia.<br/><em>Kuchnia.</em><br/>Stół.</h2></div><div class="intro__aside"><p>Gotujemy z tego, co właśnie dojrzewa. Znamy ludzi, którzy to zbierają, i lubimy wiedzieć, skąd przyjechało.</p><p>Menu zmienia się wraz z porą roku. Nie po to, żeby zaskakiwać. Po to, żeby smakować dokładnie wtedy, kiedy trzeba.</p><a href="#menu" class="under-link">Zajrzyj do menu <span>↘</span></a><span class="intro__leaf" aria-hidden="true">❧</span></div></section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title"><div class="menu__top"><div><div class="chapter"><span>02</span><i></i><small>CO TERAZ DOBRZE ROŚNIE</small></div><h2 id="menu-title">Karta<br/><em>sezonu.</em></h2></div><div class="menu__side"><p>To kilka rzeczy, które lubimy w tej chwili. Reszta karty czeka przy stole — razem z opowieścią.</p><div class="menu-filters" role="group" aria-label="Filtruj dania"><button class="is-active" type="button" data-filter="all" aria-pressed="true">Wszystko</button><button type="button" data-filter="ogrod" aria-pressed="false">Z ogrodu</button><button type="button" data-filter="kuchnia" aria-pressed="false">Z kuchni</button><button type="button" data-filter="koniec" aria-pressed="false">Na koniec</button></div></div></div><div class="menu-list">{menu.map((dish) => <article class="menu-row" data-menu-item data-kind={dish.kind}><span class="menu-row__no">{dish.no}</span><div class="menu-row__body"><small>{dish.group}</small><h3>{dish.name}</h3><p>{dish.description}</p></div><span class="menu-row__note">{dish.note}</span><strong class="menu-row__price">{dish.price}</strong></article>)}</div><div class="menu__foot"><span>MENU ZMIENIA SIĘ. DOBRE RZECZY ZOSTAJĄ.</span><a href="mailto:stol@sad.example?subject=Menu%20sezonowe">Zapytaj o dzisiejszą kartę ↗</a></div></section>
+
+    <section class="kitchen"><figure class="kitchen__image"><img src={images.chef.src} alt={images.chef.alt} loading="lazy"/><a href={images.chef.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a><span>03 / Z KUCHNI</span></figure><div class="kitchen__copy"><div class="chapter"><span>03</span><i></i><small>RĘCE, KTÓRE GOTUJĄ</small></div><p class="eyebrow">MAŁA KUCHNIA, UWAŻNE RUCHY</p><h2>Nic na<br/>skrót<span>.</span></h2><p>Obieramy, próbujemy, doprawiamy. W kuchni słychać rozmowy, na stole widać sezon. Każde danie jest proste — ale nie przypadkowe.</p><a class="under-link" href="#kontakt">Usiądź blisko <span>↗</span></a></div></section>
+
+    <section class="quote"><span class="quote__mark">“</span><p>Najlepszy składnik?<br/><em>Ten, na który jest właśnie pora.</em></p><span class="quote__byline">NOTATKA Z NASZEJ KUCHNI</span><span class="quote__ornament" aria-hidden="true">✳</span></section>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-title"><div class="contact__left"><div class="chapter chapter--light"><span>04</span><i></i><small>WIDZIMY SIĘ PRZY STOLE</small></div><p class="eyebrow">DOBRZE CIĘ NAKARMIĆ</p><h2 id="contact-title">Wpadnij<br/><em>do SADu.</em></h2><p>Na obiad, na długą rozmowę albo tak po prostu — bo jest dobry dzień na coś dobrego.</p><a class="contact__button" href="mailto:stol@sad.example?subject=Rezerwacja%20w%20SAD">Zarezerwuj stolik <b>↗</b></a></div><div class="contact__right"><div><small>ADRES</small><p>ul. Wajdeloty 18<br/>80-437 Gdańsk</p><a href="https://maps.google.com/?q=Wajdeloty+18+Gdansk" target="_blank" rel="noreferrer">Otwórz mapę ↗</a></div><div><small>GODZINY</small><p>Śr–Czw · 16:00–22:00<br/>Pt–Sob · 13:00–23:00<br/>Niedziela · 13:00–19:00</p></div><div class="contact__note"><small>WAŻNE</small><p>SAD to projekt koncepcyjny. Dane, godziny i menu są fikcyjne.</p></div></div></section>
+  </main>
+  <footer class="footer"><a class="logo logo--footer" href="#top"><span class="logo__mark">s.</span><span class="logo__name">SAD<small>KUCHNIA SEZONOWA</small></span></a><span>GDAŃSK · OD POLA DO STOŁU</span><span>© 2026 · W RYTMIE SEZONU</span><small>Zdjęcia stockowe: Pexels. Źródła podlinkowane przy fotografiach.</small></footer>
+</SiteLayout>
