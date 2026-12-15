@@ -1,0 +1,38 @@
+---
+import SiteLayout from '../../components/SiteLayout.astro';
+const base = `${import.meta.env.BASE_URL}restauracja07/images/`;
+const cafe = { src: `${base}interior.jpg`, alt: 'Przytulne wnętrze restauracji z nakrytymi stolikami', credit: 'https://www.pexels.com/photo/elegant-modern-restaurant-interior-with-cozy-ambiance-33948377/' };
+const sweet = { src: `${base}dessert.jpg`, alt: 'Deser z owocami podany na talerzu', credit: 'https://www.pexels.com/photo/gourmet-dessert-on-elegant-dining-table-29380158/' };
+const dishes = [
+  { type: 'sniadanie', symbol: '☼', category: 'ŚNIADANIE · ALL DAY', name: 'Jajka, jak lubisz', desc: 'Dwa jajka, chrupiący chleb, coś zielonego i dużo masła.', price: '34 zł', color: 'butter' },
+  { type: 'sniadanie', symbol: '✿', category: 'SŁODKIE RANO', name: 'Chałka na dobry dzień', desc: 'Ciepła chałka, krem waniliowy, owoce i domowa konfitura.', price: '31 zł', color: 'peach' },
+  { type: 'lunch', symbol: '↗', category: 'LUNCH · CODZIENNIE INNY', name: 'Talerz dnia', desc: 'Zupa, coś konkretnego i mała słodkość. Zapytaj, co dziś.', price: '42 zł', color: 'blue' },
+  { type: 'kawa', symbol: '○', category: 'Z KAWIARKI', name: 'Kawa, potem kawa', desc: 'Espresso, przelew albo duże cappuccino. Bez pośpiechu.', price: 'od 12 zł', color: 'lilac' },
+];
+---
+<SiteLayout>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="RANO — początek strony">RANO<span>☼</span></a>
+    <nav class="main-nav" aria-label="Nawigacja główna"><a href="#pomysl">Nasza filozofia</a><a href="#menu">Co jemy</a><a href="#adres">Gdzie jesteśmy</a></nav>
+    <a class="header-cta" href="mailto:hej@rano.example?subject=Stolik%20w%20RANO">Zarezerwuj stolik <span>↗</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otwórz menu"><i></i><i></i></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobilne" inert><a href="#pomysl">Nasza filozofia <span>01</span></a><a href="#menu">Co jemy <span>02</span></a><a href="#adres">Gdzie jesteśmy <span>03</span></a><a href="mailto:hej@rano.example?subject=Stolik%20w%20RANO">Zarezerwuj stolik ↗</a></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__note"><span class="sun-icon">☼</span><span>GDAŃSK · ŚNIADANIE OD 9:00</span></div>
+      <div class="hero__copy"><p class="eyebrow"><span></span>MIŁO, ŻE JESTEŚ</p><h1 id="hero-title">Dzień<br/>dobry<span>!</span></h1><p class="hero__lead">Śniadanie nie zna godziny.<br/>Ty też nie musisz.</p><a href="#menu" class="pill-link">Zobacz, co dobrego <b>↓</b></a><div class="hero__hours"><small>WTOREK — NIEDZIELA</small><strong>09:00 — 16:00</strong></div></div>
+      <div class="hero__art" role="img" aria-label="Ilustracja śniadania: jajko sadzone, tost i pomidorki na pastelowym talerzu"><div class="art__sun"></div><div class="art__plate"><div class="art__toast"></div><div class="art__egg"><i></i></div><div class="art__tomato tomato-one"></div><div class="art__tomato tomato-two"></div><div class="art__leaf leaf-one">✿</div><div class="art__leaf leaf-two">✿</div></div><div class="art__coffee"><span></span><i></i></div><span class="art__caption">ZACZNIJ PO SWOJEMU</span><span class="art__sparkle sparkle-one">✳</span><span class="art__sparkle sparkle-two">✦</span></div>
+      <div class="hero__scroll"><span>PRZEWIŃ PO JESZCZE</span><i>↓</i></div>
+    </section>
+
+    <section class="welcome" id="pomysl" aria-labelledby="welcome-title"><div class="welcome__badge"><span>TAKIE</span><b>☼</b><span>LUBIMY</span></div><div class="welcome__copy"><p class="eyebrow">01 / NASZA FILOZOFIA</p><h2 id="welcome-title">Bez budzika.<br/><em>Bez pośpiechu.</em></h2><p>U nas śniadanie jest wtedy, kiedy masz na nie ochotę. Złap stolik po spacerze, po pracy albo wtedy, gdy dzień dopiero się rozkręca.</p><p>Gotujemy prosto, sezonowo i z sercem. Kawa jest świeża, pieczywo chrupie, a nikt nie zerka na zegarek.</p><a href="#adres" class="inline-link">Rozgość się <span>↗</span></a></div></section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menu-title"><div class="menu-heading"><div><p class="eyebrow">02 / MAŁE RADOŚCI</p><h2 id="menu-title">Na dobry<br/><em>początek.</em></h2></div><p>Rano, w południe, na deser. Karta zmienia się z sezonem — kilka ulubionych rzeczy zostaje z nami na dłużej.</p></div><div class="menu-tabs" role="group" aria-label="Wybierz część menu"><button type="button" class="tab is-active" data-filter="all" aria-pressed="true">Wszystko dobre</button><button type="button" class="tab" data-filter="sniadanie" aria-pressed="false">Śniadania</button><button type="button" class="tab" data-filter="lunch" aria-pressed="false">Lunch</button><button type="button" class="tab" data-filter="kawa" aria-pressed="false">Kawa i słodkie</button></div><div class="dish-grid">{dishes.map((dish, index) => <article class={`dish-card dish-card--${dish.color}`} data-menu-item data-kind={dish.type}><div class="dish-card__top"><span>0{index + 1}</span><span class="dish-card__symbol" aria-hidden="true">{dish.symbol}</span></div><p class="eyebrow">{dish.category}</p><h3>{dish.name}</h3><p class="dish-card__desc">{dish.desc}</p><div class="dish-card__bottom"><strong>{dish.price}</strong><span>→</span></div></article>)}</div><p class="menu-note">Karta i ceny mają charakter przykładowy. Wpadnij — opowiemy, co dziś pachnie z kuchni.</p></section>
+
+    <section class="place" aria-labelledby="place-title"><div class="place__visual"><img src={cafe.src} alt={cafe.alt} loading="lazy"/><a href={cafe.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a><span class="place__sticker">TU SIĘ<br/>SIEDZI<br/>DOBRZE</span></div><div class="place__copy"><p class="eyebrow">03 / NASZE MIEJSCE</p><h2 id="place-title">Zostań<br/>na <em>chwilę.</em></h2><p>Jest miejsce na wózek, na psa i na dokładkę. Usiądź przy oknie albo zajmij kanapę — kawa nigdzie nie ucieknie.</p><div class="place__details"><div><small>ADRES</small><p>ul. Wajdeloty 18<br/>80-437 Gdańsk</p><a href="https://maps.google.com/?q=Wajdeloty+18+Gdansk" target="_blank" rel="noreferrer">Pokaż na mapie ↗</a></div><div><small>GODZINY</small><p>Wt–Nd · 09:00–16:00<br/>Poniedziałek · śpimy</p></div></div><a class="pill-link pill-link--coral" href="mailto:hej@rano.example?subject=Stolik%20w%20RANO">Zarezerwuj stolik <b>↗</b></a></div></section>
+
+    <section class="sweet-note"><div class="sweet-note__copy"><span class="sweet-note__asterisk">✳</span><p class="eyebrow">NA DESER JESZCZE ZOSTAŃ</p><h2>Jeszcze<br/>jeden <em>kęs.</em></h2><p>Bo najlepsze poranki nie kończą się na kawie.</p></div><figure><img src={sweet.src} alt={sweet.alt} loading="lazy"/><a href={sweet.credit} target="_blank" rel="noreferrer">Zdjęcie: Pexels ↗</a></figure></section>
+  </main>
+  <footer class="footer" id="adres"><a class="brand" href="#top">RANO<span>☼</span></a><p>Dobrego dnia.<br/><em>W swoim tempie.</em></p><span class="footer__tag">GDAŃSK · WT–ND · 09—16</span><small>RANO to projekt koncepcyjny. Adres, godziny, menu i ceny są fikcyjne. Zdjęcia stockowe: Pexels — źródła przy fotografiach.</small></footer>
+</SiteLayout>
