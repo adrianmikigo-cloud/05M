@@ -35,6 +35,9 @@ jobs:
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
+          # Keep any static root-site output already present in the repository.
+          if [ -d public ]; then cp -r public/. _site/; fi
+          if [ -d dist ]; then cp -r dist/. _site/; fi
           cp -r kwiaciarnia-szablon/dist/. _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
