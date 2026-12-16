@@ -55,6 +55,7 @@ jobs:
             transport01/package-lock.json
             transport02/package-lock.json
             transport03/package-lock.json
+            transport04/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -163,6 +164,10 @@ jobs:
         run: npm ci --prefix transport03
       - name: Build transport 03
         run: npm run build --prefix transport03
+      - name: Install transport 04 dependencies
+        run: npm ci --prefix transport04
+      - name: Build transport 04
+        run: npm run build --prefix transport04
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -210,6 +215,8 @@ jobs:
           cp -r transport02/dist/. _site/transport02/
           mkdir -p _site/transport03
           cp -r transport03/dist/. _site/transport03/
+          mkdir -p _site/transport04
+          cp -r transport04/dist/. _site/transport04/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
