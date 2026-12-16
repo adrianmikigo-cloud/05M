@@ -62,6 +62,7 @@ jobs:
             transport03/package-lock.json
             transport04/package-lock.json
             transport06/package-lock.json
+            transport07/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -178,6 +179,12 @@ jobs:
         run: npm ci --prefix transport06
       - name: Build transport 06
         run: npm run build --prefix transport06
+      - name: Install transport 07 dependencies
+        run: npm ci --prefix transport07
+      - name: Build transport 07
+        run: npm run build --prefix transport07
+      # Workflow example reviewed: https://github.com/peaceiris/actions-gh-pages
+      # Keep the publish-directory idea, but bundle all sibling sites into one Pages artifact.
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -229,6 +236,8 @@ jobs:
           cp -r transport04/dist/. _site/transport04/
           mkdir -p _site/transport06
           cp -r transport06/dist/. _site/transport06/
+          mkdir -p _site/transport07
+          cp -r transport07/dist/. _site/transport07/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
