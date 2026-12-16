@@ -14,7 +14,8 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  # Queue deployments so an in-progress Pages publish is never interrupted.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,6 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Align Pages setup/upload/deploy with GitHub's official starter workflow:
+      # https://github.com/actions/starter-workflows/blob/main/pages/static.yml
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -56,6 +61,7 @@ jobs:
             transport02/package-lock.json
             transport03/package-lock.json
             transport04/package-lock.json
+            transport06/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -168,6 +174,10 @@ jobs:
         run: npm ci --prefix transport04
       - name: Build transport 04
         run: npm run build --prefix transport04
+      - name: Install transport 06 dependencies
+        run: npm ci --prefix transport06
+      - name: Build transport 06
+        run: npm run build --prefix transport06
       - name: Merge static build with the existing Pages site
         run: |
           mkdir -p _site
@@ -217,6 +227,8 @@ jobs:
           cp -r transport03/dist/. _site/transport03/
           mkdir -p _site/transport04
           cp -r transport04/dist/. _site/transport04/
+          mkdir -p _site/transport06
+          cp -r transport06/dist/. _site/transport06/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -224,6 +236,9 @@ jobs:
 
   deploy:
     needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
