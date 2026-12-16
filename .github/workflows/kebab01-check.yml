@@ -10,6 +10,7 @@ on:
       - 'kebab02/**'
       - 'kebab03/**'
       - 'kebab04/**'
+      - 'restauracja09/**'
       - '.github/workflows/kebab01-check.yml'
   workflow_dispatch:
 
@@ -36,6 +37,7 @@ jobs:
             kebab02/package-lock.json
             kebab03/package-lock.json
             kebab04/package-lock.json
+            restauracja09/package-lock.json
       - name: Install Kebab01 dependencies
         run: npm ci --prefix kebab01
       - name: Build Kebab01
@@ -52,3 +54,7 @@ jobs:
         run: npm ci --prefix kebab04
       - name: Build Kebab04
         run: npm run build --prefix kebab04
+      - name: Install Restauracja09 dependencies
+        run: npm ci --prefix restauracja09
+      - name: Build Restauracja09
+        run: npm run build --prefix restauracja09
