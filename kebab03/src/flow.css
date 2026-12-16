@@ -1,0 +1,105 @@
+/* KEBAB03 / PICKUP FLOW — bright paper-ticket art direction, layered above page content. */
+:root{--ink:#142b45;--paper:#f4f1e8;--surface:#e7e3d7;--line:rgba(20,43,69,.2);--muted:#68788a;--accent:#ff6245}
+body{background:var(--paper)}
+.kebab-site{background:var(--paper);color:var(--ink)}
+.demo-ribbon{background:#d9f06b;color:#142b45;font-weight:bold}
+.demo-ribbon i{background:#142b45}
+.top-nav{position:sticky;top:0;z-index:1100;background:rgba(244,241,232,.97);color:#142b45;border-bottom:1px solid rgba(20,43,69,.18);box-shadow:0 5px 22px #142b4512}
+.top-nav nav a:after{background:#ff6245}
+.brand small,.micro,.side-intro,.side-label,.menu-heading>p,.gallery-under,.contact>div:first-of-type>p{color:#68788a}
+.logo-stamp{background:#d9f06b;color:#142b45}
+.logo-stamp i{color:#ff6245}
+.cart-trigger,.style-trigger{border-color:#142b4540;color:#142b45}
+.cart-trigger:hover,.style-trigger:hover{background:#d9f06b;border-color:#d9f06b;color:#142b45}
+.cart-trigger b{background:#ff6245;color:white}
+.screen-shade{z-index:1150;inset:99px 0 0;background:#142b4599}
+.style-menu{z-index:1160;top:99px;background:#f4f1e8;color:#142b45;border-left:1px solid #142b4530;box-shadow:-22px 20px 60px #142b4530}
+.side-head h2{font-size:30px;line-height:.94}
+.side-head h2 em,.hero h1 em,.about h2 em,.menu-heading h2 em,.fries-copy h2 em,.order-copy h2 em,.contact h2 em{color:#ff6245}
+.layout-choice{background:#e7e3d7;color:#142b45}
+.layout-choice:hover,.layout-choice.active{background:#fffdf7;border-color:#ff6245}
+.layout-mini{background:#cad1d0}
+.layout-mini b{background:#142b45}
+.palette-choices button{border-color:#142b4540;color:#142b45}
+.toggle-row{color:#142b45}
+.toggle-row i{background:#d0d2c9;border-color:#bac0bc}
+.toggle-row input:checked+i{background:#d9f06b}
+.toggle-row input:checked+i:after{background:#142b45}
+.side-foot{border-color:#142b4530;color:#68788a}
+.side-foot button{border-color:#142b4540;color:#142b45}
+.page-content{position:relative;z-index:1}
+.hero{background:#f4f1e8}
+.hero h1,.about h2,.menu-heading h2,.fries-copy h2,.order-copy h2,.contact h2{color:#142b45}
+.hero-copy>p,.hero-stats,.hero-caption,.hero-kicker,.photo-label,.photo-caption,.hero-vertical{color:#68788a}
+.hero-kicker i{background:#ff6245}
+.primary-btn,.open-cart,.add-button,.checkout>button,.modal-actions>button,.qr-add{background:#ff6245;color:white}
+.secondary-link{color:#142b45}
+.ticker{background:#d9f06b;color:#142b45}
+.ticker i{color:#ff6245}
+.gallery-card,.dish-card,.order-board{background:#fffdf7;color:#142b45;border-color:#142b4520}
+.gallery-heading h2,.dish-title,.order-copy h2,.contact h2{color:#142b45}
+.category-tabs button{border-color:#142b4530;color:#142b45}
+.category-tabs button.active,.category-tabs button:hover{background:#142b45;color:#f4f1e8}
+.dish-info>p,.dish-line,.menu-footnote,.dish-tag,.dish-bottom,.order-copy>p,.order-copy>small,.board-top,.board-menu,.board-bottom{color:#68788a}
+.qr-button{border-color:#142b4540;color:#142b45}
+.dish-card{border:1px solid #142b451c}
+.fries-copy{background:#d9f06b;color:#142b45}
+.fries-copy>p,.fries-copy>.micro{color:#40526a}
+.order-section{color:#142b45}
+.demo-note{background:#142b45;color:#f4f1e8}
+.contact{color:#142b45}
+.fake-contact{color:#142b45}
+.contact-stamp{background:#ff6245;color:white}
+.site-footer{background:#142b45;color:#f4f1e8}
+.cart-shade{background:#142b4588}
+.cart-drawer{background:#f4f1e8;color:#142b45;border-left:1px solid #142b4530}
+.cart-head h2,.cart-item b,.cart-item strong,.cart-total b{color:#142b45}
+.checkout input,.checkout select{border-color:#142b4530;background:#fffdf7;color:#142b45}
+.checkout select option{background:#fffdf7}
+.empty-cart{color:#68788a}
+.cart-total{border-color:#142b4530}
+.cart-item{border-color:#142b4520}
+.modal-backdrop{z-index:1250}
+.dish-modal,.qr-modal{background:#f4f1e8;color:#142b45;border-color:#142b4530}
+.modal-copy>p,.qr-modal>p{color:#52657b}
+.modal-close{background:#142b45;color:#fff}
+.builder-backdrop{position:fixed;z-index:1300;inset:0;background:#10243dcc;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.builder-backdrop.show{opacity:1;visibility:visible}
+.builder-panel{width:min(600px,100%);max-height:min(91vh,850px);overflow:auto;background:#f4f1e8;color:#142b45;box-shadow:0 28px 100px #07162980;padding:clamp(20px,5vw,42px);border-top:8px solid #d9f06b;transform:translateY(16px);transition:transform .3s}
+.builder-backdrop.show .builder-panel{transform:translateY(0)}
+.builder-head{display:flex;justify-content:space-between;align-items:flex-start}
+.builder-head .micro{font:9px var(--mono);color:#68788a}
+.builder-head h2{font:clamp(34px,8vw,56px)/.88 var(--display);letter-spacing:-.06em;margin:12px 0 18px;color:#142b45}
+.builder-head h2 em{font-style:normal;color:#ff6245}
+.builder-head>button{height:34px;width:34px;border:1px solid #142b4540;background:none;color:#142b45;font-size:22px;cursor:pointer}
+.builder-steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #142b4520;border-bottom:1px solid #142b4520;margin:4px 0 24px}
+.builder-steps button{display:flex;align-items:center;gap:9px;padding:12px 6px;border:0;background:transparent;color:#718093;text-align:left;font:8px var(--mono);cursor:pointer}
+.builder-steps button+button{border-left:1px solid #142b4520;padding-left:13px}
+.builder-steps button b{display:grid;place-items:center;width:25px;height:25px;border:1px solid #142b4530;border-radius:50%;font:9px var(--mono)}
+.builder-steps button.active{color:#142b45}.builder-steps button.active b,.builder-steps button.complete b{background:#d9f06b;border-color:#d9f06b;color:#142b45}
+.builder-content{display:flex;flex-direction:column;gap:13px}
+.builder-content>.micro{font:8px var(--mono);color:#68788a}
+.builder-content h3{font:clamp(26px,6vw,38px)/.92 var(--display);letter-spacing:-.05em;margin:0 0 4px;color:#142b45}
+.builder-options{display:grid;gap:7px;max-height:330px;overflow:auto;padding-right:3px}
+.builder-options>button{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;background:#fffdf7;border:1px solid #142b4520;color:#142b45;text-align:left;cursor:pointer}
+.builder-options>button.selected{border-color:#ff6245;box-shadow:inset 4px 0 #ff6245}
+.builder-options>button>span{font:10px var(--mono)}
+.builder-options small,.builder-recap small{display:block;margin-top:5px;color:#718093;font:7px/1.5 var(--mono)}
+.builder-options>button>b,.builder-recap>b{white-space:nowrap;color:#ff6245;font:12px var(--mono)}
+.builder-field{display:grid;gap:6px;color:#52657b;font:8px var(--mono)}
+.builder-field select,.builder-field input{height:41px;width:100%;padding:0 12px;border:1px solid #142b452c;border-radius:0;background:#fffdf7;color:#142b45;font:9px var(--mono)}
+.builder-recap{display:flex;align-items:center;gap:12px;padding:10px;background:#e7e3d7;color:#142b45;font:9px var(--mono)}
+.builder-recap img{width:58px;height:45px;object-fit:cover}
+.builder-recap>span{flex:1}
+.builder-disclaimer{font:7px/1.5 var(--mono);color:#68788a}
+.builder-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #142b4520;margin-top:20px;padding-top:14px}
+.builder-footer>button,.builder-success>button{border:1px solid #142b4530;background:transparent;color:#142b45;padding:11px 13px;font:8px var(--mono);cursor:pointer}
+.builder-footer>button:disabled{opacity:.35;cursor:not-allowed}
+.builder-next{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#142b45!important;color:#fff!important;border:0!important;padding:12px 14px;font:8px var(--mono);cursor:pointer}
+.builder-content>.builder-next{margin-top:2px}
+.builder-success{display:grid;gap:16px;padding:17px 0 5px}
+.builder-success>b{font:14px var(--mono);color:#142b45}
+.builder-success>p{font:10px/1.7 var(--mono);margin:0}
+.builder-success>span{font:8px/1.7 var(--mono);color:#68788a}
+.builder-success>button{justify-self:start;background:#d9f06b;border:0;font-weight:bold}
+@media(max-width:650px){.screen-shade{inset:85px 0 0}.style-menu{top:85px}.builder-backdrop{padding:9px}.builder-panel{max-height:95vh;padding:20px 17px}.builder-steps button{gap:5px;font-size:7px}.builder-steps button+button{padding-left:7px}.builder-options>button{padding:10px}.builder-options>button>span{font-size:8px}.builder-options small{font-size:6px}}

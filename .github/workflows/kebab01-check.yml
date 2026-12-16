@@ -8,6 +8,7 @@ on:
     paths:
       - 'kebab01/**'
       - 'kebab02/**'
+      - 'kebab03/**'
       - '.github/workflows/kebab01-check.yml'
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
           cache-dependency-path: |
             kebab01/package-lock.json
             kebab02/package-lock.json
+            kebab03/package-lock.json
       - name: Install Kebab01 dependencies
         run: npm ci --prefix kebab01
       - name: Build Kebab01
@@ -40,3 +42,7 @@ jobs:
         run: npm ci --prefix kebab02
       - name: Build Kebab02
         run: npm run build --prefix kebab02
+      - name: Install Kebab03 dependencies
+        run: npm ci --prefix kebab03
+      - name: Build Kebab03
+        run: npm run build --prefix kebab03
