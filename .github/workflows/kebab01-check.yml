@@ -1,4 +1,4 @@
-name: Kebab01 fast build check
+name: Kebab sites fast build check
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - 'arena/**'
     paths:
       - 'kebab01/**'
+      - 'kebab02/**'
       - '.github/workflows/kebab01-check.yml'
   workflow_dispatch:
 
@@ -28,8 +29,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: kebab01/package-lock.json
-      - name: Install dependencies
+          cache-dependency-path: |
+            kebab01/package-lock.json
+            kebab02/package-lock.json
+      - name: Install Kebab01 dependencies
         run: npm ci --prefix kebab01
-      - name: Build the kebab site
+      - name: Build Kebab01
         run: npm run build --prefix kebab01
+      - name: Install Kebab02 dependencies
+        run: npm ci --prefix kebab02
+      - name: Build Kebab02
+        run: npm run build --prefix kebab02
