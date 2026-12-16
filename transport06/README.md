@@ -20,4 +20,4 @@ npm run preview
 
 ## GitHub Pages deployment
 
-The root Pages workflow uses the GitHub-owned starter workflow [actions/starter-workflows · Pages static](https://github.com/actions/starter-workflows/blob/main/pages/static.yml) as a reference for Pages setup, artifact upload/deploy, deployment environment, and queued (non-canceling) releases. `transport06` is built into the existing multi-site `_site` artifact.
+The root Pages workflow uses the GitHub-owned starter workflow [actions/starter-workflows · Pages static](https://github.com/actions/starter-workflows/blob/main/pages/static.yml) as a reference for Pages setup, artifact upload/deploy, and queued (non-canceling) releases. It retains the repository's existing deployment configuration so the active feature branch remains eligible to publish. `transport06` is built into the existing multi-site `_site` artifact.
