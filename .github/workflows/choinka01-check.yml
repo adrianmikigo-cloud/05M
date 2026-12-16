@@ -1,0 +1,35 @@
+name: Choinka01 build check
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'choinka01/**'
+      - '.github/workflows/choinka01-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: choinka01-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: choinka01/package-lock.json
+      - name: Install dependencies
+        run: npm ci --prefix choinka01
+      - name: Build site
+        run: npm run build --prefix choinka01

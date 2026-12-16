@@ -69,6 +69,7 @@ jobs:
             kebab03/package-lock.json
             kebab04/package-lock.json
             restauracja09/package-lock.json
+            choinka01/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -215,6 +216,10 @@ jobs:
         run: npm ci --prefix restauracja09
       - name: Build restauracja09
         run: npm run build --prefix restauracja09
+      - name: Install choinka01 dependencies
+        run: npm ci --prefix choinka01
+      - name: Build choinka01
+        run: npm run build --prefix choinka01
       # Workflow example reviewed: https://github.com/JamesIves/github-pages-deploy-action
       # Preserve the repository's single Pages artifact because it bundles many sub-sites.
       - name: Merge static build with the existing Pages site
@@ -282,6 +287,8 @@ jobs:
           cp -r kebab04/dist/. _site/kebab04/
           mkdir -p _site/restauracja09
           cp -r restauracja09/dist/. _site/restauracja09/
+          mkdir -p _site/choinka01
+          cp -r choinka01/dist/. _site/choinka01/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
