@@ -67,6 +67,7 @@ jobs:
             kebab01/package-lock.json
             kebab02/package-lock.json
             kebab03/package-lock.json
+            kebab04/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -205,6 +206,10 @@ jobs:
         run: npm ci --prefix kebab03
       - name: Build kebab03
         run: npm run build --prefix kebab03
+      - name: Install kebab04 dependencies
+        run: npm ci --prefix kebab04
+      - name: Build kebab04
+        run: npm run build --prefix kebab04
       # Workflow example reviewed: https://github.com/JamesIves/github-pages-deploy-action
       # Preserve the repository's single Pages artifact because it bundles many sub-sites.
       - name: Merge static build with the existing Pages site
@@ -268,6 +273,8 @@ jobs:
           cp -r kebab02/dist/. _site/kebab02/
           mkdir -p _site/kebab03
           cp -r kebab03/dist/. _site/kebab03/
+          mkdir -p _site/kebab04
+          cp -r kebab04/dist/. _site/kebab04/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
