@@ -64,6 +64,7 @@ jobs:
             transport06/package-lock.json
             transport07/package-lock.json
             transport08/package-lock.json
+            kebab01/package-lock.json
       - name: Install kwiaciarnia dependencies
         run: npm ci --prefix kwiaciarnia-szablon
       - name: Build kwiaciarnia template
@@ -188,6 +189,12 @@ jobs:
         run: npm ci --prefix transport08
       - name: Build transport 08
         run: npm run build --prefix transport08
+      # Path-filter pattern reviewed in withastro/astro's examples workflow (64k+ stars).
+      # The focused CI runs in kebab01-check.yml; this build joins the shared Pages artifact.
+      - name: Install kebab01 dependencies
+        run: npm ci --prefix kebab01
+      - name: Build kebab01
+        run: npm run build --prefix kebab01
       # Workflow example reviewed: https://github.com/JamesIves/github-pages-deploy-action
       # Preserve the repository's single Pages artifact because it bundles many sub-sites.
       - name: Merge static build with the existing Pages site
@@ -245,6 +252,8 @@ jobs:
           cp -r transport07/dist/. _site/transport07/
           mkdir -p _site/transport08
           cp -r transport08/dist/. _site/transport08/
+          mkdir -p _site/kebab01
+          cp -r kebab01/dist/. _site/kebab01/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
